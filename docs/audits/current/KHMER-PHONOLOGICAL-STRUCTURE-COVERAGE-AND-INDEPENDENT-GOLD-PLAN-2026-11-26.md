@@ -183,3 +183,41 @@ The Khmer ASR Cultural Dataset is advertised as 37.62 hours of speech-text pairs
 The owner clarified that IPA /w/ must render as Ukrainian **в in every context**, not only as a standalone consonant. The executable Ukrainian policy was updated accordingly: the segment entry remains /w/ → в and the sequence /aw/ now renders ав (not ау). The Russian compatibility comparator remains a separate output mode and does not control Ukrainian transcription. Long-vowel quantity remains in IPA; both /aw/ and /aːw/ therefore produce ав in Ukrainian practical spelling.
 
 Regression coverage was added at both Python and typed-IPA JavaScript adapter boundaries for /w/, /wa/, /aw/, /aːw/ and /laːw/. The first browser CI run failed specifically on /aw/ (actual ау, expected ав), confirming the regression test caught the previous sequence override. The policy correction was then applied; final exact-head CI passed on commit a6d0cd399379bf98d0088412a9e0f3001590eb97: Quality checks succeeded (567 Python tests + 70 subtests; web checks, all four parity suites and build passed); Chromium browser smoke succeeded (49 passed, 1 Pages-build-only skip).
+
+
+## Comprehensive phonetic IPA coverage expansion — 2026-12-15
+
+**Profiles:** careful Standard/Phnom Penh citation and colloquial Phnom Penh must be separate profiles. Other Khmer varieties remain out of scope unless explicitly modelled.
+
+### Newly consolidated source evidence
+
+- Chem's 2026 doctoral thesis on Central Khmer phonetic reduction is a high-value new source. It examines segmental, syllabic and word-level reduction in Phnom Penh/Central Khmer across laboratory recordings, spontaneous speech and news broadcast material. Reported processes include /r/ lenition/loss, devoicing, breathy phonation, vowel reduction, compression/deletion of weak first syllables and frequency-sensitive duration reduction. Effects depend on style, prosodic position, syllable structure and grammatical class. The full thesis and its data/rights terms still require page-level review; open access is not by itself a data-reuse licence. [Che26]
+- Kirby's work on incipient tonogenesis documents a restricted colloquial Phnom Penh pathway where loss of onset /r/ can correlate with aspiration, breathy voice, F0 changes and diphthongization. These are evolving, speaker-variable cues, not a universal tone system or a rule for careful Standard Khmer. [Kir14, Kir14b]
+- Acoustic work on Khmer clusters reports transitional vocalic intervals that vary with speech rate but need not contain a distinct vowel target; some apparent minor syllables are transitions, while other forms are genuinely disyllabic. The IPA layer must distinguish transition, phonetic nucleus and lexical syllable. [Kir15, But14]
+- Existing vowel studies provide preliminary Phnom Penh measurements but contain inconsistent inventories/transcriptions and limited samples. Do not promote disputed vowel symbols or duration values to runtime targets without checking original tables/data and obtaining independent measurements. [Vat20, Che20]
+- Standard Khmer is not to be globally treated as a lexical tone language. Emerging F0 contrasts around historical /r/ loss are profile- and environment-specific; the typed `tone_category`/`tone_contour_ipa` fields remain null unless the selected profile has positive evidence. [Kir14, Pis13]
+
+### Verified implementation comparison
+
+- `resolve_inherent_vowel()` intentionally returns an orthographic series label rather than fabricating an IPA vowel; keep this boundary until full vowel/register/coda conditioning is evidenced.
+- The typed result layer carries profile, segment, boundary, length, provenance and uncertainty fields. Its tone fields are currently null by default; that is appropriate for standard Khmer unless a narrow colloquial Phnom Penh profile explicitly supports a pitch category/contour.
+- Existing Google/MekongPhon/model outputs are source-concordance or teacher diagnostics, not independent audio-adjudicated gold. Existing independent IPA-gold corpus remains empty (0 adjudicated records).
+
+### Task ledger
+
+| Work item | Status | Acceptance evidence |
+|---|---|---|
+| Orthographic register and shifter resolution | DONE_VERIFIED (structural layer only) | Existing parser/schema/tests; does not establish surface vowel IPA |
+| Complete vowel × register × coda realization | PARTIAL | Full source-located interaction matrix and independent acoustic confirmation; disputed studies remain hypotheses |
+| /CrV/ reduction and emerging phonetic cues | PARTIAL / profile-limited | Exact lexical environment, style/speaker metadata, multiple variants and audio adjudication; never globalize to Standard Khmer |
+| Cluster transitions vs true minor syllables | PARTIAL | Annotated duration/spectral evidence and explicit syllabification decisions for each profile |
+| Connected-speech reduction and weak-syllable deletion | TODO | Central Khmer thesis reviewed at page level; independent examples with style/prosodic/grammatical metadata |
+| Breathiness, devoicing and /r/ lenition | TODO | Token-level acoustic evidence and profile-conditioned broad/narrow annotation |
+| Standard Khmer prosody vs colloquial PPH F0 | PARTIAL / BLOCKED | Separate profile contracts; only promote F0 categories where lexical/perceptual evidence supports them |
+| Independent Khmer IPA gold | BLOCKED | No independently adjudicated gold records; audio annotations, split controls and licence review required |
+
+### Implementation policy
+
+Maintain phonemic IPA, profile-conditioned broad phonetic IPA and audio-only narrow transcription as distinct levels. Keep orthographic register separate from vowel quality; do not derive an IPA vowel from series alone. Treat /r/-loss, aspiration, breathiness and F0 as co-varying, speaker/style-dependent cues in the relevant colloquial profile. Do not transcribe every cluster transition as /ə/ or as a syllable. Do not assign lexical tone to Standard Khmer. Preserve uncertainty and competing analyses in the typed IPA result.
+
+**Next acceptance batch:** review Chem 2026 thesis methods/results and rights at page level; inspect Kirby cluster audio/TextGrids and speaker/rate manifest; compare vowel source tables against original scans; annotate a two-speaker, multi-style pilot with independent broad/narrow labels before implementing new rules.
