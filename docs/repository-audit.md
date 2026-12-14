@@ -3556,7 +3556,6 @@ The neural teacher independently produced the same four source-token sequences f
 - Site: https://clippyfirst.github.io/Khmer-Ukrainian-Phonetic-System/
 - Evidence boundary unchanged: generated candidates are `PROVISIONAL`; independent adjudicated IPA gold remains 0. Deployment and software tests establish the runtime path, not pronunciation accuracy.
 
-
 ## Adversarial Khmer-output follow-up — 2026-12-14
 
 - Starting `main`: `3233fd6f0657d1bdde68b3db5d98a968df4f8e14`. Dedicated branch: `fix/khmer-best-effort-default-20261214`; draft PR [#589](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/589). Exact code/test head: `53f2a18eb06d0e3d834d161c9221cff517fd0d1e`.

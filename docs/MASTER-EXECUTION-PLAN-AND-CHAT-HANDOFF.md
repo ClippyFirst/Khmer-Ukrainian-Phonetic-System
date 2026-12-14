@@ -643,6 +643,12 @@ The broader structural work remains PARTIAL/BLOCKED: Minegishi's 28 source label
 Exact-head commit a6d0cd399379bf98d0088412a9e0f3001590eb97 passed Quality workflow 45816118423: 567 Python tests, 70 subtests, generated lexicon checks, web checks, structural parity (129 cases), lexical fixture parity (40 fixtures), consonant/rule parity (46 cases), segmentation candidate parity (6 fixtures), engine/tokenizer benchmarks and production build all succeeded. Chromium workflow 45816118516 passed 49 tests with 1 expected Pages-build-only skip. The first RED browser run specifically showed /aw/ → ау; the corrected policy and updated existing web contract now pass. No production site deployment was triggered by this research branch; the branch remains a draft PR.
 
 
+## Adversarial stress-test continuation — 2026-12-14
+
+- Added `docs/audits/current/ADVERSARIAL-STRESS-TEST-DIAGNOSIS-2026-12-14.md` with code-path findings, exact unresolved areas, existing test coverage, PR reconciliation and acceptance criteria.
+- No unsupported phonological rules were added. The observed unresolved markers are evidence-gated; see the diagnosis for the specific parser/phonology/adapter boundary and next acceptance requirement.
+- No local tests were executed in this connector-only pass. Existing workflow results are distinguished from local execution; no new pass is claimed.
+
 ## Adversarial Khmer-output follow-up — 2026-12-14
 
 - Starting `main`: `3233fd6f0657d1bdde68b3db5d98a968df4f8e14`. Dedicated branch: `fix/khmer-best-effort-default-20261214`; draft PR [#589](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/589). Exact code/test head: `53f2a18eb06d0e3d834d161c9221cff517fd0d1e`.
