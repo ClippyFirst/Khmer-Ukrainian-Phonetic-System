@@ -48,3 +48,13 @@ const asyncFallbackResult = await analyzeInWorker("fallback probe", "khmer-pph-c
 assert.equal(asyncFallbackResult.status, "FALLBACK_ASYNC_OK",
   "worker construction failure must await the asynchronous local engine fallback");
 console.log("Khmer Web Worker contract: PASS");
+
+if (!html.includes('<option value="exploratory" selected>')) {
+  throw new Error("the default Khmer phonetic view must expose the full Super-soft provisional candidate tier");
+}
+if (!main.includes('outputLevel?.value || "exploratory"')
+    || !client.includes('outputLevel = "exploratory"')
+    || !worker.includes('outputLevel = "exploratory"')
+    || !core.includes('outputLevel = "exploratory"')) {
+  throw new Error("all Khmer UI, worker, fallback and direct-engine defaults must agree on Super-soft");
+}
