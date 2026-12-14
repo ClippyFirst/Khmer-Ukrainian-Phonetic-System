@@ -221,3 +221,15 @@ Regression coverage was added at both Python and typed-IPA JavaScript adapter bo
 Maintain phonemic IPA, profile-conditioned broad phonetic IPA and audio-only narrow transcription as distinct levels. Keep orthographic register separate from vowel quality; do not derive an IPA vowel from series alone. Treat /r/-loss, aspiration, breathiness and F0 as co-varying, speaker/style-dependent cues in the relevant colloquial profile. Do not transcribe every cluster transition as /ə/ or as a syllable. Do not assign lexical tone to Standard Khmer. Preserve uncertainty and competing analyses in the typed IPA result.
 
 **Next acceptance batch:** review Chem 2026 thesis methods/results and rights at page level; inspect Kirby cluster audio/TextGrids and speaker/rate manifest; compare vowel source tables against original scans; annotate a two-speaker, multi-style pilot with independent broad/narrow labels before implementing new rules.
+
+
+### Full-text verification addendum — profile-limited Phnom Penh pitch evidence
+
+Mam et al. (2025), *Phonologization of pitch in Phnom Penh and Standard Khmer for cluster and disyllabic words*, provides a controlled production comparison, not a perception-based proof of lexical tone:
+
+- Five native Khmer speakers (two men, three women; ages 20–25), raised and educated in greater Phnom Penh, produced 50 words in both Phnom Penh Khmer (PPK) and Standard Khmer (SK), three repetitions per variety in a frame sentence.
+- F0 was extracted every 1 ms from the rime of the stressed syllable, normalized by speaker and time-warped; the reported contrasts are FPCA PC1 units, not Hz or semitones.
+- PPK showed a lower pitch grouping for /r/→[h] and some voiced/nasal disyllabic items, while voiceless-onset disyllables patterned higher. The authors say this suggests pitch may be phonologizing in PPK. The study contains no perception experiment and does not establish a language-wide lexical tone inventory. The authors explicitly request more Cr-onset words and further testing of the prosodic explanation.
+- Therefore, any tone_category or tone_contour_ipa value must be tied to a colloquial PPK profile, exact lexical/environmental evidence and confidence; Standard Khmer must not inherit the PPK analysis. Exact locators: §2.1–2.3 and §3–4, PDF pp.2–4.
+
+The 2026 Chem thesis is publicly available at [KUPS](https://kups.ub.uni-koeln.de/81756/); the repository audit still requires a page-level methods/results review and a separate rights assessment before using its recordings, corpus or annotations.
