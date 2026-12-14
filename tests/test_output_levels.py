@@ -9,7 +9,8 @@ def test_shared_strictness_labels_preserve_existing_semantics():
     engine = (ROOT / "src" / "khmer-engine-core.js").read_text(encoding="utf-8")
 
     assert '<option value="strict">Strict ·' in html
-    assert '<option value="balanced" selected>Soft ·' in html
+    assert '<option value="balanced">Soft ·' in html
+    assert '<option value="exploratory" selected>Super-soft ·' in html
     assert '<option value="exploratory">Super-soft ·' in html
 
     assert 'strict: "Strict: лише детерміновані правила' in main
