@@ -688,3 +688,11 @@ Exact-head commit a6d0cd399379bf98d0088412a9e0f3001590eb97 passed Quality workfl
 - CI orchestration note: the first workflow attempt for the full-text addendum was cancelled during successive documentation commits; the cancellation was not a test failure. The final branch head below is left stable for a fresh exact-head verification.
 
 - Source registry reconciliation: Chem's 2026 Central Khmer reduction thesis is now registered in data/khmer/sources.json with profile, method and rights-review limits; it is not yet an executable pronunciation source.
+
+
+## Final IPA coverage audit closeout — 2026-12-15
+
+- Evidence-gated Central Khmer IPA audit and source-registry update merged by PR [#593](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/593) as main commit `29054d125821bab072dd2207386f8172ae8b67d1`; starting main was `887e2836195cd85b92dd3b78aecd268785ef4f32`.
+- Exact PR-head Quality [49410298945](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49410298945) and browser smoke [49410298898](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49410298898) both SUCCESS. Post-merge Quality [49410690463](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49410690463) and browser smoke [49410690418](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49410690418) both SUCCESS. Post-merge Pages build [49410690495](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49410690495) was still IN_PROGRESS at closeout; do not claim deployment completion.
+- Chem's 2026 Central Khmer reduction thesis is registered in `data/khmer/sources.json` with source/profile/rights limits. Mam et al. (2025) remains profile-specific production evidence only; no general Standard Khmer tone rule is introduced.
+- No local tests were run in this connector-only pass. No runtime code or IPA targets were changed. The genuine blockers are page-level review and rights assessment of the Chem thesis resources, independent multi-speaker broad/narrow IPA adjudication, and profile-separated connected-speech evidence.
