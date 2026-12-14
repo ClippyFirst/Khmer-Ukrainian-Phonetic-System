@@ -527,7 +527,9 @@ function renderUnknownUnit(unit, profile, { outputLevel = "exploratory", distill
   // Prefer a single exact Google lexical pronunciation over an onset-only
   // preview. It remains provisional because source-profile equivalence is
   // not independently adjudicated.
-  const googleCandidates = lookupGooglePhonemicCandidates(unit);
+  const googleCandidates = analysis.independent_vowel
+    ? []
+    : lookupGooglePhonemicCandidates(unit);
   if (outputLevel !== "strict" && googleCandidates.length === 1) {
     const lexicalCandidate = googleCandidates[0];
     const parsed = lexicalCandidate.parsed;
@@ -573,7 +575,10 @@ function renderUnknownUnit(unit, profile, { outputLevel = "exploratory", distill
   // The offline neural teacher is distilled at build time. Visitors receive
   // only this deterministic lookup table; no checkpoint or inference runtime
   // is loaded in the browser. The candidate remains provisional.
-  const distilled = distilledSyllables?.[unit];
+  // Standalone independent vowels are not consonant-based syllable units.
+  // A teacher's OOV syllable prediction must not turn them into a full IPA
+  // result; keep them unresolved until an independent-vowel rule/source exists.
+  const distilled = analysis.independent_vowel ? null : distilledSyllables?.[unit];
   if (outputLevel !== "strict" && distilled
       && (outputLevel === "exploratory" || distilled.tier === "soft")) {
     const tokens = distilled.google_phonemic_tokens;

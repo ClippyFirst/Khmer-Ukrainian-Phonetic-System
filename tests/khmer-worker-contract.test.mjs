@@ -58,3 +58,17 @@ if (!main.includes('outputLevel?.value || "exploratory"')
     || !core.includes('outputLevel = "exploratory"')) {
   throw new Error("all Khmer UI, worker, fallback and direct-engine defaults must agree on Super-soft");
 }
+
+const { convert } = await import("../src/khmer-engine-core.js");
+const independentVowel = convert("ឥ", "khmer-pph-careful-citation-v1", {
+  outputLevel: "exploratory",
+  distilledSyllables: {
+    "ឥ": { tier: "exploratory", google_phonemic_tokens: ["k", "ɑɑ"] },
+  },
+});
+assert.equal(independentVowel.ipa, "⟦NOT_ESTABLISHED⟧",
+  "Super-soft must not promote a syllable-table candidate for a standalone independent vowel");
+assert.equal(independentVowel.canonical_ipa, "⟦NOT_ESTABLISHED⟧");
+assert.equal(independentVowel.status, "NOT_ESTABLISHED");
+assert.equal(independentVowel.units[0].partial_candidate_kind, undefined);
+assert.equal(independentVowel.units[0].provisional_ipa, undefined);
