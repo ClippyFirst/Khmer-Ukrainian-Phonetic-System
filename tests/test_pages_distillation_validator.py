@@ -25,3 +25,16 @@ def test_pages_distillation_validator_resolves_src_package_without_pythonpath() 
     assert result.returncode != 0
     assert "ModuleNotFoundError" not in result.stderr
     assert "FileNotFoundError" in result.stderr
+
+def test_pages_distillation_validator_imports_src_package_in_isolated_python_mode() -> None:
+    result = subprocess.run(
+        [sys.executable, "-I", str(ROOT / "scripts" / "validate_google_distilled_syllables.py")],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert result.returncode == 2
+    assert "the following arguments are required: artifact" in result.stderr
+    assert "ModuleNotFoundError" not in result.stderr
