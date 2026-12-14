@@ -3992,3 +3992,9 @@ Current canonical registry counts: **14 case records**, **13 context dimensions*
 
 
 - Minegishi (1985) table extraction regression: exact-head Quality run [45812970684](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/45812970684) PASS, including **566 Python tests + 70 subtests** and web checks. Exact-head Chromium [45812970861](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/45812970861) PASS (**49 passed, 1 build-only test skipped**). The new test verifies 28 source rows, preserves ambiguous labels, and prevents accidental Unicode/IPA promotion.
+
+
+## Adversarial stress-test status — 2026-12-14
+
+- **KHMER-STRESS-IPA-001 — PARTIAL:** COENG structures are preserved by the parser, but many cluster × series × vowel × coda combinations remain outside the runtime evidence matrix. Acceptance: verified source-to-Unicode crosswalk and profile-specific evidence for each promoted cell, with regression tests.
+- **KHMER-IPA-W-TARGET-001 — DONE_VERIFIED:** merged PR #587 as `3233fd6f0657d1bdde68b3db5d98a968df4f8e14`; typed-IPA /w/ adaptation and Python/JavaScript regression coverage are now on main.
