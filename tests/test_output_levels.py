@@ -11,7 +11,6 @@ def test_shared_strictness_labels_preserve_existing_semantics():
     assert '<option value="strict">Strict ·' in html
     assert '<option value="balanced">Soft ·' in html
     assert '<option value="exploratory" selected>Super-soft ·' in html
-    assert '<option value="exploratory">Super-soft ·' in html
 
     assert 'strict: "Strict: лише детерміновані правила' in main
     assert 'balanced: "Soft: додає точні словникові фонемні записи Google, повні CV/CVC-кандидати' in main
