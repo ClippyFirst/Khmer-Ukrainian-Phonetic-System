@@ -23,7 +23,7 @@ if (typeof document !== "undefined") {
   const uaResultDescription = $("ua-result-description");
   const outputLevel = $("output-level");
   const outputLevelNote = $("output-level-note");
-  let outputLevelMode = outputLevel?.value || "balanced";
+  let outputLevelMode = outputLevel?.value || "exploratory";
   let activeMode = "phonetic";
   let renderRevision = 0;
 
