@@ -23,7 +23,7 @@ function loadDistilledTable() {
 }
 
 self.addEventListener("message", async (event) => {
-  const { id, text, profile, outputLevel = "balanced" } = event.data ?? {};
+  const { id, text, profile, outputLevel = "exploratory" } = event.data ?? {};
   if (!Number.isSafeInteger(id) || typeof text !== "string" || typeof profile !== "string") {
     self.postMessage({ id, error: "INVALID_REQUEST" });
     return;

@@ -56,7 +56,7 @@ function getWorker() {
  * Run the deterministic IPA-first engine off the UI thread.
  * Fallback uses the same local static candidate table, never a remote service.
  */
-export function analyzeInWorker(text, profile, fallback, outputLevel = "balanced") {
+export function analyzeInWorker(text, profile, fallback, outputLevel = "exploratory") {
   try {
     const activeWorker = getWorker();
     const id = nextId++;
