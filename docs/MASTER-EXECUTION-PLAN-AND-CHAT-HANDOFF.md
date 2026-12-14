@@ -684,3 +684,5 @@ Exact-head commit a6d0cd399379bf98d0088412a9e0f3001590eb97 passed Quality workfl
 - Verification in this research pass: main Quality checks 49370742758 SUCCESS, Khmer browser smoke 49370742219 SUCCESS and Pages deploy 49370742364 SUCCESS on `887e2836195cd85b92dd3b78aecd268785ef4f32`. No local tests were run; runtime behaviour/data were not changed.
 
 - Full-text Mam et al. (2025) review: five Phnom Penh-area speakers produced 50 items in both PPK and SK, three repetitions; the reported pitch grouping is production-only and in normalized FPCA units, with no perception test. Treat emerging PPK F0 as a profile-limited hypothesis, never as Standard Khmer lexical tone. Exact locators and acceptance boundaries are in the audit addendum.
+
+- CI orchestration note: the first workflow attempt for the full-text addendum was cancelled during successive documentation commits; the cancellation was not a test failure. The final branch head below is left stable for a fresh exact-head verification.
