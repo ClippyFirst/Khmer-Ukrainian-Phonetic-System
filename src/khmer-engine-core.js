@@ -485,7 +485,7 @@ function deriveOrthographicRomanizationFallback(unit) {
   return rendered.text;
 }
 
-function renderUnknownUnit(unit, profile, { outputLevel = "balanced", distilledSyllables = null } = {}) {
+function renderUnknownUnit(unit, profile, { outputLevel = "exploratory", distilledSyllables = null } = {}) {
   const analysis = parseSyllable(unit);
   if (analysis.status === "INVALID_OR_UNSUPPORTED") {
     return {
@@ -740,7 +740,7 @@ function confidenceTier(item) {
 }
 
 function convert(text, profile, options = {}) {
-  const outputLevel = options.outputLevel ?? "balanced";
+  const outputLevel = options.outputLevel ?? "exploratory";
   const distilledSyllables = options.distilledSyllables ?? null;
   if (!["strict", "balanced", "exploratory"].includes(outputLevel)) {
     throw new TypeError("Unsupported deterministic engine output level: " + outputLevel);
