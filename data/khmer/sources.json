@@ -1077,5 +1077,17 @@
     "redistribution_status": "CONDITIONAL_PENDING_FILE_LEVEL_RIGHTS_AND_LINEAGE_AUDIT",
     "license_reviewed_at": "2026-11-26",
     "limitations": "Dialect/region is not specified in the paper; TTS/read-speech task, not spontaneous speech. The phonemic lexicon is already used as teacher supervision, so do not score its labels as independent gold. Raw audio can support independent human annotation only with speaker and lexical leakage controls."
+  },
+  {
+    "id": "chem-vatho-2026-central-khmer-reduction",
+    "type": "primary_phonetic_source",
+    "title": "Phonetic reduction in Central Khmer",
+    "author": "Vatho Chem",
+    "year": 2026,
+    "url": "https://kups.ub.uni-koeln.de/81756/",
+    "scope": "PhD thesis, University of Cologne; Central Khmer / Phnom Penh and surrounding provinces. Segmental, syllabic and word-level reduction across laboratory recordings, spontaneous speech and news broadcast corpus; /r/ lenition/loss, devoicing, breathy phonation, vowel reduction, weak first-syllable compression/deletion, and frequency-sensitive word-duration reduction.",
+    "status": "PRIMARY_PHONETIC_SOURCE_PROFILE_SPECIFIC",
+    "method": "Corpus-based acoustic and computational phonetic study; source page describes laboratory, spontaneous-speech and news-broadcast corpora, forced alignment, generalized additive models and classifiers.",
+    "limitations": "Page-level review of methods/results and item-level IPA locators remains required. Open-access availability is not a licence grant for bulk data reuse. Do not infer Standard Khmer universal rules from Central Khmer results or copy corpus annotations before rights review."
   }
 ]

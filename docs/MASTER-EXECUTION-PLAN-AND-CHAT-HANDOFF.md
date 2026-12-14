@@ -674,3 +674,17 @@ Exact-head commit a6d0cd399379bf98d0088412a9e0f3001590eb97 passed Quality workfl
 - PR [#519](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/519) closed unmerged as superseded: current main already has the visible IPA/romanization method switch, separate routes, typed provisional candidates, Khmer Phonemizer/MekongPhon adapters and regression tests. The 73-ahead / 227-behind branch was not merged or deleted. Its additional optional Epitran adapter remains DEFERRED: profile match is UNVERIFIED and it adds no independent gold evidence.
 - COENG/register/vowel-series combinations, contextual phonology and connected-text word segmentation remain PARTIAL / evidence-limited. Undermind's completed source review did not identify additional item-level Khmer orthography–standard-IPA fixtures meeting stable-locator, rights and adapter-audit requirements. Do not infer Unicode mappings from romanized labels or promote model labels to gold. Independent adjudicated Khmer IPA gold remains 0.
 - \`main\` branch protection was reported disabled by GitHub; no repository settings were changed. Preserve this as a release-control risk.
+
+
+## Phonetic IPA coverage expansion — 2026-12-15
+
+- New evidence and task ledger appended to `docs/audits/current/KHMER-PHONOLOGICAL-STRUCTURE-COVERAGE-AND-INDEPENDENT-GOLD-PLAN-2026-11-26.md`. Key addition: Chem 2026 thesis on Central Khmer segment/syllable/word reduction, with style/prosodic/grammatical conditioning (Chem 2026 thesis, https://kups.ub.uni-koeln.de/81756/); plus profile-limited /CrV/ changes [Kir14, Kir14b] and cluster-transition evidence [Kir15, But14].
+- Current code intentionally returns a series label, not a guessed IPA vowel, for inherent-vowel resolution. Typed IPA keeps profile/provenance/uncertainty; null tone fields remain correct for Standard Khmer unless a colloquial PPH profile supports a specific F0 contrast.
+- Status: register/shifter structural layer DONE_VERIFIED; vowel × register × coda realization PARTIAL; /CrV/ and cluster-transition realization PARTIAL/profile-limited; connected-speech reduction and breathiness/devoicing TODO; Standard vs colloquial F0 profile separation PARTIAL; independent Khmer IPA gold BLOCKED (0 adjudicated records).
+- Verification in this research pass: main Quality checks 49370742758 SUCCESS, Khmer browser smoke 49370742219 SUCCESS and Pages deploy 49370742364 SUCCESS on `887e2836195cd85b92dd3b78aecd268785ef4f32`. No local tests were run; runtime behaviour/data were not changed.
+
+- Full-text Mam et al. (2025) review: five Phnom Penh-area speakers produced 50 items in both PPK and SK, three repetitions; the reported pitch grouping is production-only and in normalized FPCA units, with no perception test. Treat emerging PPK F0 as a profile-limited hypothesis, never as Standard Khmer lexical tone. Exact locators and acceptance boundaries are in the audit addendum.
+
+- CI orchestration note: the first workflow attempt for the full-text addendum was cancelled during successive documentation commits; the cancellation was not a test failure. The final branch head below is left stable for a fresh exact-head verification.
+
+- Source registry reconciliation: Chem's 2026 Central Khmer reduction thesis is now registered in data/khmer/sources.json with profile, method and rights-review limits; it is not yet an executable pronunciation source.
