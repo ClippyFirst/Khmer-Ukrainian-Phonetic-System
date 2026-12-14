@@ -3992,3 +3992,13 @@ Current canonical registry counts: **14 case records**, **13 context dimensions*
 
 
 - Minegishi (1985) table extraction regression: exact-head Quality run [45812970684](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/45812970684) PASS, including **566 Python tests + 70 subtests** and web checks. Exact-head Chromium [45812970861](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/45812970861) PASS (**49 passed, 1 build-only test skipped**). The new test verifies 28 source rows, preserves ambiguous labels, and prevents accidental Unicode/IPA promotion.
+
+
+## Adversarial Khmer-output follow-up — 2026-12-14
+
+- Starting `main`: `3233fd6f0657d1bdde68b3db5d98a968df4f8e14`. Dedicated branch: `fix/khmer-best-effort-default-20261214`; draft PR [#589](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/589). Exact code/test head: `53f2a18eb06d0e3d834d161c9221cff517fd0d1e`.
+- The observed `???` spans arise where the strict/Soft path has no usable syllable candidate. The repository already has a static, build-time distilled OOV syllable table; the previous default Soft mode did not expose its full exploratory tier.
+- Usability correction: the default is now Super-soft / exploratory consistently across the HTML selector, main UI, Worker, local fallback and direct engine API. This exposes the existing neural-distilled OOV candidates by default. They remain explicitly `PROVISIONAL`; Strict and Soft remain selectable. Uncovered units retain uncertainty markers. No new Khmer IPA rules or lexical entries were invented.
+- Evidence review: the existing Khmer research reports did not provide additional word-level orthography–IPA entries with exact source locators and reusable rights for safe lexical expansion. The known coeng/register/vowel-series gaps therefore remain evidence-limited.
+- Exact-head Quality [49298851319 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49298851319): 567 Python tests + 70 subtests passed. Khmer browser smoke [49298851346 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49298851346): 49 tests passed. External khPOS segmentation benchmark [49298851544 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49298851544). Conditional teacher/export/Pages/NCKL/distillation jobs were skipped and are not claimed as passed.
+- Status: Super-soft default wiring and disclosure DONE_VERIFIED; general Khmer phonological coverage remains PARTIAL / evidence-limited. Candidate coverage is not a claim of pronunciation accuracy.
