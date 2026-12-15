@@ -755,7 +755,7 @@ function convert(text, profile, options = {}) {
   if (!normalized.trim()) return null;
 
   let numericExpansion = null;
-  if (/^[0-9\\u17E0-\\u17E9.,-]+$/u.test(normalized) && [...normalized].some((ch) => /[0-9\\u17E0-\\u17E9]/u.test(ch))) {
+  if (/^[0-9\u17E0-\u17E9.,-]+$/u.test(normalized) && [...normalized].some((ch) => /[0-9\u17E0-\u17E9]/u.test(ch))) {
     try {
       const spokenForm = spelloutKhmerCardinal(normalized);
       const expanded = convert(spokenForm, profile, options);
