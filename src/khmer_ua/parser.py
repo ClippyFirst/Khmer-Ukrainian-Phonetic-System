@@ -192,9 +192,13 @@ def decompose_khmer_syllable(raw: str) -> KhmerSyllable:
         s.register, shifter_rule=resolve_effective_register(c, chars, s.subscripts)
         s.inherent_vowel=("first-series" if s.register=="first" else "second-series" if s.register=="second" else None)
         s.phonology["onset_ipa"]=("p" if s.base_consonant=="ប" and shifter_rule=="BA_TO_PA_EXCEPTION" else c.get("onset_ipa"))
-        if shifter_rule:
-            s.phonology["register_shifter"]=shifter_rule
+        if shifter_rule in {"COENG_SUBSCRIPT_REGISTER", "COENG_SUBSCRIPT_BASE_REGISTER_EXCEPTION", "COENG_SUBSCRIPT_REGISTER_UNRESOLVED", "MULTIPLE_COENG_REGISTER_UNRESOLVED"}:
+            s.phonology["register_context_rule"] = shifter_rule
+        elif shifter_rule:
+            s.phonology["register_shifter"] = shifter_rule
         s.sources=["unicode17-ch16"]
+        if s.subscripts:
+            s.sources.append("r12a-orthography")
         if s.subscript_independent_vowels:
             s.sources.append("unicode18-ch16")
         s.status="ESTABLISHED_STRUCTURE" if shifter_rule not in {"MULTIPLE_REGISTER_SHIFTERS", "MISPLACED_REGISTER_SHIFTER", "NON_STANDARD_SHIFTER_USE", "COENG_SUBSCRIPT_REGISTER_UNRESOLVED", "MULTIPLE_COENG_REGISTER_UNRESOLVED"} else "EVIDENCE_LIMITED"
