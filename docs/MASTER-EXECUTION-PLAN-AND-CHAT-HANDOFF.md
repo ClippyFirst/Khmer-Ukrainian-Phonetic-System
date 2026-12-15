@@ -810,3 +810,15 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - **PARTIAL:** full consonant-series × vowel × register × coda × syllable-context phonology, lexical segmentation and profile-specific /r/-loss remain incomplete. COENG candidates remain onset-only hints; no complete syllable IPA is inferred.
 - **DEFERRED / OUT OF SCOPE:** independent IPA gold/audio adjudication. Gold remains empty; no empirical accuracy claim.
 - Readiness: engineering-verified research prototype, not linguistically release-ready.
+
+
+## COENG subscript register implementation closeout — 2026-12-15
+
+- Current main at documentation refresh: `e52af6033b4f1af4f90ee9fd0b7ef5b36ae5f8ef` (PR #606 merged).
+- PR [#606](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/606) adds source-scoped COENG vowel-register selection in Python and browser analyzers: a single subscript normally controls the following vowel series, with the eight R12A exceptions retaining the first consonant's register. Multiple-subscript register remains evidence-limited. This returns a register series only; it does not synthesize vowel IPA, complete syllable IPA, coda realization, or Ukrainian output.
+- Exact PR-head checks: Python tests, web checks, structural/lexical/rule/segmentation cross-runtime parity, deterministic-engine benchmarks, tokenizer benchmark, build, browser smoke, shared held-out benchmark, external khPOS benchmark and pinned Rust comparison all SUCCESS. No empirical pronunciation accuracy is claimed.
+- **DONE_VERIFIED:** one-subscript register selection, eight exceptions, source provenance, multi-subscript withholding, Python/browser parity and rule-registry validation.
+- **PARTIAL:** full vowel × register × coda × syllable-context realization, lexical segmentation, and Phnom Penh /r/-loss remain incomplete.
+- **DEFERRED / OUT OF SCOPE:** independent IPA gold and audio adjudication. Gold remains empty; empirical accuracy remains null.
+- Post-merge main checks were still running when this note was prepared; do not mark them passed until the exact-main workflow runs complete.
+- Readiness: engineering-verified research prototype, not linguistically release-ready.
