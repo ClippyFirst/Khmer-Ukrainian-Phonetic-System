@@ -1,6 +1,6 @@
 import pytest
 
-from khmer_ua.numeric import spellout_cardinal, NumericContextRequired
+from khmer_ua import RuleBasedKhmerEngine, spellout_cardinal, NumericContextRequired
 
 
 def test_khmer_and_ascii_digits_share_cardinal_rules():
@@ -29,3 +29,17 @@ def test_date_like_token_requires_context_instead_of_guessing_cardinal():
 def test_invalid_grouping_is_rejected():
     with pytest.raises(ValueError):
         spellout_cardinal("12,34")
+
+
+def test_numeric_input_enters_the_normal_ipa_first_analysis_pipeline():
+    result = RuleBasedKhmerEngine().analyze("១២៣")
+    assert result["numeric_expansion"]["spoken_form"] == "មួយ\u200bរយ\u200bម្ភៃ\u200bបី"
+    assert result["input"] == "១២៣"
+    assert result["units"]
+    assert "ipa" in result
+
+
+def test_date_like_input_is_not_silently_treated_as_cardinal():
+    result = RuleBasedKhmerEngine().analyze("២០២៦-១២-១៥")
+    assert result["numeric_expansion"]["status"] == "CONTEXT_REQUIRED_OR_INVALID"
+    assert result["ipa"] == "⟦NUMERIC_CONTEXT_REQUIRED⟧"
