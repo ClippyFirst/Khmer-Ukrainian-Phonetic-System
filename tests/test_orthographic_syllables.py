@@ -174,3 +174,58 @@ def test_unicode_18_repetition_sign_is_rejected_with_exact_span():
         "end": 7,
         "reason": "UNMODELED_CHARACTER component 'ៗ' at this position prevents a complete Unicode 18 §16.4 component-order production.",
     },)
+
+
+def test_unicode_18_basic_base_vowel_and_coeng_inventory_is_exhaustively_structural():
+    """Exercise the declared orthographic inventory without asserting phonology."""
+    import json
+    from pathlib import Path
+    from khmer_ua.data import CONSONANTS, SIGNS
+
+    consonants = [item["char"] for item in CONSONANTS]
+    independent_vowels = [
+        item["char"] for item in SIGNS if item.get("kind") == "independent_vowel"
+    ]
+    dependent_vowels = [
+        item["char"] for item in SIGNS
+        if item.get("kind") in {"dependent_vowel", "composite_vowel"}
+    ]
+    bases = consonants + independent_vowels
+    assert len(consonants) == 33
+    assert len(independent_vowels) > 0
+    assert len(dependent_vowels) == 16
+
+    # Every inventory base is recognized as a base; this says nothing about
+    # its phonetic onset or inherent-vowel realization.
+    for base in bases:
+        parsed = parse_orthographic_syllables(base)
+        assert parsed.status == "PARSED", f"base {base!r}: {parsed.to_dict()}"
+        assert parsed.syllables[0].source_text == base
+        assert parsed.syllables[0].components[0].role == "BASE"
+
+    # Every dependent-vowel code point is accepted in the B + V structural
+    # production. This deliberately avoids asserting any B×V pronunciation.
+    for base in bases:
+        for vowel in dependent_vowels:
+            source = base + vowel
+            parsed = parse_orthographic_syllables(source)
+            assert parsed.status == "PARSED", f"B+V {source!r}: {parsed.to_dict()}"
+            assert [item.source_text for item in parsed.syllables] == [source]
+            assert [item.role for item in parsed.syllables[0].components] == ["BASE", "VOWEL"]
+
+    # Unicode 18 permits COENG+consonant or COENG+independent-vowel as a
+    # SUBSCRIPT component. BNF role ambiguity is retained, not guessed away.
+    for base in bases:
+        for subscript in consonants + independent_vowels:
+            source = base + "្" + subscript
+            parsed = parse_orthographic_syllables(source)
+            assert parsed.status in {"PARSED", "AMBIGUOUS"}, (
+                f"B+COENG+S {source!r}: {parsed.to_dict()}"
+            )
+            assert "".join(item.source_text for item in parsed.alternatives[0].syllables) == source
+            roles = [item.role for item in parsed.alternatives[0].syllables[0].components]
+            assert roles == ["BASE", "SUBSCRIPT"], (source, roles)
+
+    # The serialized contract remains explicitly orthographic; no IPA is
+    # attached by this grammar-level exhaustive regression.
+    assert "ipa" not in parse_orthographic_syllables("ខ្ញុំ").to_dict()
