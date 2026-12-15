@@ -82,7 +82,7 @@ function expandNumericTokens(text, spellout) {
   const validGrouping = /^\p{Nd}{1,3}(?:,\p{Nd}{3})+$/u;
   for (const match of source.matchAll(commaRun)) {
     const start=match.index,end=start+match[0].length;
-    if (!validGrouping.test(match[0]) && !overlaps(start,end)) {
+    if (!validGrouping.test(match[0].split(".")[0]) && !overlaps(start,end)) {
       protectedSpans.push([start,end]);
       tokens.push({source:match[0],start,end,status:"INVALID",reason:"invalid thousands grouping",offset_unit:"utf16_code_unit"});
     }
