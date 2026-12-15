@@ -117,7 +117,7 @@ def expand_numeric_tokens(text: str) -> tuple[str, list[dict]]:
     )
     protected = []
     records = []
-    comma_runs = re.compile(r"(?<!\w)\d+(?:,\d+)+(?!\w)")
+    comma_runs = re.compile(r"(?<![\w-])\d+(?:,\d+)+(?!\w)")
     valid_grouping = re.compile(r"\d{1,3}(?:,\d{3})+")
     for match in comma_runs.finditer(source):
         if not valid_grouping.fullmatch(match.group()):
@@ -136,7 +136,7 @@ def expand_numeric_tokens(text: str) -> tuple[str, list[dict]]:
                 "status": "CONTEXT_REQUIRED", "reason": reason,
             })
 
-    pattern = re.compile(r"(?<!\w)[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!\w)")
+    pattern = re.compile(r"(?<![\w-])[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!\w)")
     replacements = []
     for match in pattern.finditer(source):
         if any(match.start() < end and match.end() > start for start, end in protected):
