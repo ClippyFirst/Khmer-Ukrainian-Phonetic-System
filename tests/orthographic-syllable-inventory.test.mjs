@@ -39,3 +39,29 @@ for (const base of bases) {
   }
 }
 console.log("Unicode 18 Khmer base/vowel/coeng inventory: PASS");
+
+
+for (const base of bases) {
+  const parsed = parseOrthographicSyllables(base + "៌");
+  assert.equal(parsed.status, "PARSED", "initial ROBAT " + base);
+  assert.ok(parsed.alternatives[0].syllables[0].grammar_alternatives.some(item => item.grammar_roles.includes("INITIAL_ROBAT")));
+}
+
+for (const base of bases) {
+  for (const subscript of [...baseConsonants, ...independentVowels]) {
+    const postSubscript = parseOrthographicSyllables(base + "្" + subscript + "៌");
+    assert.equal(postSubscript.status, "PARSED", "ROBAT after subscript " + base + subscript);
+    const roles = postSubscript.alternatives[0].syllables[0].grammar_alternatives.flatMap(item => item.grammar_roles);
+    assert.ok(roles.includes("SUBSCRIPT_CLUSTER"));
+    assert.ok(roles.includes("ROBAT_AFTER_SUBSCRIPT"));
+
+    const initialThenSubscript = parseOrthographicSyllables(base + "៌្" + subscript);
+    assert.ok(["PARSED", "AMBIGUOUS"].includes(initialThenSubscript.status));
+    const roleAlternatives = initialThenSubscript.alternatives.flatMap(parseAlternative =>
+      parseAlternative.syllables[0].grammar_alternatives.map(item => item.grammar_roles)
+    );
+    assert.ok(roleAlternatives.some(items => items.includes("INITIAL_ROBAT")));
+    assert.ok(roleAlternatives.some(items => items.includes("SUBSCRIPT_CLUSTER")));
+  }
+}
+console.log("Unicode 18 Khmer ROBAT position matrix: PASS");
