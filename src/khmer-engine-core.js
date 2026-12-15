@@ -14,7 +14,7 @@ import { segmentKhmerWords, describeWordSegmentation } from "./khmer-word-segmen
 import { renderLatinWord } from "./khmer-romanization-ukrainian.js";
 import { lookupGooglePhonemicCandidates } from "./google-phonemic-lexicon.js";
 import { parseGooglePhonemic } from "./google-phonemic-ipa.js";
-import { spelloutKhmerCardinal, NumericContextRequired } from "./khmer-numeric.js";
+import { expandKhmerNumericTokens } from "./khmer-numeric.js";
 
 const CONSONANTS = Object.fromEntries(consonants.map((item) => [item.char, item]));
 const PRONUNCIATION_SOURCE_STATUSES = new Set(["PRIMARY_PHONETIC_SOURCE", "SPECIALIST_REFERENCE", "SECONDARY_LEXICAL_REFERENCE"]);
@@ -754,30 +754,30 @@ function convert(text, profile, options = {}) {
   const normalized = normalize(text);
   if (!normalized.trim()) return null;
 
-  let numericExpansion = null;
-  if (/^[0-9\u17E0-\u17E9.,-]+$/u.test(normalized) && [...normalized].some((ch) => /[0-9\u17E0-\u17E9]/u.test(ch))) {
-    try {
-      const spokenForm = spelloutKhmerCardinal(normalized);
-      const expanded = convert(spokenForm, profile, options);
-      return {
-        ...expanded,
-        source: normalized,
-        numeric_expansion: {
-          status: "EXPANDED", source: normalized, spoken_form: spokenForm,
-          ruleset: "CLDR-RBNF-km", cldr_revision: "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
-        },
-        note: "Числовий запис " + normalized + " розгорнуто як " + spokenForm + " перед IPA-аналізом. " + (expanded.note || ""),
-      };
-    } catch (error) {
-      if (!(error instanceof NumericContextRequired)) throw error;
-      // Keep the existing NON_LINGUISTIC token handling below, but make the
-      // missing reading context explicit in the returned analysis metadata.
-      numericExpansion = {
-        status: "CONTEXT_REQUIRED", source: normalized, reason: error.message,
-        ruleset: "CLDR-RBNF-km", cldr_revision: "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
-      };
-    }
+  const numeric = expandKhmerNumericTokens(normalized);
+  const numericStatus = numeric.tokens.length
+    ? (numeric.tokens.some((item) => item.status !== "EXPANDED") ? "PARTIAL" : "EXPANDED")
+    : null;
+  if (numeric.text !== normalized) {
+    const expanded = convert(numeric.text, profile, options);
+    return {
+      ...expanded,
+      source: normalized,
+      numeric_expansion: {
+        status: numericStatus, source: normalized, expanded_text: numeric.text,
+        tokens: numeric.tokens, ruleset: "CLDR-RBNF-km",
+        cldr_revision: "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
+      },
+      note: "Числові записи перед IPA-аналізом розгорнуто: "
+        + numeric.tokens.filter(item => item.status === "EXPANDED").map(item => item.source + " → " + item.spoken_form).join("; ")
+        + ". " + (expanded.note || ""),
+    };
   }
+  const numericExpansion = numericStatus ? {
+    status: numericStatus === "PARTIAL" ? "CONTEXT_REQUIRED" : numericStatus,
+    source: normalized, tokens: numeric.tokens, ruleset: "CLDR-RBNF-km",
+    cldr_revision: "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
+  } : null;
 
   const units = tokenize(normalized);
   const rendered = units.map((unit) => {
