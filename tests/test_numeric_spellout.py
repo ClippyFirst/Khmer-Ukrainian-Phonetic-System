@@ -91,3 +91,13 @@ def test_date_like_input_is_not_silently_treated_as_cardinal():
     result = RuleBasedKhmerEngine().analyze("២០២៦-១២-១៥")
     assert result["numeric_expansion"]["status"] == "CONTEXT_REQUIRED_OR_INVALID"
     assert result["ipa"] == "⟦NUMERIC_CONTEXT_REQUIRED⟧"
+
+
+def test_segmentation_benchmark_can_disable_numeric_pronunciation_expansion():
+    source = "123"
+    result = RuleBasedKhmerEngine().analyze(source, expand_numbers=False)
+    reconstructed = "".join(
+        unit["source"] for unit in result["units"] if unit["source"] != " "
+    )
+    assert reconstructed == source
+    assert "numeric_expansion" not in result
