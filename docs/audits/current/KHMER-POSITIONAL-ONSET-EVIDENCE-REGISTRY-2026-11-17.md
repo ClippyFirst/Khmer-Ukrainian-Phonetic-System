@@ -40,6 +40,6 @@ The registry above remains the 33-character basic-onset inventory. A separate ma
 Python and browser fallback paths consume these pairs only as PROVISIONAL onset-cluster previews. They do not infer a vowel, coda, complete syllable, lexical stress or profile-specific realization. The canonical IPA field remains unresolved; typed IPA carries the unresolved tail and source provenance. Unregistered pairs retain the existing base-onset-only preview. The registry is deliberately not a Cartesian rule over all Unicode 18 subscript targets.
 
 Acceptance update:
-- Exact source-located cluster-pair registry, schema, Python/browser parity and negative controls: implemented; pending exact-head CI.
+- Exact source-located cluster-pair registry, schema, Python/browser parity and negative controls: DONE_VERIFIED by PR #602; exact-head and post-merge main Quality, browser, shared IPA, khPOS and Rust comparison checks passed. Post-merge Pages build/deploy also passed.
 - General COENG/subscript phonology, cluster-conditioned vowel/register behavior, codas and complete profile-matched IPA: PARTIAL / TODO.
 - No independent pronunciation accuracy or gold claim is introduced.
