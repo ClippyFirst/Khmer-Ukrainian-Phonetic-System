@@ -63,16 +63,16 @@ function expandNumericTokens(text, spellout) {
   const right = String.raw`(?![\p{L}\p{M}\p{N}_])`;
   const cardinalLeft = String.raw`(?<![\p{L}\p{M}\p{N}_-])`;
   const protectedPatterns = [
-    { pattern: new RegExp(left + String.raw`[+-]?\p{Nd}+(?:[/:-]\p{Nd}+){1,2}` + right, "gu"), reason: "date_time_range_or_version" },
+    { pattern: new RegExp(left + String.raw`[+-]?\p{Nd}+(?:[/:-]\p{Nd}+)+` + right, "gu"), reason: "date_time_range_or_version" },
     { pattern: new RegExp(left + String.raw`\p{Nd}+(?:\.\p{Nd}+){2,}` + right, "gu"), reason: "version" },
-    { pattern: new RegExp(left + String.raw\`(?:https?://|www\\.)\\S+\` + right, "giu"), reason: "url" },
-    { pattern: new RegExp(left + String.raw\`[\\p{L}\\p{N}._%+-]+@[\\p{L}\\p{N}.-]+(?:\\.[A-Za-z]{2,})?\` + right, "giu"), reason: "email_or_handle" },
-    { pattern: new RegExp(left + String.raw\`@[A-Za-z0-9_]+\` + right, "gu"), reason: "social_handle" },
-    { pattern: new RegExp(left + String.raw\`#\\p{Nd}+\` + right, "gu"), reason: "hashtag_or_identifier" },
-    { pattern: new RegExp(left + String.raw\`(?:USD|EUR|GBP|LAK|MMK|KHR|THB|JPY|CNY|VND)\\s*\\p{Nd}+(?:,\\p{Nd}{3})*(?:\\.\\p{Nd}+)?\` + right, "giu"), reason: "currency_code" },
-    { pattern: new RegExp(left + String.raw\`\\p{Nd}+(?:\\.\\p{Nd}+)?(?:st|nd|rd|th)\` + right, "giu"), reason: "ordinal" },
-    { pattern: new RegExp(left + String.raw\`\\p{Nd}+(?:\\.\\p{Nd}+)?(?:kg|km|cm|mm|mg|ml|lb|oz|°c|°f)\` + right, "giu"), reason: "measurement_unit" },
-    { pattern: new RegExp(left + String.raw\`\\p{Nd}+\\s*[+*/=]\\s*\\p{Nd}+\` + right, "gu"), reason: "mathematical_expression" },
+    { pattern: new RegExp(left + String.raw`(?:https?://|www\.)\S+` + right, "giu"), reason: "url" },
+    { pattern: new RegExp(left + String.raw`[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+(?:\.[A-Za-z]{2,})?` + right, "giu"), reason: "email_or_handle" },
+    { pattern: new RegExp(left + String.raw`@[A-Za-z0-9_]+` + right, "gu"), reason: "social_handle" },
+    { pattern: new RegExp(left + String.raw`#\p{Nd}+` + right, "gu"), reason: "hashtag_or_identifier" },
+    { pattern: new RegExp(left + String.raw`(?:USD|EUR|GBP|LAK|MMK|KHR|THB|JPY|CNY|VND)\s*\p{Nd}+(?:,\p{Nd}{3})*(?:\.\p{Nd}+)?` + right, "giu"), reason: "currency_code" },
+    { pattern: new RegExp(left + String.raw`\p{Nd}+(?:\.\p{Nd}+)?(?:st|nd|rd|th)` + right, "giu"), reason: "ordinal" },
+    { pattern: new RegExp(left + String.raw`\p{Nd}+(?:\.\p{Nd}+)?(?:kg|km|cm|mm|mg|ml|lb|oz|°c|°f)` + right, "giu"), reason: "measurement_unit" },
+    { pattern: new RegExp(left + String.raw`\p{Nd}+\s*[+*/=]\s*\p{Nd}+` + right, "gu"), reason: "mathematical_expression" },
     { pattern: new RegExp(left + String.raw`(?:[$€£¥]\s*\p{Nd}+(?:,\p{Nd}{3})*(?:\.\p{Nd}+)?|\p{Nd}+(?:,\p{Nd}{3})*(?:\.\p{Nd}+)?\s*[%‰])` + right, "gu"), reason: "currency_or_percentage" },
   ];
   const protectedSpans = [];
