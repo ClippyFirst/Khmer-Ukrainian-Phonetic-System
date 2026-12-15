@@ -745,21 +745,6 @@ function confidenceTier(item) {
   return "D";
 }
 
-function convertNonNumeric(normalized, profile, options = {}) {
-  const outputLevel = options.outputLevel ?? "exploratory";
-  const distilledSyllables = options.distilledSyllables ?? null;
-  if (!normalized.trim()) return null;
-  const units = tokenize(normalized);
-  const rendered = units.map((unit) => {
-    if (unit === ZWSP) return { source: unit, ipa: " ", ua: " ", typed_ipa: null, status: "PUNCTUATION", note: "", profile };
-    if (PUNCTUATION.test(unit)) return { source: unit, ipa: unit, ua: unit, typed_ipa: null, status: "PUNCTUATION", note: "", profile };
-    if (/^\\p{N}+$/u.test(unit)) return { source: unit, ipa: unit, ua: unit, typed_ipa: null, status: "NON_LINGUISTIC", note: "Numeric token requires context.", rule_trace: ["NON_LINGUISTIC_NUMERAL_PASSTHROUGH"], profile };
-    const fixture = fixtures[unit];
-    return fixture ? renderFixture(fixture, profile) : renderUnknownUnit(unit, profile, { outputLevel, distilledSyllables });
-  });
-  return { source: normalized, ipa: rendered.map(x=>x.ipa ?? "").join(""), ua: rendered.map(x=>x.ua ?? "").join(""), status: "NOT_ESTABLISHED", units: rendered, note: "Numeric context required.", profile };
-}
-
 function convert(text, profile, options = {}) {
   const outputLevel = options.outputLevel ?? "exploratory";
   const distilledSyllables = options.distilledSyllables ?? null;
@@ -769,6 +754,7 @@ function convert(text, profile, options = {}) {
   const normalized = normalize(text);
   if (!normalized.trim()) return null;
 
+  let numericExpansion = null;
   if (/^[0-9\\u17E0-\\u17E9.,-]+$/u.test(normalized) && [...normalized].some((ch) => /[0-9\\u17E0-\\u17E9]/u.test(ch))) {
     try {
       const spokenForm = spelloutKhmerCardinal(normalized);
@@ -784,13 +770,12 @@ function convert(text, profile, options = {}) {
       };
     } catch (error) {
       if (!(error instanceof NumericContextRequired)) throw error;
-      // Retain the explicit non-linguistic numeral token below, but attach a
-      // visible reason instead of pretending that its digits are IPA.
-      const original = convertNonNumeric(normalized, profile, options);
-      return { ...original, numeric_expansion: {
+      // Keep the existing NON_LINGUISTIC token handling below, but make the
+      // missing reading context explicit in the returned analysis metadata.
+      numericExpansion = {
         status: "CONTEXT_REQUIRED", source: normalized, reason: error.message,
         ruleset: "CLDR-RBNF-km", cldr_revision: "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
-      }, note: "Числовий запис потребує контексту; автоматичне читання не вгадувалося." };
+      };
     }
   }
 
@@ -1106,7 +1091,8 @@ function convert(text, profile, options = {}) {
     tier_coverage: tierCoverage,
     ukrainian_output_kind: ukrainianOutputKind,
     confidence_tier: confidence,
-    note: note + segmentationNote,
+    note: note + segmentationNote + (numericExpansion ? " Числовий запис потребує контексту; автоматичне читання не вгадувалося." : ""),
+    numeric_expansion: numericExpansion,
     profile,
     units: rendered,
     word_segmentation: wordSegmentation,
