@@ -800,3 +800,13 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - Exact PR-head Quality [49615675022 SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49615675022) and browser smoke [49615675061 SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49615675061).
 - Post-merge main Quality/test [49616102499 SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49616102499), browser [49616106108 SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49616106108), build [49616102483 SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49616102483), and Pages deployment [49616102483 SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49616102483).
 - **DONE_VERIFIED:** the COENG onset preview rule is registered against the canonical status vocabulary, linked to the ten-entry source registry and guarded by the integrity test. Runtime scope remains provisional onset-cluster hints only; full COENG phonology, vowels, register, codas and pronunciation accuracy remain PARTIAL / NOT_ASSESSED. Independent IPA gold/audio adjudication remains DEFERRED / OUT OF SCOPE.
+
+
+## Current-main closeout — 2026-12-15 (follow-up)
+
+- Current main: `94a34827ac644ed2e21c289af3c96efb6c8c2824` (PR #604 merged).
+- Exact post-merge main Quality/tests [49617197549 SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49617197549), browser smoke [49617197546 SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49617197546), Pages deployment [49617197453 SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49617197453).
+- **DONE_VERIFIED:** Unicode 18 structural parsing and ROBAT combinatorial tests, ten exact source-located COENG onset candidates, canonical rule-registry linkage, schema/integrity checks and Python/browser parity for the bounded provisional preview path.
+- **PARTIAL:** full consonant-series × vowel × register × coda × syllable-context phonology, lexical segmentation and profile-specific /r/-loss remain incomplete. COENG candidates remain onset-only hints; no complete syllable IPA is inferred.
+- **DEFERRED / OUT OF SCOPE:** independent IPA gold/audio adjudication. Gold remains empty; no empirical accuracy claim.
+- Readiness: engineering-verified research prototype, not linguistically release-ready.
