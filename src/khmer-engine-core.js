@@ -370,7 +370,7 @@ function parseSyllable(raw) {
     register: register.register,
     register_rule: register.rule,
     register_context_rule: register.contextRule,
-    sources: ["unicode17-ch16", ...(subscripts.length ? ["r12a-orthography"] : []), ...(subscriptIndependentVowels.length ? ["unicode18-ch16"] : [])],
+    sources: ["unicode17-ch16", ...(register.contextRule ? ["r12a-orthography"] : []), ...(subscriptIndependentVowels.length ? ["unicode18-ch16"] : [])],
     subscripts,
     subscript_independent_vowels: subscriptIndependentVowels,
     additional_consonants: additionalConsonants,
