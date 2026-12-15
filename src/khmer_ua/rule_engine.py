@@ -14,7 +14,7 @@ from typing import Any
 from .data import CONSONANTS
 from .normalize import normalize_khmer
 from .parser import analyze as analyze_structure
-from .numeric import NumericContextRequired, spellout_cardinal
+from .numeric import NumericContextRequired, spellout_cardinal, expand_numeric_tokens
 from .word_segmenter import describe_word_segmentation, segment_words
 from .phonetic_result import PhoneticResult, PhoneticUnitResult, PhoneticUncertainty
 from .ipa_result import from_ipa, from_provisional_ipa, from_provisional_full_ipa, from_unknown_source_unit
@@ -470,6 +470,23 @@ class RuleBasedKhmerEngine:
                 "phonetic_result": PhoneticResult((), False, False).to_dict(),
             }
 
+        expanded_text, numeric_tokens = expand_numeric_tokens(normalized)
+        if expanded_text != normalized:
+            expanded = self.analyze(expanded_text)
+            expanded["input"] = text
+            expanded["normalized"] = normalized
+            context_required = any(item["status"] != "EXPANDED" for item in numeric_tokens)
+            expanded["numeric_expansion"] = {
+                "status": "PARTIAL" if context_required else "EXPANDED",
+                "source": normalized, "expanded_text": expanded_text,
+                "tokens": numeric_tokens, "ruleset": "CLDR-RBNF-km",
+                "cldr_revision": "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
+            }
+            if context_required:
+                expanded["status"] = "EVIDENCE_LIMITED"
+                expanded["note"] = (expanded.get("note", "") + " Числові фрагменти з неоднозначним контекстом не вгадувалися.")
+            return expanded
+
         tokens = _tokenize_input(normalized)
         rendered: list[dict[str, Any]] = []
         for token in tokens:
@@ -673,6 +690,15 @@ class RuleBasedKhmerEngine:
                         "lexical_ua_reference", "lexical_mapping_agrees"):
                 if key in linguistic[0]:
                     result[key] = linguistic[0][key]
+        if numeric_tokens:
+            result["numeric_expansion"] = {
+                "status": "CONTEXT_REQUIRED", "source": normalized,
+                "tokens": numeric_tokens, "ruleset": "CLDR-RBNF-km",
+                "cldr_revision": "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
+            }
+            result["note"] += " Числові фрагменти з неоднозначним контекстом не вгадувалися."
+            if result["status"] == "PROPOSED":
+                result["status"] = "EVIDENCE_LIMITED"
         return result
 
 
