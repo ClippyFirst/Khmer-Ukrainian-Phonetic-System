@@ -11,7 +11,7 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
-from .data import CONSONANTS
+from .data import CONSONANTS, COENG_ONSET_CANDIDATES
 from .normalize import normalize_khmer
 from .parser import analyze as analyze_structure
 from .numeric import NumericContextRequired, spellout_cardinal, expand_numeric_tokens
@@ -192,16 +192,17 @@ def _tokenize_input(text: str) -> list[str]:
 
 
 def _provisional_preview(structure: Any, source_text: str | None = None) -> dict[str, Any] | None:
-    """Expose only registered onset IPA; never infer a vowel from an incomplete unit."""
+    """Expose source-located onset hints; a COENG hint never fills a syllable."""
     syllables = structure.phonological_representation.get("syllables", [])
     consonant_by_char = {item.get("char"): item for item in CONSONANTS}
     if not syllables and source_text and source_text[0] in consonant_by_char:
-        # Even when the syllable parser withholds its structure, a token that
-        # begins with a registered Khmer consonant can expose that consonant's
-        # onset only. Do not scan past a leading vowel/sign or guess a base.
         syllables = [{"raw_text": source_text, "base_consonant": source_text[0]}]
     if not syllables:
         return None
+    cluster_by_pair = {
+        (entry["base"], entry["subscript"]): entry
+        for entry in COENG_ONSET_CANDIDATES["entries"]
+    }
     previews = []
     for unit in syllables:
         raw_text = unit.get("raw_text", "")
@@ -212,7 +213,17 @@ def _provisional_preview(structure: Any, source_text: str | None = None) -> dict
             base = source_text[0]
         if not base and raw_text and raw_text[0] in consonant_by_char:
             base = raw_text[0]
-        onset = unit.get("phonology", {}).get("onset_ipa")
+        subscripts = unit.get("subscripts") or []
+        cluster_entry = (
+            cluster_by_pair.get((base, subscripts[0]))
+            if base and len(subscripts) == 1
+            and unit.get("status") != "INVALID_OR_UNSUPPORTED"
+            else None
+        )
+        onset = (
+            cluster_entry["onset_ipa"] if cluster_entry
+            else unit.get("phonology", {}).get("onset_ipa")
+        )
         if not onset and base:
             onset = consonant_by_char.get(base, {}).get("onset_ipa")
         if not base or not onset:
@@ -221,13 +232,31 @@ def _provisional_preview(structure: Any, source_text: str | None = None) -> dict
                 provenance=("KHMER-PREVIEW-UNRESOLVED-SOURCE",),
             )
             previews.append({
-                "source": raw_text,
-                "ipa": None,
+                "source": raw_text, "ipa": None,
                 "ukrainian": adapt_phonetic_result(typed) or "???",
-                "status": "UNRESOLVED",
-                "position": None,
-                "rule_id": None,
-                "unresolved_graphemes": list(raw_text),
+                "status": "UNRESOLVED", "position": None, "rule_id": None,
+                "unresolved_graphemes": list(raw_text), "typed_ipa": typed.to_dict(),
+            })
+            continue
+        if cluster_entry:
+            recognized = {base, "\u17D2" + subscripts[0], "\u200c"}
+            unresolved = [ch for ch in raw_text if ch not in recognized]
+            typed = from_provisional_ipa(
+                onset,
+                unresolved_graphemes=tuple(unresolved) or ("UNKNOWN_REMAINDER",),
+                provenance=("KHMER-PREVIEW-COENG-ONSET-IPA-V1", "r12a-orthography"),
+                uncertainty=("COENG_ONSET_ONLY_PROFILE_UNVERIFIED",),
+            )
+            previews.append({
+                "source": raw_text, "ipa": onset,
+                "ukrainian": adapt_phonetic_result(typed) or "???",
+                "status": "PROVISIONAL", "position": "onset_cluster",
+                "rule_id": "KHMER-PREVIEW-COENG-ONSET-IPA-V1",
+                "candidate_id": cluster_entry["entry_id"],
+                "unresolved_graphemes": unresolved or ["UNKNOWN_REMAINDER"],
+                "warnings": ["COENG_ONSET_ONLY", "VOWEL_CODA_NOT_INFERRED"],
+                "evidence": ["r12a-orthography"],
+                "source_locator": cluster_entry["source_locator"],
                 "typed_ipa": typed.to_dict(),
             })
             continue
@@ -241,13 +270,10 @@ def _provisional_preview(structure: Any, source_text: str | None = None) -> dict
             provenance=("KHMER-PREVIEW-ONSET-IPA-V1", "r12a-orthography"),
             uncertainty=("CONSONANT_POSITION_OR_RIME_NOT_ESTABLISHED",),
         )
-        rendered = adapt_phonetic_result(typed) or "???"
         previews.append({
-            "source": raw_text,
-            "ipa": onset,
-            "ukrainian": rendered,
-            "status": "PROVISIONAL",
-            "position": "onset",
+            "source": raw_text, "ipa": onset,
+            "ukrainian": adapt_phonetic_result(typed) or "???",
+            "status": "PROVISIONAL", "position": "onset",
             "rule_id": "KHMER-PREVIEW-ONSET-IPA-V1",
             "unresolved_graphemes": unresolved or [base],
             "warnings": ["CONSONANT_POSITION_OR_RIME_NOT_ESTABLISHED"],
