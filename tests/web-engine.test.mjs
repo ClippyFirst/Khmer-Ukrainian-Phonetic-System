@@ -243,7 +243,7 @@ console.log("web-engine structural tests: PASS");
 const sourceGuard = fs.readFileSync("src/main.js", "utf8") + "\n" + fs.readFileSync("src/khmer-engine-core.js", "utf8");
 if (/const\s+shifter\s*=\s*shifters\[0\]/u.test(sourceGuard)) throw new Error("register-shifter resolver uses an undefined shifters variable");
 if (!sourceGuard.includes("const shifter = structural[positions[0]]")) throw new Error("register-shifter resolver is not reading the structurally detected shifter");
-if (!sourceGuard.includes('partial_candidate_kind: "ONSET_ONLY"')) throw new Error("provisional Khmer onset fallback is missing");
+if (!sourceGuard.includes('partial_candidate_kind: clusterCandidate ? "ONSET_CLUSTER_ONLY" : "ONSET_ONLY"')) throw new Error("provisional Khmer onset fallback is missing");
 if (!sourceGuard.includes('provisional_ipa: onsetIpa')) throw new Error("provisional Khmer IPA preview is missing");
 if (!sourceGuard.includes('const provisionalUkrainian = adaptPhoneticResult(typedPreview) ?? "???"')) throw new Error("provisional Khmer Ukrainian preview must use the typed IPA adapter and retain the uncertainty marker");
 if (!sourceGuard.includes('unit.partial_candidate_kind === "ONSET_ONLY"')) throw new Error("Khmer provisional preview is not shown separately from canonical output");
