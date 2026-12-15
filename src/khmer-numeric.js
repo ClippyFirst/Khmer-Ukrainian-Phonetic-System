@@ -63,7 +63,7 @@ function expandNumericTokens(text, spellout) {
   const right = String.raw`(?![\p{L}\p{M}\p{N}_])`;
   const cardinalLeft = String.raw`(?<![\p{L}\p{M}\p{N}_-])`;
   const protectedPatterns = [
-    { pattern: new RegExp(left + String.raw`[+-]?\p{Nd}+(?:[/:-]\p{Nd}+)+` + right, "gu"), reason: "date_time_range_or_version" },
+    { pattern: new RegExp(left + String.raw`[+-]?\p{Nd}+(?:\s*(?:[/:-]|[–—])\s*\p{Nd}+)+` + right, "gu"), reason: "date_time_range_or_version" },
     { pattern: new RegExp(left + String.raw`\p{Nd}+-[\p{L}][\p{L}\p{M}\p{N}_-]*` + right, "gu"), reason: "hyphenated_identifier" },
     { pattern: new RegExp(left + String.raw`\p{Nd}+(?:\.\p{Nd}+){2,}` + right, "gu"), reason: "version" },
     { pattern: new RegExp(left + String.raw`(?:https?://|www\.)\S+` + right, "giu"), reason: "url" },
