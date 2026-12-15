@@ -3,6 +3,20 @@ import pytest
 from khmer_ua import RuleBasedKhmerEngine, spellout_cardinal, NumericContextRequired
 
 
+def test_mixed_text_cardinal_tokens_expand_before_ipa():
+    result = RuleBasedKhmerEngine().analyze("ខ្មែរ 123")
+    assert result["numeric_expansion"]["status"] == "EXPANDED"
+    assert result["numeric_expansion"]["tokens"][0]["source"] == "123"
+    assert result["numeric_expansion"]["tokens"][0]["spoken_form"] == "មួយ\u200bរយ\u200bម្ភៃ\u200bបី"
+    assert result["input"] == "ខ្មែរ 123"
+
+
+def test_mixed_text_date_is_not_guessed_as_a_cardinal():
+    result = RuleBasedKhmerEngine().analyze("ខ្មែរ ២០២៦-១២-១៥")
+    assert result["numeric_expansion"]["status"] == "CONTEXT_REQUIRED"
+    assert result["status"] != "PROPOSED"
+
+
 def test_all_ten_khmer_digit_graphemes_have_spellout_forms():
     expected = ["សូន្យ", "មួយ", "ពីរ", "បី", "បួន", "ប្រាំ", "ប្រាំមួយ", "ប្រាំពីរ", "ប្រាំបី", "ប្រាំបួន"]
     assert [spellout_cardinal(str(i)) for i in range(10)] == expected
