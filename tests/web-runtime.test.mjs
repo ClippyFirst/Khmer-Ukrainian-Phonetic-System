@@ -222,12 +222,13 @@ assert.equal(mixedScriptNumeralResult.phonetic_result.units[3].ipa_kind, "NOT_AP
 assert.deepEqual(mixedScriptNumeralResult.phonetic_result.units[3].uncertainty, []);
 assert.equal(mixedScriptNumeralResult.ipa, "/kɑː/⟦INVALID_OR_UNSUPPORTED⟧/kɔː/៦១១");
 const numeralOnlyResult = convert("៦១១", "khmer-pph-careful-citation-v1");
-assert.equal(numeralOnlyResult.status, "NOT_ESTABLISHED");
+assert.equal(numeralOnlyResult.source, "៦១១");
+assert.equal(numeralOnlyResult.numeric_expansion.status, "EXPANDED");
+assert.equal(numeralOnlyResult.numeric_expansion.spoken_form, "ប្រាំមួយ\\u200bរយ\\u200bដប់\\u200bមួយ");
 assert.equal(numeralOnlyResult.complete, false);
-assert.equal(numeralOnlyResult.ipa, "៦១១");
-assert.equal(numeralOnlyResult.ua, "៦១១");
-assert.equal(numeralOnlyResult.phonetic_result.units[0].status, "NON_LINGUISTIC");
-assert.equal(numeralOnlyResult.phonetic_result.units[0].ipa_kind, "NOT_APPLICABLE");
+assert.notEqual(numeralOnlyResult.ipa, "៦១១");
+assert.ok(["PROVISIONAL", "EVIDENCE_LIMITED", "NOT_ESTABLISHED"].includes(numeralOnlyResult.status));
+assert.ok(numeralOnlyResult.phonetic_result.units.length > 0);
 console.log("Mixed-script and Khmer numeral boundaries: PASS");
 
 console.log("web-runtime regression tests: PASS");
