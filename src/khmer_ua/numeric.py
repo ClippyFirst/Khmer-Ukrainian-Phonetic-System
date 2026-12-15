@@ -113,10 +113,19 @@ def expand_numeric_tokens(text: str) -> tuple[str, list[dict]]:
     protected_patterns = (
         (re.compile(r"(?<!\\w)[+-]?\\d+(?:[/:.-]\\d+){1,2}(?!\\w)"), "date_time_range_or_version"),
         (re.compile(r"(?<!\\w)\\d+(?:\\.\\d+){2,}(?!\\w)"), "version"),
-        (re.compile(r"(?<!\\w)(?:[$€£¥]\\s*\\d+(?:[.,]\\d+)?|\\d+(?:[.,]\\d+)?\\s*[%‰])(?!\\w)"), "currency_or_percentage"),
+        (re.compile(r"(?<!\\w)(?:[$€£¥]\\s*\\d+(?:,\\d{3})*(?:\\.\\d+)?|\\d+(?:,\\d{3})*(?:\\.\\d+)?\\s*[%‰])(?!\\w)"), "currency_or_percentage"),
     )
     protected = []
     records = []
+    comma_runs = re.compile(r"(?<!\\w)\\d+(?:,\\d+)+(?!\\w)")
+    valid_grouping = re.compile(r"\\d{1,3}(?:,\\d{3})+")
+    for match in comma_runs.finditer(source):
+        if not valid_grouping.fullmatch(match.group()):
+            protected.append((match.start(), match.end()))
+            records.append({
+                "source": match.group(), "start": match.start(), "end": match.end(),
+                "status": "INVALID", "reason": "invalid thousands grouping",
+            })
     for pattern, reason in protected_patterns:
         for match in pattern.finditer(source):
             if any(match.start() < end and match.end() > start for start, end in protected):
