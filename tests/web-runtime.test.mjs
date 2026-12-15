@@ -224,7 +224,7 @@ assert.equal(mixedScriptNumeralResult.ipa, "/kɑː/⟦INVALID_OR_UNSUPPORTED⟧/
 const numeralOnlyResult = convert("៦១១", "khmer-pph-careful-citation-v1");
 assert.equal(numeralOnlyResult.source, "៦១១");
 assert.equal(numeralOnlyResult.numeric_expansion.status, "EXPANDED");
-assert.equal(numeralOnlyResult.numeric_expansion.spoken_form, "ប្រាំមួយ​រយ​ដប់​មួយ");
+assert.equal(numeralOnlyResult.numeric_expansion.tokens[0].spoken_form, "ប្រាំមួយ​រយ​ដប់​មួយ");
 assert.equal(numeralOnlyResult.complete, false);
 assert.notEqual(numeralOnlyResult.ipa, "៦១១");
 assert.ok(["PROVISIONAL", "EVIDENCE_LIMITED", "NOT_ESTABLISHED"].includes(numeralOnlyResult.status));
