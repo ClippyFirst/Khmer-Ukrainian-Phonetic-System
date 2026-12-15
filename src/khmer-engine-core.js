@@ -181,18 +181,33 @@ function tokenize(text) {
   return units;
 }
 
-function resolveRegister(base, raw) {
+const COENG_BASE_REGISTER_EXCEPTIONS = new Set(["ង", "ញ", "ន", "ម", "យ", "រ", "ល", "វ"]);
+
+function resolveRegister(base, raw, subscripts = []) {
   const structural = [...raw].filter((char) => char !== ZWNJ);
   const positions = structural.flatMap((char, index) => SHIFTERS.has(char) ? [index] : []);
-  if (!positions.length) return { register: base.register, rule: null, status: "ESTABLISHED_STRUCTURE" };
-  if (positions.length > 1) return { register: base.register, rule: "MULTIPLE_REGISTER_SHIFTERS", status: "EVIDENCE_LIMITED" };
-  if (positions[0] !== 1) return { register: base.register, rule: "MISPLACED_REGISTER_SHIFTER", status: "EVIDENCE_LIMITED" };
+  if (!positions.length) {
+    if (subscripts.length === 1) {
+      const subscript = CONSONANTS[subscripts[0]];
+      if (!subscript?.register) return { register: base.register, rule: null, contextRule: "COENG_SUBSCRIPT_REGISTER_UNRESOLVED", status: "EVIDENCE_LIMITED" };
+      if (COENG_BASE_REGISTER_EXCEPTIONS.has(subscripts[0])) {
+        return { register: base.register, rule: null, contextRule: "COENG_SUBSCRIPT_BASE_REGISTER_EXCEPTION", status: "ESTABLISHED_STRUCTURE" };
+      }
+      return { register: subscript.register, rule: null, contextRule: "COENG_SUBSCRIPT_REGISTER", status: "ESTABLISHED_STRUCTURE" };
+    }
+    if (subscripts.length > 1) {
+      return { register: base.register, rule: null, contextRule: "MULTIPLE_COENG_REGISTER_UNRESOLVED", status: "EVIDENCE_LIMITED" };
+    }
+    return { register: base.register, rule: null, contextRule: null, status: "ESTABLISHED_STRUCTURE" };
+  }
+  if (positions.length > 1) return { register: base.register, rule: "MULTIPLE_REGISTER_SHIFTERS", contextRule: null, status: "EVIDENCE_LIMITED" };
+  if (positions[0] !== 1) return { register: base.register, rule: "MISPLACED_REGISTER_SHIFTER", contextRule: null, status: "EVIDENCE_LIMITED" };
   const shifter = structural[positions[0]];
-  if (!SHIFTER_ELIGIBILITY[shifter]?.has(base.char)) return { register: base.register, rule: "NON_STANDARD_SHIFTER_USE", status: "EVIDENCE_LIMITED" };
-  if (base.char === "ប" && shifter === "៉") return { register: "first", rule: "BA_TO_PA_EXCEPTION", status: "ESTABLISHED_STRUCTURE" };
-  if (shifter === "៉" && base.register === "second") return { register: "first", rule: "MUUSIKATOAN", status: "ESTABLISHED_STRUCTURE" };
-  if (shifter === "៊" && base.register === "first") return { register: "second", rule: "TRIISAP", status: "ESTABLISHED_STRUCTURE" };
-  return { register: base.register, rule: "NON_STANDARD_SHIFTER_USE", status: "EVIDENCE_LIMITED" };
+  if (!SHIFTER_ELIGIBILITY[shifter]?.has(base.char)) return { register: base.register, rule: "NON_STANDARD_SHIFTER_USE", contextRule: null, status: "EVIDENCE_LIMITED" };
+  if (base.char === "ប" && shifter === "៉") return { register: "first", rule: "BA_TO_PA_EXCEPTION", contextRule: null, status: "ESTABLISHED_STRUCTURE" };
+  if (shifter === "៉" && base.register === "second") return { register: "first", rule: "MUUSIKATOAN", contextRule: null, status: "ESTABLISHED_STRUCTURE" };
+  if (shifter === "៊" && base.register === "first") return { register: "second", rule: "TRIISAP", contextRule: null, status: "ESTABLISHED_STRUCTURE" };
+  return { register: base.register, rule: "NON_STANDARD_SHIFTER_USE", contextRule: null, status: "EVIDENCE_LIMITED" };
 }
 
 
@@ -347,13 +362,14 @@ function parseSyllable(raw) {
       reason: "Unknown character(s) inside Khmer orthographic unit: " + unknownCodepoints(unknown).join(", ") + ".", orthographic_structure,
     };
   }
-  const register = resolveRegister(CONSONANTS[base], raw);
+  const register = resolveRegister(CONSONANTS[base], raw, subscripts);
   return {
     status: register.status,
     raw,
     base,
     register: register.register,
     register_rule: register.rule,
+    register_context_rule: register.contextRule,
     subscripts,
     subscript_independent_vowels: subscriptIndependentVowels,
     additional_consonants: additionalConsonants,
