@@ -1,0 +1,31 @@
+import pytest
+
+from khmer_ua.numeric import spellout_cardinal, NumericContextRequired
+
+
+def test_khmer_and_ascii_digits_share_cardinal_rules():
+    assert spellout_cardinal("១២៣") == "មួយ\u200bរយ\u200bម្ភៃ\u200bបី"
+    assert spellout_cardinal("123") == "មួយ\u200bរយ\u200bម្ភៃ\u200bបី"
+
+
+def test_place_value_and_compound_digit_words():
+    assert spellout_cardinal("២០២៦") == "ពីរ\u200bពាន់\u200bម្ភៃ\u200bប្រាំមួយ"
+    assert spellout_cardinal("៦") == "ប្រាំមួយ"
+
+
+def test_decimal_digits_are_spelled_individually_after_decimal_marker():
+    assert spellout_cardinal("១.០៥") == "មួយ\u200bចុច\u200bសូន្យ\u200bប្រាំ"
+
+
+def test_negative_number_uses_locale_word():
+    assert spellout_cardinal("-១២") == "ដក\u200bដប់\u200bពីរ"
+
+
+def test_date_like_token_requires_context_instead_of_guessing_cardinal():
+    with pytest.raises(NumericContextRequired):
+        spellout_cardinal("២០២៦-១២-១៥")
+
+
+def test_invalid_grouping_is_rejected():
+    with pytest.raises(ValueError):
+        spellout_cardinal("12,34")
