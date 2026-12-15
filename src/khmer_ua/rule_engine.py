@@ -239,8 +239,8 @@ def _provisional_preview(structure: Any, source_text: str | None = None) -> dict
             })
             continue
         if cluster_entry:
-            recognized = {base, "\u17D2" + subscripts[0], "\u200c"}
-            unresolved = [ch for ch in raw_text if ch not in recognized]
+            unresolved_text = raw_text.replace("\u17D2" + subscripts[0], "", 1).replace(base, "", 1).replace("\u200c", "")
+            unresolved = list(unresolved_text)
             typed = from_provisional_ipa(
                 onset,
                 unresolved_graphemes=tuple(unresolved) or ("UNKNOWN_REMAINDER",),
