@@ -371,7 +371,14 @@ if (typeof document !== "undefined") {
       });
     }
     unitDetails.hidden = activeMode !== "phonetic" || outputLevelMode === "strict" || (data.units.every((unit) => unit.status === "PUNCTUATION") && !data.external_candidates?.length);
-    const notice = getStatusNotice(data);
+    const numericNotice = data.numeric_expansion?.status === "EXPANDED"
+      ? "Числові записи перед IPA-аналізом розгорнуто: "
+        + (data.numeric_expansion.tokens || []).filter((item) => item.status === "EXPANDED")
+          .map((item) => item.source + " → " + item.spoken_form).join("; ") + "."
+      : data.numeric_expansion?.status === "CONTEXT_REQUIRED"
+        ? "Числовий запис потребує контексту; автоматичне читання не вгадувалося."
+        : "";
+    const notice = [numericNotice, getStatusNotice(data)].filter(Boolean).join(" ");
     issue.hidden = activeMode !== "phonetic" || !notice;
     if (!issue.hidden) {
       $("issue-text").textContent = notice;
