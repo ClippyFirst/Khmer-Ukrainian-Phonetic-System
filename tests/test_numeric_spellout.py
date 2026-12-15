@@ -116,3 +116,24 @@ def test_spaced_date_and_range_are_not_spelled_as_separate_cardinals():
     expanded, records = expand_numeric_tokens(source)
     assert expanded == source
     assert [item["status"] for item in records] == ["CONTEXT_REQUIRED", "CONTEXT_REQUIRED"]
+
+
+def test_cldr_place_value_boundaries():
+    cases = {
+        "10": "ដប់",
+        "11": "ដប់\\u200bមួយ",
+        "20": "ម្ភៃ",
+        "21": "ម្ភៃ\\u200bមួយ",
+        "30": "សាមសិប",
+        "99": "កៅសិប\\u200bប្រាំបួន",
+        "100": "មួយ\\u200bរយ",
+        "101": "មួយ\\u200bរយ\\u200bមួយ",
+        "1000": "មួយ\\u200bពាន់",
+        "1001": "មួយ\\u200bពាន់\\u200bមួយ",
+        "10000": "មួយ\\u200bម៉ឺន",
+        "100000": "មួយ\\u200bសែន",
+        "1000000": "មួយ\\u200bលាន",
+        "10000000000": "មួយ\\u200bពាន់\\u200bកោដិ",
+    }
+    for source, expected in cases.items():
+        assert spellout_cardinal(source) == expected
