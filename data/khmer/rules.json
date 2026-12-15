@@ -34,5 +34,14 @@
     "status": "ESTABLISHED",
     "source": "unicode17-ch16",
     "source_locator": "Unicode 17.0.0 Chapter 16 §16.4 Khmer, “Consonant Shifters” and Table 16-6"
+  },
+  {
+    "rule_id": "KHMER-PREVIEW-COENG-ONSET-IPA-V1",
+    "domain": "orthography_to_phonology",
+    "input": "exact source-located base + COENG + subscript pairs in coeng-onset-candidates.json",
+    "output": "provisional onset-cluster IPA only; all remaining graphemes unresolved",
+    "status": "PROVISIONAL",
+    "source": "r12a-orthography",
+    "source_locator": "Richard Ishida, Khmer (Cambodian) Orthography Notes, sections Onsets and Combining characters & stacks; exact examples listed in data/khmer/coeng-onset-candidates.json"
   }
 ]
