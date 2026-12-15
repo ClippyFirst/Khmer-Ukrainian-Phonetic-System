@@ -229,3 +229,42 @@ def test_unicode_18_basic_base_vowel_and_coeng_inventory_is_exhaustively_structu
     # The serialized contract remains explicitly orthographic; no IPA is
     # attached by this grammar-level exhaustive regression.
     assert "ipa" not in parse_orthographic_syllables("ខ្ញុំ").to_dict()
+
+
+def test_unicode_18_robat_initial_and_post_subscript_positions_cover_full_inventory():
+    from khmer_ua.data import CONSONANTS, SIGNS
+
+    consonants = [item["char"] for item in CONSONANTS]
+    independent_vowels = [
+        item["char"] for item in SIGNS if item.get("kind") == "independent_vowel"
+    ]
+    bases = consonants + independent_vowels
+    subscript_targets = consonants + independent_vowels
+
+    for base in bases:
+        initial = parse_orthographic_syllables(base + "៌")
+        assert initial.status == "PARSED", (base, initial.to_dict())
+        alternatives = initial.alternatives[0].syllables[0].grammar_alternatives
+        assert any("INITIAL_ROBAT" in item.grammar_roles for item in alternatives)
+
+    for base in bases:
+        for subscript in subscript_targets:
+            post_subscript = parse_orthographic_syllables(base + "្" + subscript + "៌")
+            assert post_subscript.status == "PARSED", (base, subscript, post_subscript.to_dict())
+            roles = [
+                role
+                for alternative in post_subscript.alternatives[0].syllables[0].grammar_alternatives
+                for role in alternative.grammar_roles
+            ]
+            assert "SUBSCRIPT_CLUSTER" in roles
+            assert "ROBAT_AFTER_SUBSCRIPT" in roles
+
+            initial_then_subscript = parse_orthographic_syllables(base + "៌្" + subscript)
+            assert initial_then_subscript.status in {"PARSED", "AMBIGUOUS"}
+            role_alternatives = [
+                alternative.grammar_roles
+                for parse_alternative in initial_then_subscript.alternatives
+                for alternative in parse_alternative.syllables[0].grammar_alternatives
+            ]
+            assert any("INITIAL_ROBAT" in roles for roles in role_alternatives)
+            assert any("SUBSCRIPT_CLUSTER" in roles for roles in role_alternatives)
