@@ -290,7 +290,7 @@ function parseSyllable(raw) {
     }
     if (INDEPENDENT_VOWELS.has(first)) {
       return {
-        status: "ESTABLISHED_STRUCTURE", raw, base: null, register: null,
+        status: "ESTABLISHED_STRUCTURE", raw, base: null, register: null, sources: ["unicode17-ch16"],
         subscripts: [], subscript_independent_vowels: [], additionalConsonants: [],
         vowelSigns: [], independent_vowel: first, unknown: [],
         graphemes: [{ text: first, kind: "independent_vowel" }],
