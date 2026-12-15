@@ -764,6 +764,7 @@ function convert(text, profile, options = {}) {
     return {
       ...expanded,
       source: normalized,
+      status: numericStatus === "PARTIAL" ? "EVIDENCE_LIMITED" : expanded.status,
       numeric_expansion: {
         status: numericStatus, source: normalized, expanded_text: numeric.text,
         tokens: numeric.tokens, ruleset: "CLDR-RBNF-km",
