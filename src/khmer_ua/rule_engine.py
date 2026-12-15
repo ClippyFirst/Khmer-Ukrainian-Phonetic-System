@@ -14,6 +14,7 @@ from typing import Any
 from .data import CONSONANTS
 from .normalize import normalize_khmer
 from .parser import analyze as analyze_structure
+from .numeric import NumericContextRequired, spellout_cardinal
 from .word_segmenter import describe_word_segmentation, segment_words
 from .phonetic_result import PhoneticResult, PhoneticUnitResult, PhoneticUncertainty
 from .ipa_result import from_ipa, from_provisional_ipa, from_provisional_full_ipa, from_unknown_source_unit
@@ -427,6 +428,39 @@ class RuleBasedKhmerEngine:
 
     def analyze(self, text: str) -> dict[str, Any]:
         normalized = normalize_khmer(text)
+        if normalized and any(ch.isdecimal() for ch in normalized) and all(
+            ch.isdecimal() or ch in ".,-" for ch in normalized
+        ):
+            try:
+                spoken_form = spellout_cardinal(normalized)
+            except (NumericContextRequired, ValueError) as exc:
+                return {
+                    "input": text, "normalized": normalized, "profile": self.profile,
+                    "engine": self.engine_id, "deterministic": True,
+                    "ipa": "⟦NUMERIC_CONTEXT_REQUIRED⟧", "ukrainian": "???",
+                    "status": "NOT_ESTABLISHED", "confidence_tier": "D",
+                    "rule_trace": ["NUMERIC_CONTEXT_REQUIRED"],
+                    "reason": str(exc), "evidence": [], "units": [],
+                    "provisional_candidates": [],
+                    "phonetic_result": PhoneticResult((), False, False).to_dict(),
+                    "numeric_expansion": {
+                        "status": "CONTEXT_REQUIRED_OR_INVALID", "source": normalized,
+                        "reason": str(exc), "ruleset": "CLDR-RBNF-km",
+                        "cldr_revision": "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
+                    },
+                }
+            expanded = self.analyze(spoken_form)
+            expanded["input"] = text
+            expanded["normalized"] = normalized
+            expanded["numeric_expansion"] = {
+                "status": "EXPANDED", "source": normalized,
+                "spoken_form": spoken_form, "ruleset": "CLDR-RBNF-km",
+                "cldr_revision": "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
+            }
+            expanded["rule_trace"] = list(dict.fromkeys(
+                ["NUMERIC_SPELLOUT:CLDR-RBNF-km"] + expanded.get("rule_trace", [])
+            ))
+            return expanded
         if not normalized:
             return {
                 "input": text, "normalized": normalized, "profile": self.profile,
