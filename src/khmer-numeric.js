@@ -63,7 +63,7 @@ function expandNumericTokens(text, spellout) {
   const right = String.raw`(?![\p{L}\p{M}\p{N}_])`;
   const cardinalLeft = String.raw`(?<![\p{L}\p{M}\p{N}_-])`;
   const protectedPatterns = [
-    { pattern: new RegExp(left + String.raw`[+-]?\p{Nd}+(?:[/:.-]\p{Nd}+){1,2}` + right, "gu"), reason: "date_time_range_or_version" },
+    { pattern: new RegExp(left + String.raw`[+-]?\p{Nd}+(?:[/:-]\p{Nd}+){1,2}` + right, "gu"), reason: "date_time_range_or_version" },
     { pattern: new RegExp(left + String.raw`\p{Nd}+(?:\.\p{Nd}+){2,}` + right, "gu"), reason: "version" },
     { pattern: new RegExp(left + String.raw`(?:[$€£¥]\s*\p{Nd}+(?:,\p{Nd}{3})*(?:\.\p{Nd}+)?|\p{Nd}+(?:,\p{Nd}{3})*(?:\.\p{Nd}+)?\s*[%‰])` + right, "gu"), reason: "currency_or_percentage" },
   ];
