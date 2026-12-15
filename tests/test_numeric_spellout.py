@@ -1,6 +1,6 @@
 import pytest
 
-from khmer_ua import RuleBasedKhmerEngine, spellout_cardinal, NumericContextRequired
+from khmer_ua import RuleBasedKhmerEngine, spellout_cardinal, expand_numeric_tokens, NumericContextRequired
 
 
 def test_mixed_text_cardinal_tokens_expand_before_ipa():
