@@ -704,12 +704,12 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 
 ### Task ledger
 
-- **PARTIAL — CLDR cardinal spellout:** locale-specific number spellout modules added for Lao (`lo`), Burmese (`my`) and Khmer (`km`), pinned to Unicode CLDR commit `dcd3a6bf709b98824148aac44e2417e3fc12ce94`. Native-script and ASCII digits, cardinal integers, decimal digit-by-digit tails, negatives and validated comma grouping are covered by new tests.
-- **PARTIAL — IPA pipeline integration:** numeric-only input now expands to source-language spoken orthography and enters the existing IPA-first engine. Original numeric input and the generated spoken form are retained in `numeric_expansion` metadata. This does not claim every resulting syllable has established IPA.
+- **PARTIAL — CLDR cardinal spellout:** locale-specific number spellout modules added for Lao (`lo`), Burmese (`my`) and Khmer (`km`), pinned to Unicode CLDR commit `dcd3a6bf709b98824148aac44e2417e3fc12ce94`. Native-script and ASCII digits, cardinal integers, locale-specific decimal tails (Lao/Khmer digit-by-digit; Burmese cardinal fractional tail), negatives, valid comma grouping and invalid grouping rejection are covered by new tests.
+- **PARTIAL — IPA pipeline integration:** standalone and mixed-text numeric tokens now expand to source-language spoken orthography and enters the existing IPA-first engine. Original numeric input, spoken form, token status and source spans are retained in `numeric_expansion` metadata. This does not claim every resulting syllable has established IPA.
 - **PARTIAL — context-sensitive numeric forms:** date/time/range/identifier-like tokens are withheld with an explicit context-required status rather than silently read as cardinals.
-- **TODO — mixed text:** numbers embedded inside ordinary source-language phrases are not yet expanded automatically.
+- **PARTIAL — mixed text:** standalone numeric tokens inside ordinary phrases expand when bounded by punctuation/whitespace. Attached forms such as `word123`, `ABC-123`, and ambiguous digit runs remain unresolved rather than guessed.
 - **TODO — numeric modes:** date, time, year, currency, percentage, ordinal, phone/identifier digit-by-digit and mathematical-expression reading modes need explicit rules and tests.
-- **TODO — browser parity:** the Python path is updated; the browser/JavaScript runtime, exported model and browser smoke tests still need equivalent numeric expansion and source-offset preservation.
+- **PARTIAL — browser parity:** browser JavaScript mirrors the locale spellout and mixed-text expansion; browser tests are included. Python offsets count Unicode code points while JavaScript offsets count UTF-16 code units; a common offset contract remains TODO.
 - **TODO — full grapheme coverage:** this numeric work does not complete the consonant/vowel/sign/conjunct × syllable-position × context matrix. All unsupported or ambiguous combinations still need explicit typed status and source-grounded IPA coverage.
 - **BLOCKED — independent phonetic gold:** CLDR supplies orthographic number spellout, not acoustic IPA. Existing language-specific unresolved phonology remains unresolved; no gold IPA was fabricated.
 
@@ -719,4 +719,4 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - PRs: Lao #293, Burmese #212, Khmer #596.
 - TDD RED was confirmed before implementation: the new test modules failed collection because the numeric modules did not yet exist. After implementation, Lao's first run exposed a model-field placement error and Burmese's first run exposed a mistaken expected linker in the test; the model was corrected and the Burmese expectation was aligned to CLDR's 1001 rule.
 - CLDR RBNF sources are pinned, not fetched dynamically at runtime. Official source paths: `common/rbnf/lo.xml`, `my.xml`, `km.xml` at the pinned revision.
-- The implementation is not ready to merge until the exact latest PR heads pass all required CI, including browser parity. Do not infer success from earlier commits or from tests merely existing.
+- The implementation is not ready to merge until the exact latest PR heads pass all required CI, including browser smoke tests and the existing repository regression suites. Do not infer success from earlier commits or from tests merely existing.
