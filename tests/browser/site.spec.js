@@ -723,7 +723,7 @@ test("initial page does not load the large engine worker until non-empty input",
 test("standalone Khmer numerals are expanded before browser IPA analysis", async ({ page }) => {
   await page.goto("/");
   await page.locator("#source").fill("១២៣");
-  await expect(page.locator("#status")).toContainText("Числовий запис ១២៣ розгорнуто як មួយ");
+  await expect(page.locator("#status")).toContainText("Числові записи перед IPA-аналізом розгорнуто");
   await expect(page.locator("#ipa-result")).not.toHaveText("១២៣");
   await expect(page.locator("#ua-result")).not.toHaveText("១២៣");
 });
