@@ -14,6 +14,7 @@ import { segmentKhmerWords, describeWordSegmentation } from "./khmer-word-segmen
 import { renderLatinWord } from "./khmer-romanization-ukrainian.js";
 import { lookupGooglePhonemicCandidates } from "./google-phonemic-lexicon.js";
 import { parseGooglePhonemic } from "./google-phonemic-ipa.js";
+import { spelloutKhmerCardinal, NumericContextRequired } from "./khmer-numeric.js";
 
 const CONSONANTS = Object.fromEntries(consonants.map((item) => [item.char, item]));
 const PRONUNCIATION_SOURCE_STATUSES = new Set(["PRIMARY_PHONETIC_SOURCE", "SPECIALIST_REFERENCE", "SECONDARY_LEXICAL_REFERENCE"]);
@@ -744,6 +745,21 @@ function confidenceTier(item) {
   return "D";
 }
 
+function convertNonNumeric(normalized, profile, options = {}) {
+  const outputLevel = options.outputLevel ?? "exploratory";
+  const distilledSyllables = options.distilledSyllables ?? null;
+  if (!normalized.trim()) return null;
+  const units = tokenize(normalized);
+  const rendered = units.map((unit) => {
+    if (unit === ZWSP) return { source: unit, ipa: " ", ua: " ", typed_ipa: null, status: "PUNCTUATION", note: "", profile };
+    if (PUNCTUATION.test(unit)) return { source: unit, ipa: unit, ua: unit, typed_ipa: null, status: "PUNCTUATION", note: "", profile };
+    if (/^\\p{N}+$/u.test(unit)) return { source: unit, ipa: unit, ua: unit, typed_ipa: null, status: "NON_LINGUISTIC", note: "Numeric token requires context.", rule_trace: ["NON_LINGUISTIC_NUMERAL_PASSTHROUGH"], profile };
+    const fixture = fixtures[unit];
+    return fixture ? renderFixture(fixture, profile) : renderUnknownUnit(unit, profile, { outputLevel, distilledSyllables });
+  });
+  return { source: normalized, ipa: rendered.map(x=>x.ipa ?? "").join(""), ua: rendered.map(x=>x.ua ?? "").join(""), status: "NOT_ESTABLISHED", units: rendered, note: "Numeric context required.", profile };
+}
+
 function convert(text, profile, options = {}) {
   const outputLevel = options.outputLevel ?? "exploratory";
   const distilledSyllables = options.distilledSyllables ?? null;
@@ -752,6 +768,31 @@ function convert(text, profile, options = {}) {
   }
   const normalized = normalize(text);
   if (!normalized.trim()) return null;
+
+  if (/^[0-9\\u17E0-\\u17E9.,-]+$/u.test(normalized) && [...normalized].some((ch) => /[0-9\\u17E0-\\u17E9]/u.test(ch))) {
+    try {
+      const spokenForm = spelloutKhmerCardinal(normalized);
+      const expanded = convert(spokenForm, profile, options);
+      return {
+        ...expanded,
+        source: normalized,
+        numeric_expansion: {
+          status: "EXPANDED", source: normalized, spoken_form: spokenForm,
+          ruleset: "CLDR-RBNF-km", cldr_revision: "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
+        },
+        note: "Числовий запис " + normalized + " розгорнуто як " + spokenForm + " перед IPA-аналізом. " + (expanded.note || ""),
+      };
+    } catch (error) {
+      if (!(error instanceof NumericContextRequired)) throw error;
+      // Retain the explicit non-linguistic numeral token below, but attach a
+      // visible reason instead of pretending that its digits are IPA.
+      const original = convertNonNumeric(normalized, profile, options);
+      return { ...original, numeric_expansion: {
+        status: "CONTEXT_REQUIRED", source: normalized, reason: error.message,
+        ruleset: "CLDR-RBNF-km", cldr_revision: "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
+      }, note: "Числовий запис потребує контексту; автоматичне читання не вгадувалося." };
+    }
+  }
 
   const units = tokenize(normalized);
   const rendered = units.map((unit) => {
