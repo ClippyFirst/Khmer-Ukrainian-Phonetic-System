@@ -101,3 +101,11 @@ def test_segmentation_benchmark_can_disable_numeric_pronunciation_expansion():
     )
     assert reconstructed == source
     assert "numeric_expansion" not in result
+
+
+def test_numeric_prefix_hyphenated_identifier_is_not_spelled_out():
+    source = "123-ABC and ABC-123"
+    expanded, records = expand_numeric_tokens(source)
+    assert expanded == source
+    assert records[0]["status"] == "CONTEXT_REQUIRED"
+    assert records[0]["reason"] == "hyphenated_identifier"
