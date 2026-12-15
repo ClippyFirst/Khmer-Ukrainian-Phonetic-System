@@ -723,7 +723,7 @@ test("initial page does not load the large engine worker until non-empty input",
 test("standalone Khmer numerals are expanded before browser IPA analysis", async ({ page }) => {
   await page.goto("/");
   await page.locator("#source").fill("១២៣");
-  await expect(page.locator("#status")).toContainText("Числові записи перед IPA-аналізом розгорнуто");
+  await expect(page.locator("#issue-text")).toContainText("Числові записи перед IPA-аналізом розгорнуто");
   await expect(page.locator("#ipa-result")).not.toHaveText("១២៣");
   await expect(page.locator("#ua-result")).not.toHaveText("១២៣");
 });
@@ -731,12 +731,12 @@ test("standalone Khmer numerals are expanded before browser IPA analysis", async
 test("date-like Khmer numeric input requires context instead of guessed cardinal reading", async ({ page }) => {
   await page.goto("/");
   await page.locator("#source").fill("២០២៦-១២-១៥");
-  await expect(page.locator("#status")).toContainText("Числовий запис потребує контексту");
+  await expect(page.locator("#issue-text")).toContainText("Числовий запис потребує контексту");
 });
 
 test("Khmer numbers embedded in mixed text are expanded before IPA analysis", async ({ page }) => {
   await page.goto("/");
   await page.locator("#source").fill("ខ្មែរ 123");
-  await expect(page.locator("#status")).toContainText("Числові записи перед IPA-аналізом розгорнуто");
+  await expect(page.locator("#issue-text")).toContainText("Числові записи перед IPA-аналізом розгорнуто");
   await expect(page.locator("#ipa-result")).not.toHaveText("ខ្មែរ 123");
 });
