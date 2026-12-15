@@ -81,3 +81,8 @@ Exact-main verification:
 - Pages deploy/runtime smoke [43963765391] SUCCESS.
 
 TN #61 v2 source metadata is registered as unicode-tn61-khmer-encoding-structure-v2 with its independent/non-normative status and Unicode Terms of Use limitations. It remains a separate profile TODO and is not used to modify the Unicode 18 parser.
+
+
+## Full Unicode 18 inventory regression — 2026-12-15
+
+**DONE_VERIFIED (orthographic structure only):** PR [#600](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/600) merged as `de56b2af3eee688591e0d96a2cfd7ce819fd50b3`. Python and Node tests now sweep all 33 basic consonants, 15 independent vowels and 16 dependent-vowel signs: 48 bases, 768 B+V sequences and 2,304 B+COENG+S sequences. Exact PR-head Quality [49591956147](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49591956147) and browser smoke [49591955970](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49591955970) passed; exact post-merge main Quality [49593020395](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49593020395), browser smoke [49593020884](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49593020884) and Pages deploy [49593020569](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49593020569) passed. This verifies structural recognition and lossless source spans only. It does not claim that every tested combination is a legal spoken syllable or has an established IPA realization.
