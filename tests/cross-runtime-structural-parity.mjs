@@ -40,9 +40,7 @@ for (const row of reference.cases) {
       register_shifter: actual.register_rule ?? null,
       register_context_rule: actual.register_context_rule ?? null,
       confidence: actual.status === "ESTABLISHED_STRUCTURE" ? 0.9 : actual.status === "EVIDENCE_LIMITED" ? 0.6 : 0,
-      sources: actual.status === "INVALID_OR_UNSUPPORTED" && !actual.base
-        ? []
-        : ["unicode17-ch16", ...(actual.subscript_independent_vowels?.length ? ["unicode18-ch16"] : [])],
+      sources: actual.sources ?? [],
       graphemes: (actual.graphemes ?? []).map((grapheme) => ({
         text: grapheme.text,
         kind: grapheme.kind,
