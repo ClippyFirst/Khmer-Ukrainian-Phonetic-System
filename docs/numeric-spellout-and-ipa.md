@@ -4,7 +4,7 @@
 
 ## Supported behavior
 
-`khmer_ua.spellout_cardinal()` expands a single unambiguous cardinal token written with Khmer digits U+17E0–U+17E9 or ASCII digits. It supports integers, decimal fractions (fractional digits read individually), negative values, and correctly grouped thousands. `RuleBasedKhmerEngine.analyze()` routes numeric-only input through the spellout and then through the ordinary Khmer structural analysis → IPA → Ukrainian adaptation pipeline. The result preserves the original input and a `numeric_expansion` record containing the spoken Khmer form, ruleset and pinned source revision.
+`khmer_ua.spellout_cardinal()` expands unambiguous standalone cardinal tokens, including tokens embedded in mixed text when separated from letters by punctuation or whitespace written with Khmer digits U+17E0–U+17E9 or ASCII digits. It supports integers, decimal fractions (fractional digits read individually), negative values, and correctly grouped thousands. `RuleBasedKhmerEngine.analyze()` routes numeric-only input through the spellout and then through the ordinary Khmer structural analysis → IPA → Ukrainian adaptation pipeline. The result preserves the original input and a `numeric_expansion` record containing source spans, spoken Khmer forms, ruleset and pinned source revision. The browser runtime uses the same rules; its source offsets are marked as UTF-16 code units.
 
 ## Evidence and data provenance
 
@@ -12,7 +12,7 @@ The number-spelling rules are taken from Unicode CLDR Rule-Based Number Formatti
 
 ## Deliberate non-guesses
 
-Date/time/range/identifier-like forms (for example `២០២៦-១២-១៥`) are marked `CONTEXT_REQUIRED` rather than read as cardinals. Currency, percentages, ordinals, telephone numbers, and mixed text containing numbers are not yet normalized automatically. Punctuation is retained as structure and is not assigned a fake IPA segment.
+Date/time/range/identifier-like forms (for example `២០២៦-១២-១៥`) are marked `CONTEXT_REQUIRED` rather than read as cardinals. Currency, percentages, ordinals, telephone numbers, and alphanumeric identifiers or numbers attached to words (for example `ABC-123` or `word123`) are not expanded automatically. Punctuation is retained as structure and is not assigned a fake IPA segment.
 
 ## IPA limitations
 
@@ -20,7 +20,7 @@ Spellout produces Khmer orthography, not IPA. The spoken form enters the existin
 
 ## Next acceptance work
 
-- Expand numeric tokens embedded in ordinary Khmer phrases while preserving source spans.
+- Add explicit modes for dates, times, currency, percentages, ordinals, and digit-by-digit identifiers; align Python code-point offsets with browser UTF-16 offsets.
 - Add explicit date, time, currency, percentage, ordinal and digit-by-digit identifier modes.
 - Exhaustively test Khmer and ASCII digit graphemes, decimal/grouping/sign boundaries and malformed forms.
 - Complete the orthographic syllable × vowel × register × coda matrix separately from numeric spellout.
