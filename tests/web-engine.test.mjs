@@ -457,3 +457,18 @@ if (nationalAssembly.ukrainian_output_kind !== "CANONICAL_IPA_DERIVED_OR_UNRESOL
     throw new Error("Khmer date-like numeric strings must not be guessed as cardinals");
   }
 }
+
+
+{
+  const cases={
+    "10":"ដប់", "11":"ដប់\\u200bមួយ", "20":"ម្ភៃ", "21":"ម្ភៃ\\u200bមួយ",
+    "30":"សាមសិប", "99":"កៅសិប\\u200bប្រាំបួន", "100":"មួយ\\u200bរយ",
+    "101":"មួយ\\u200bរយ\\u200bមួយ", "1000":"មួយ\\u200bពាន់",
+    "1001":"មួយ\\u200bពាន់\\u200bមួយ", "10000":"មួយ\\u200bម៉ឺន",
+    "100000":"មួយ\\u200bសែន", "1000000":"មួយ\\u200bលាន",
+    "10000000000":"មួយ\\u200bពាន់\\u200bកោដិ"
+  };
+  for (const [source,expected] of Object.entries(cases)) {
+    if (spelloutKhmerCardinal(source) !== expected) throw new Error("Khmer CLDR boundary mismatch: " + source);
+  }
+}
