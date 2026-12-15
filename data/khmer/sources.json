@@ -1089,5 +1089,32 @@
     "status": "PRIMARY_PHONETIC_SOURCE_PROFILE_SPECIFIC",
     "method": "Corpus-based acoustic and computational phonetic study; source page describes laboratory, spontaneous-speech and news-broadcast corpora, forced alignment, generalized additive models and classifiers.",
     "limitations": "Page-level review of methods/results and item-level IPA locators remains required. Open-access availability is not a licence grant for bulk data reuse. Do not infer Standard Khmer universal rules from Central Khmer results or copy corpus annotations before rights review."
+  },
+  {
+    "id": "cldr-rbnf-km",
+    "type": "authoritative_data_specification",
+    "title": "Unicode CLDR Rule-Based Number Formatting — Khmer locale rules",
+    "year": 2026,
+    "url": "https://github.com/unicode-org/cldr/blob/dcd3a6bf709b98824148aac44e2417e3fc12ce94/common/rbnf/km.xml",
+    "scope": "Locale km cardinal, negative and decimal spellout; source for orthographic number expansion only, not phonetic IPA or acoustic evidence.",
+    "status": "ESTABLISHED",
+    "pinned_revision": "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
+    "license_status": "UNICODE_TERMS_OF_USE",
+    "license_url": "https://www.unicode.org/copyright.html"
+  }
+,
+  {
+    "id": "cldr-rbnf-km-2026",
+    "type": "locale_data",
+    "title": "CLDR Rule-Based Number Formatting: Khmer locale (common/rbnf/km.xml)",
+    "year": 2026,
+    "url": "https://github.com/unicode-org/cldr/blob/dcd3a6bf709b98824148aac44e2417e3fc12ce94/common/rbnf/km.xml",
+    "scope": "Khmer cardinal spellout rules, including compound tens, place values, decimal and negative forms; pinned commit dcd3a6bf709b98824148aac44e2417e3fc12ce94. Orthographic number expansion only, not phonetic IPA evidence.",
+    "status": "AUTHORITATIVE_LOCALE_DATA",
+    "license": "Unicode License v3",
+    "license_spdx": "Unicode-3.0",
+    "license_url": "https://github.com/unicode-org/cldr/blob/dcd3a6bf709b98824148aac44e2417e3fc12ce94/LICENSE",
+    "license_status": "VERIFIED",
+    "attribution_required": true
   }
 ]

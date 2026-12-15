@@ -14,6 +14,7 @@ import { segmentKhmerWords, describeWordSegmentation } from "./khmer-word-segmen
 import { renderLatinWord } from "./khmer-romanization-ukrainian.js";
 import { lookupGooglePhonemicCandidates } from "./google-phonemic-lexicon.js";
 import { parseGooglePhonemic } from "./google-phonemic-ipa.js";
+import { expandKhmerNumericTokens } from "./khmer-numeric.js";
 
 const CONSONANTS = Object.fromEntries(consonants.map((item) => [item.char, item]));
 const PRONUNCIATION_SOURCE_STATUSES = new Set(["PRIMARY_PHONETIC_SOURCE", "SPECIALIST_REFERENCE", "SECONDARY_LEXICAL_REFERENCE"]);
@@ -753,6 +754,33 @@ function convert(text, profile, options = {}) {
   const normalized = normalize(text);
   if (!normalized.trim()) return null;
 
+  const numeric = expandKhmerNumericTokens(normalized);
+  const numericStatus = !numeric.tokens.length ? null
+    : numeric.tokens.every((item) => item.status === "CONTEXT_REQUIRED") ? "CONTEXT_REQUIRED"
+    : numeric.tokens.every((item) => item.status === "INVALID") ? "INVALID"
+    : numeric.tokens.some((item) => item.status !== "EXPANDED") ? "PARTIAL" : "EXPANDED";
+  if (numeric.text !== normalized) {
+    const expanded = convert(numeric.text, profile, options);
+    return {
+      ...expanded,
+      source: normalized,
+      status: numericStatus === "PARTIAL" ? "EVIDENCE_LIMITED" : expanded.status,
+      numeric_expansion: {
+        status: numericStatus, source: normalized, expanded_text: numeric.text,
+        tokens: numeric.tokens, ruleset: "CLDR-RBNF-km",
+        cldr_revision: "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
+      },
+      note: "Числові записи перед IPA-аналізом розгорнуто: "
+        + numeric.tokens.filter(item => item.status === "EXPANDED").map(item => item.source + " → " + item.spoken_form).join("; ")
+        + ". " + (expanded.note || ""),
+    };
+  }
+  const numericExpansion = numericStatus ? {
+    status: numericStatus === "PARTIAL" ? "CONTEXT_REQUIRED" : numericStatus,
+    source: normalized, tokens: numeric.tokens, ruleset: "CLDR-RBNF-km",
+    cldr_revision: "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
+  } : null;
+
   const units = tokenize(normalized);
   const rendered = units.map((unit) => {
     if (unit === ZWSP) return { source: unit, ipa: " ", ua: " ", typed_ipa: null, status: "PUNCTUATION", note: "U+200B ZERO WIDTH SPACE трактовано як невидиму межу слова.", profile };
@@ -1065,7 +1093,8 @@ function convert(text, profile, options = {}) {
     tier_coverage: tierCoverage,
     ukrainian_output_kind: ukrainianOutputKind,
     confidence_tier: confidence,
-    note: note + segmentationNote,
+    note: note + segmentationNote + (numericExpansion ? " Числовий запис потребує контексту; автоматичне читання не вгадувалося." : ""),
+    numeric_expansion: numericExpansion,
     profile,
     units: rendered,
     word_segmentation: wordSegmentation,

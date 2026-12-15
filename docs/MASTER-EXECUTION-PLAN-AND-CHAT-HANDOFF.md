@@ -698,6 +698,41 @@ Exact-head commit a6d0cd399379bf98d0088412a9e0f3001590eb97 passed Quality workfl
 - No local tests were run in this connector-only pass. No runtime code or IPA targets were changed. The genuine blockers are page-level review and rights assessment of the Chem thesis resources, independent multi-speaker broad/narrow IPA adjudication, and profile-separated connected-speech evidence.
 
 
+## Numeric spellout → IPA extension (2026-12-15)
+
+This section supersedes the earlier closeout sentence saying that no runtime code was changed; that sentence accurately described the prior research-only pass.
+
+### Task ledger
+
+- **PARTIAL — CLDR cardinal spellout:** locale-specific number spellout modules added for Lao (`lo`), Burmese (`my`) and Khmer (`km`), pinned to Unicode CLDR commit `dcd3a6bf709b98824148aac44e2417e3fc12ce94`. Native-script and ASCII digits, cardinal integers, locale-specific decimal tails (Lao/Khmer digit-by-digit; Burmese cardinal fractional tail), negatives, valid comma grouping and invalid grouping rejection are covered by new tests.
+- **PARTIAL — IPA pipeline integration:** standalone and mixed-text numeric tokens now expand to source-language spoken orthography and enters the existing IPA-first engine. Original numeric input, spoken form, token status and source spans are retained in `numeric_expansion` metadata. This does not claim every resulting syllable has established IPA.
+- **PARTIAL — context-sensitive numeric forms:** date/time/range/identifier-like tokens are withheld with an explicit context-required status rather than silently read as cardinals.
+- **PARTIAL — mixed text:** standalone numeric tokens inside ordinary phrases expand when bounded by punctuation/whitespace. Attached forms such as `word123`, `ABC-123`, and ambiguous digit runs remain unresolved rather than guessed.
+- **TODO — numeric modes:** date, time, year, currency, percentage, ordinal, phone/identifier digit-by-digit and mathematical-expression reading modes need explicit rules and tests.
+- **PARTIAL — browser parity:** browser JavaScript mirrors the locale spellout and mixed-text expansion; browser tests are included. Python offsets count Unicode code points while JavaScript offsets count UTF-16 code units; a common offset contract remains TODO.
+- **TODO — full grapheme coverage:** this numeric work does not complete the consonant/vowel/sign/conjunct × syllable-position × context matrix. All unsupported or ambiguous combinations still need explicit typed status and source-grounded IPA coverage.
+- **DEFERRED — independent phonetic gold:** CLDR supplies orthographic number spellout, not acoustic IPA. Existing language-specific unresolved phonology remains unresolved; no gold IPA was fabricated.
+
+### Implementation and verification trail
+
+- Feature branch: `feat/cldr-numeric-spellout-ipa-2026-12-15`.
+- PRs: Lao #293, Burmese #212, Khmer #596.
+- TDD RED was confirmed before implementation: the new test modules failed collection because the numeric modules did not yet exist. After implementation, Lao's first run exposed a model-field placement error and Burmese's first run exposed a mistaken expected linker in the test; the model was corrected and the Burmese expectation was aligned to CLDR's 1001 rule.
+- CLDR RBNF sources are pinned, not fetched dynamically at runtime. Official source paths: `common/rbnf/lo.xml`, `my.xml`, `km.xml` at the pinned revision.
+- The implementation is not ready to merge until the exact latest PR heads pass all required CI, including browser smoke tests and the existing repository regression suites. Do not infer success from earlier commits or from tests merely existing.
+
+
+## Owner scope decision and exact-head numeric continuation — 2026-12-15
+
+- **User-directed scope:** independent IPA gold collection, audio submission, outside adjudication and independent-expert review are explicitly **DEFERRED / OUT OF SCOPE** for this continuation. They are not current execution blockers and no request for those materials is outstanding. Do not acquire, annotate or claim independent gold. Existing counts/accuracy statements remain historical factual disclosures only; no accuracy claim is introduced.
+- **Work retained in scope:** continue using already registered, rights-checked public sources and existing code/tests to improve deterministic orthographic structure, source-phonology rules, typed IPA boundaries, Ukrainian IPA adaptation, numeric preprocessing, Python/browser parity, and fail-closed handling. Only add IPA values where existing source evidence gives an exact, applicable environment; unsupported combinations stay explicit.
+- **Numeric continuation branch:** `feat/cldr-numeric-spellout-ipa-2026-12-15`, PR #596, exact head `896c62845b325dcf94069fdb9959b03ce93c0c99`. The latest exact-head workflows are all complete: Quality #8827 (run 49538026709) SUCCESS; browser smoke #2417 (run 49538026400) SUCCESS; khPOS #597 (run 49538026401) SUCCESS; Rust segmentation #511 (run 49538026651) SUCCESS; shared IPA benchmark #316 (run 49538026696) SUCCESS; phonemizer diagnostic #261 (run 49538026416) SUCCESS.
+- **Verified fixes on this head:** protected numeric-leading hyphenated identifiers and spaced date/range separators from accidental cardinal expansion; Khmer structural segmentation benchmarks can disable pronunciation-number expansion so their source-reconstruction contract remains orthographic. Regression tests are included in the branch.
+- **Numeric acceptance status:** cardinal spellout and the tested protected contexts are implemented; explicit date/time/year/currency/percentage/ordinal/phone reading modes remain TODO rather than being guessed. Python source spans are Unicode code-point offsets; browser source spans are UTF-16 code-unit offsets and carry an explicit unit label. This runtime-specific contract remains documented; no false parity claim is made.
+- **Remaining phonological work:** existing profile-specific structural/context matrices remain PARTIAL/TODO and should be advanced from already available source-located evidence. Do not promote dictionary/model agreement, CLDR spellout, or parser coverage into pronunciation evidence. Preserve unresolved/provisional statuses and source provenance.
+- **Local verification:** not run in this connector-only environment (the prior local clone attempt failed because github.com DNS was unavailable). Hosted exact-head CI above is the verification evidence; it does not replace unrun local commands or establish linguistic accuracy.
+
+
 ## Owner-directed one-pass continuation — 2026-12-15
 
 - **Scope decision:** independent IPA-gold collection, audio acquisition/submission, outside annotator recruitment and independent adjudication are **DEFERRED / OUT OF SCOPE** for this continuation. Do not request these materials, acquire audio, or describe their absence as a current execution blocker. Existing zero-gold/accuracy disclosures remain factual; no accuracy claim is introduced.

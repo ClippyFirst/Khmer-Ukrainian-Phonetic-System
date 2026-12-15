@@ -14,6 +14,7 @@ from typing import Any
 from .data import CONSONANTS
 from .normalize import normalize_khmer
 from .parser import analyze as analyze_structure
+from .numeric import NumericContextRequired, spellout_cardinal, expand_numeric_tokens
 from .word_segmenter import describe_word_segmentation, segment_words
 from .phonetic_result import PhoneticResult, PhoneticUnitResult, PhoneticUncertainty
 from .ipa_result import from_ipa, from_provisional_ipa, from_provisional_full_ipa, from_unknown_source_unit
@@ -425,8 +426,41 @@ class RuleBasedKhmerEngine:
     profile = _PROFILE
     engine_id = _ENGINE
 
-    def analyze(self, text: str) -> dict[str, Any]:
+    def analyze(self, text: str, *, expand_numbers: bool = True) -> dict[str, Any]:
         normalized = normalize_khmer(text)
+        if expand_numbers and normalized and any(ch.isdecimal() for ch in normalized) and all(
+            ch.isdecimal() or ch in ".,-" for ch in normalized
+        ):
+            try:
+                spoken_form = spellout_cardinal(normalized)
+            except (NumericContextRequired, ValueError) as exc:
+                return {
+                    "input": text, "normalized": normalized, "profile": self.profile,
+                    "engine": self.engine_id, "deterministic": True,
+                    "ipa": "⟦NUMERIC_CONTEXT_REQUIRED⟧", "ukrainian": "???",
+                    "status": "NOT_ESTABLISHED", "confidence_tier": "D",
+                    "rule_trace": ["NUMERIC_CONTEXT_REQUIRED"],
+                    "reason": str(exc), "evidence": [], "units": [],
+                    "provisional_candidates": [],
+                    "phonetic_result": PhoneticResult((), False, False).to_dict(),
+                    "numeric_expansion": {
+                        "status": "CONTEXT_REQUIRED_OR_INVALID", "source": normalized,
+                        "reason": str(exc), "ruleset": "CLDR-RBNF-km",
+                        "cldr_revision": "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
+                    },
+                }
+            expanded = self.analyze(spoken_form)
+            expanded["input"] = text
+            expanded["normalized"] = normalized
+            expanded["numeric_expansion"] = {
+                "status": "EXPANDED", "source": normalized,
+                "spoken_form": spoken_form, "ruleset": "CLDR-RBNF-km",
+                "cldr_revision": "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
+            }
+            expanded["rule_trace"] = list(dict.fromkeys(
+                ["NUMERIC_SPELLOUT:CLDR-RBNF-km"] + expanded.get("rule_trace", [])
+            ))
+            return expanded
         if not normalized:
             return {
                 "input": text, "normalized": normalized, "profile": self.profile,
@@ -435,6 +469,23 @@ class RuleBasedKhmerEngine:
                 "rule_trace": [], "reason": "Empty input.",
                 "phonetic_result": PhoneticResult((), False, False).to_dict(),
             }
+
+        expanded_text, numeric_tokens = expand_numeric_tokens(normalized) if expand_numbers else (normalized, [])
+        if expand_numbers and expanded_text != normalized:
+            expanded = self.analyze(expanded_text)
+            expanded["input"] = text
+            expanded["normalized"] = normalized
+            context_required = any(item["status"] != "EXPANDED" for item in numeric_tokens)
+            expanded["numeric_expansion"] = {
+                "status": "PARTIAL" if context_required else "EXPANDED",
+                "source": normalized, "expanded_text": expanded_text,
+                "tokens": numeric_tokens, "ruleset": "CLDR-RBNF-km",
+                "cldr_revision": "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
+            }
+            if context_required:
+                expanded["status"] = "EVIDENCE_LIMITED"
+                expanded["note"] = (expanded.get("note", "") + " Числові фрагменти з неоднозначним контекстом не вгадувалися.")
+            return expanded
 
         tokens = _tokenize_input(normalized)
         rendered: list[dict[str, Any]] = []
@@ -639,6 +690,15 @@ class RuleBasedKhmerEngine:
                         "lexical_ua_reference", "lexical_mapping_agrees"):
                 if key in linguistic[0]:
                     result[key] = linguistic[0][key]
+        if numeric_tokens:
+            result["numeric_expansion"] = {
+                "status": "CONTEXT_REQUIRED", "source": normalized,
+                "tokens": numeric_tokens, "ruleset": "CLDR-RBNF-km",
+                "cldr_revision": "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
+            }
+            result["note"] = result.get("note", "") + " Числові фрагменти з неоднозначним контекстом не вгадувалися."
+            if result["status"] == "PROPOSED":
+                result["status"] = "EVIDENCE_LIMITED"
         return result
 
 
