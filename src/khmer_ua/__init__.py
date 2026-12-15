@@ -3,7 +3,7 @@ SCHEMA_VERSION = "0.1.0"
 DATA_VERSION = "2026-10-05-research-finalization"
 
 from .parser import analyze, normalize_khmer, khmer_subscript_sequence_spans
-from .numeric import NumericContextRequired, spellout_cardinal
+from .numeric import NumericContextRequired, spellout_cardinal, expand_numeric_tokens
 from .pcgn import (
     PCGNOrthographicAnalysis,
     PCGNSeriesDecision,
@@ -72,6 +72,7 @@ from .hybrid import HybridKhmerEngine, create_hybrid_engine, make_khmerphonemize
 __all__ = [
     "analyze",
     "spellout_cardinal",
+    "expand_numeric_tokens",
     "NumericContextRequired",
     "khmer_subscript_sequence_spans",
     "PCGNOrthographicAnalysis",
