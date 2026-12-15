@@ -112,6 +112,7 @@ def expand_numeric_tokens(text: str) -> tuple[str, list[dict]]:
     source = str(text)
     protected_patterns = (
         (re.compile(r"(?<!\w)[+-]?\d+(?:[/:-]\d+)+(?!\w)"), "date_time_range_phone_or_range"),
+        (re.compile(r"(?<![\w-])\d+-[^\W\d_][\w-]*"), "hyphenated_identifier"),
         (re.compile(r"(?i)(?<!\w)(?:https?://|www\.)\S+"), "url"),
         (re.compile(r"(?<!\w)[\w.+-]+@[\w.-]+(?:\.[A-Za-z]{2,})?(?!\w)"), "email_or_handle"),
         (re.compile(r"(?<!\w)@[A-Za-z0-9_]+"), "social_handle"),
