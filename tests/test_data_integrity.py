@@ -227,3 +227,14 @@ def test_mekongphon_browser_model_registry_pins_artifact_runtime_and_evidence_li
     assert runtime["phrase_probe"]["input"] == "សភាតំណាងប្រជាជនកម្ពុជា"
     assert runtime["phrase_probe"]["fp32_cer_vs_transformers"] == 0.030303030303030304
     assert runtime["phrase_probe"]["int8_cer_vs_fp32"] == 0
+
+
+def test_coeng_onset_candidate_runtime_rule_is_registered_and_scoped():
+    registry = json.loads((ROOT / "data/khmer/coeng-onset-candidates.json").read_text(encoding="utf-8"))
+    rules = json.loads((ROOT / "data/khmer/rules.json").read_text(encoding="utf-8"))
+    rule = next(row for row in rules if row["rule_id"] == "KHMER-PREVIEW-COENG-ONSET-IPA-V1")
+    assert rule["source"] == registry["source_id"] == "r12a-orthography"
+    assert rule["status"] == "PROVISIONAL"
+    assert "onset-cluster IPA only" in rule["output"]
+    assert "unresolved" in rule["output"]
+    assert len(registry["entries"]) == 10
