@@ -1,4 +1,5 @@
 import { convert, tokenize } from "../src/khmer-engine-core.js";
+import { spelloutKhmerCardinal, expandKhmerNumericTokens } from "../src/khmer-numeric.js";
 import { lookupGooglePhonemicCandidates } from "../src/google-phonemic-lexicon.js";
 import fs from "node:fs";
 import { mapIpa } from "../src/ukrainian-practical.js";
@@ -430,4 +431,29 @@ if (nationalAssembly.status !== "PROPOSED" || nationalAssembly.confidence_tier !
 }
 if (nationalAssembly.ukrainian_output_kind !== "CANONICAL_IPA_DERIVED_OR_UNRESOLVED") {
   throw new Error("national-assembly phrase must not be rendered through orthographic romanization fallback");
+}
+
+{
+  const expected=["សូន្យ","មួយ","ពីរ","បី","បួន","ប្រាំ","ប្រាំមួយ","ប្រាំពីរ","ប្រាំបី","ប្រាំបួន"];
+  if (JSON.stringify([...Array(10)].map((_,i)=>spelloutKhmerCardinal(String(i)))) !== JSON.stringify(expected)) {
+    throw new Error("Khmer browser numeric spellout must cover all ten ASCII digits");
+  }
+  if (JSON.stringify([...Array(10)].map((_,i)=>spelloutKhmerCardinal(String.fromCodePoint(0x17E0+i)))) !== JSON.stringify(expected)) {
+    throw new Error("Khmer browser numeric spellout must cover all ten Khmer digit graphemes");
+  }
+  if (spelloutKhmerCardinal("២០២៦") !== "ពីរ\u200bពាន់\u200bម្ភៃ\u200bប្រាំមួយ") {
+    throw new Error("Khmer browser number spellout must follow the pinned CLDR place-value rules");
+  }
+  const source="ខ្មែរ 123";
+  const expanded=expandKhmerNumericTokens(source);
+  if (expanded.text !== "ខ្មែរ មួយ\u200bរយ\u200bម្ភៃ\u200bបី") {
+    throw new Error("Khmer browser mixed-text expansion must match the CLDR spellout");
+  }
+  const start=source.indexOf("123");
+  if (expanded.tokens[0]?.start !== start || expanded.tokens[0]?.end !== start+3 || expanded.tokens[0]?.offset_unit !== "utf16_code_unit") {
+    throw new Error("Khmer browser numeric token must preserve exact UTF-16 source offsets");
+  }
+  if (expandKhmerNumericTokens("២០២៦-១២-១៥").text !== "២០២៦-១២-១៥") {
+    throw new Error("Khmer date-like numeric strings must not be guessed as cardinals");
+  }
 }
