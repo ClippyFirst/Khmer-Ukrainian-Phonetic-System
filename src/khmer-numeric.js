@@ -55,3 +55,61 @@ export function spelloutKhmerCardinal(token) {
   if (fraction !== undefined) result += ZWSP + "ចុច" + ZWSP + [...fraction].map((digit) => ONES[Number(digit)]).join(ZWSP);
   return (negative ? "ដក" + ZWSP : "") + result;
 }
+
+
+function expandNumericTokens(text, spellout) {
+  const source = String(text ?? "");
+  const left = String.raw`(?<![\\p{L}\\p{M}\\p{N}_])`;
+  const right = String.raw`(?![\\p{L}\\p{M}\\p{N}_])`;
+  const protectedPatterns = [
+    { pattern: new RegExp(left + String.raw`[+-]?\\p{Nd}+(?:[/:.-]\\p{Nd}+){1,2}` + right, "gu"), reason: "date_time_range_or_version" },
+    { pattern: new RegExp(left + String.raw`\\p{Nd}+(?:\\.\\p{Nd}+){2,}` + right, "gu"), reason: "version" },
+    { pattern: new RegExp(left + String.raw`(?:[$€£¥]\\s*\\p{Nd}+(?:,\\p{Nd}{3})*(?:\\.\\p{Nd}+)?|\\p{Nd}+(?:,\\p{Nd}{3})*(?:\\.\\p{Nd}+)?\\s*[%‰])` + right, "gu"), reason: "currency_or_percentage" },
+  ];
+  const protectedSpans = [];
+  const tokens = [];
+  const overlaps = (start, end) => protectedSpans.some(([a,b]) => start < b && end > a);
+  for (const {pattern, reason} of protectedPatterns) {
+    for (const match of source.matchAll(pattern)) {
+      const start = match.index, end = start + match[0].length;
+      if (overlaps(start, end)) continue;
+      protectedSpans.push([start, end]);
+      tokens.push({source:match[0],start,end,status:"CONTEXT_REQUIRED",reason,offset_unit:"utf16_code_unit"});
+    }
+  }
+  const commaRun = new RegExp(left + String.raw`\\p{Nd}+(?:,\\p{Nd}+)+` + right, "gu");
+  const validGrouping = /^\\p{Nd}{1,3}(?:,\\p{Nd}{3})+$/u;
+  for (const match of source.matchAll(commaRun)) {
+    const start=match.index,end=start+match[0].length;
+    if (!validGrouping.test(match[0]) && !overlaps(start,end)) {
+      protectedSpans.push([start,end]);
+      tokens.push({source:match[0],start,end,status:"INVALID",reason:"invalid thousands grouping",offset_unit:"utf16_code_unit"});
+    }
+  }
+  const cardinal = new RegExp(left + String.raw`[+-]?(?:\\p{Nd}{1,3}(?:,\\p{Nd}{3})+|\\p{Nd}+)(?:\\.\\p{Nd}+)?` + right, "gu");
+  const replacements = [];
+  for (const match of source.matchAll(cardinal)) {
+    const start=match.index,end=start+match[0].length;
+    if (overlaps(start,end)) continue;
+    try {
+      const spokenForm=spellout(match[0]);
+      replacements.push({start,end,spokenForm});
+      tokens.push({source:match[0],start,end,status:"EXPANDED",spoken_form:spokenForm,offset_unit:"utf16_code_unit"});
+    } catch (error) {
+      tokens.push({source:match[0],start,end,status:error?.code==="NUMERIC_CONTEXT_REQUIRED"?"CONTEXT_REQUIRED":"INVALID",reason:error?.message||"invalid numeric token",offset_unit:"utf16_code_unit"});
+    }
+  }
+  replacements.sort((a,b)=>a.start-b.start);
+  let output="",cursor=0;
+  for (const item of replacements) {
+    output+=source.slice(cursor,item.start)+item.spokenForm;
+    cursor=item.end;
+  }
+  output+=source.slice(cursor);
+  tokens.sort((a,b)=>a.start-b.start);
+  return {text:output,tokens};
+}
+
+export function expandKhmerNumericTokens(text) {
+  return expandNumericTokens(text, spelloutKhmerCardinal);
+}
