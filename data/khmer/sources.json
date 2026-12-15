@@ -1096,7 +1096,7 @@
     "title": "CLDR Rule-Based Number Formatting: Khmer locale (common/rbnf/km.xml)",
     "year": 2026,
     "url": "https://github.com/unicode-org/cldr/blob/dcd3a6bf709b98824148aac44e2417e3fc12ce94/common/rbnf/km.xml",
-    "scope": "Khmer cardinal, negative and decimal spellout rules; pinned commit dcd3a6bf709b98824148aac44e2417e3fc12ce94. Orthographic number expansion only, not phonetic IPA evidence.",
+    "scope": "Khmer cardinal, negative and decimal spellout rules; pinned commit dcd3a6bf709b98824148aac44e2417e3fc12ce94. Orthographic number expansion only, not phonetic IPA evidence. The pinned LICENSE includes Unicode License v3 (SPDX Unicode-3.0) plus additional UTS #35/CLDR Terms of Use text; this implementation uses locale rules only and does not redistribute the CLDR standard.",
     "status": "ESTABLISHED",
     "pinned_revision": "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
     "license_status": "VERIFIED",
