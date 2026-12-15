@@ -1,0 +1,94 @@
+"""CLDR-backed Khmer numeric spellout before grapheme-to-phoneme analysis.
+
+Rule source: Unicode CLDR common/rbnf/km.xml, pinned revision
+dcd3a6bf709b98824148aac44e2417e3fc12ce94. This module expands only
+unambiguous cardinal numeric tokens; it does not assign IPA itself.
+"""
+from __future__ import annotations
+
+import unicodedata
+
+ZWSP = "\u200b"
+ONES = {
+    0: "សូន្យ", 1: "មួយ", 2: "ពីរ", 3: "បី", 4: "បួន",
+    5: "ប្រាំ", 6: "ប្រាំមួយ", 7: "ប្រាំពីរ", 8: "ប្រាំបី", 9: "ប្រាំបួន",
+}
+TENS = {
+    20: "ម្ភៃ", 30: "សាមសិប", 40: "សែសិប", 50: "ហាសិប",
+    60: "ហុកសិប", 70: "ចិតសិប", 80: "ប៉ែតសិប", 90: "កៅសិប",
+}
+SCALES = (
+    (10_000_000_000, "ពាន់​កោដិ"),
+    (1_000_000, "លាន"),
+    (100_000, "សែន"),
+    (10_000, "ម៉ឺន"),
+    (1_000, "ពាន់"),
+    (100, "រយ"),
+)
+
+
+class NumericContextRequired(ValueError):
+    """Raised when a digit sequence is not safely interpretable as a cardinal."""
+
+
+def _cardinal(value: int) -> str:
+    if value < 10:
+        return ONES[value]
+    if value == 10:
+        return "ដប់"
+    if value < 20:
+        return "ដប់" + ZWSP + _cardinal(value - 10)
+    if value < 100:
+        tens = (value // 10) * 10
+        return TENS[tens] + (ZWSP + _cardinal(value % 10) if value % 10 else "")
+    for scale, word in SCALES:
+        if value >= scale:
+            quotient, remainder = divmod(value, scale)
+            return _cardinal(quotient) + ZWSP + word + (
+                ZWSP + _cardinal(remainder) if remainder else ""
+            )
+    raise ValueError("number is outside the supported CLDR Khmer spellout range")
+
+
+def _ascii_digits(token: str) -> str:
+    out = []
+    for char in token:
+        try:
+            out.append(str(unicodedata.decimal(char)))
+        except (TypeError, ValueError):
+            out.append(char)
+    return "".join(out)
+
+
+def _parse(token: str) -> tuple[int, str | None]:
+    normalized = _ascii_digits(token.strip())
+    if not normalized or not any(ch.isdigit() for ch in normalized):
+        raise ValueError("expected a numeric token")
+    if any(ch in normalized for ch in "/:-+%"):
+        raise NumericContextRequired("date, time, range, identifier or signed-context notation requires an explicit reading mode")
+    if normalized.count(".") > 1:
+        raise NumericContextRequired("multiple decimal separators require an explicit reading mode")
+    integer, dot, fraction = normalized.partition(".")
+    if "," in integer:
+        groups = integer.split(",")
+        if not groups[0].isdigit() or not 1 <= len(groups[0]) <= 3 or any(len(g) != 3 or not g.isdigit() for g in groups[1:]):
+            raise ValueError("invalid thousands grouping")
+        integer = "".join(groups)
+    if not integer.isdigit() or (dot and (not fraction or not fraction.isdigit())):
+        raise NumericContextRequired("numeric token requires an explicit reading mode")
+    value = int(integer)
+    if value >= 1_000_000_000_000:
+        raise NumericContextRequired("value exceeds the pinned Khmer CLDR spellout range")
+    return value, fraction if dot else None
+
+
+def spellout_cardinal(token: str) -> str:
+    """Spell an unambiguous Khmer cardinal integer/decimal using CLDR forms."""
+    value_token = token.strip()
+    negative = value_token.startswith("-")
+    body = value_token[1:] if negative else value_token
+    value, fraction = _parse(body)
+    result = _cardinal(value)
+    if fraction is not None:
+        result += ZWSP + "ចុច" + ZWSP + ZWSP.join(ONES[int(d)] for d in fraction)
+    return ("ដក" + ZWSP if negative else "") + result
