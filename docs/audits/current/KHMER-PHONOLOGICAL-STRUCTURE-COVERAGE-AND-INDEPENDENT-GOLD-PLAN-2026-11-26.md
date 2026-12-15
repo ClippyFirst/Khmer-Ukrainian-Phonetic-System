@@ -244,3 +244,18 @@ The 2026 Chem thesis is publicly available at [KUPS](https://kups.ub.uni-koeln.d
 - **Numeric acceptance status:** cardinal spellout and the tested protected contexts are implemented; explicit date/time/year/currency/percentage/ordinal/phone reading modes remain TODO rather than being guessed. Python source spans are Unicode code-point offsets; browser source spans are UTF-16 code-unit offsets and carry an explicit unit label. This runtime-specific contract remains documented; no false parity claim is made.
 - **Remaining phonological work:** existing profile-specific structural/context matrices remain PARTIAL/TODO and should be advanced from already available source-located evidence. Do not promote dictionary/model agreement, CLDR spellout, or parser coverage into pronunciation evidence. Preserve unresolved/provisional statuses and source provenance.
 - **Local verification:** not run in this connector-only environment (the prior local clone attempt failed because github.com DNS was unavailable). Hosted exact-head CI above is the verification evidence; it does not replace unrun local commands or establish linguistic accuracy.
+
+
+## Owner-directed scope correction — 2026-12-15
+
+This section supersedes the earlier gold-corpus status and any next-step wording that treated independent audio adjudication as a current prerequisite.
+
+| Work item | Current status | In-scope acceptance |
+|---|---|---|
+| Independent Khmer IPA gold | **DEFERRED / OUT OF SCOPE** | No audio collection, annotator recruitment or independent adjudication in this continuation. Do not report its absence as a blocker. |
+| Vowel × register/series × coda realization | PARTIAL | Extend structural and source-backed phonological cases; never derive an IPA vowel from orthographic series alone. |
+| Productive onset/coeng/robat and cluster transitions | PARTIAL / profile-limited | Preserve profile-specific segmentation and typed uncertainty; do not treat every transitional interval as a lexical vowel or syllable. |
+| Connected-speech reduction, weak-syllable deletion, breathiness and devoicing | TODO / evidence-limited | Implement only deterministic rules explicitly supported by already registered sources and exact style/prosodic environments; otherwise retain unresolved variants. |
+| Standard Khmer vs colloquial Phnom Penh pitch | PARTIAL / profile-limited | Keep profiles separate; no global lexical-tone claim for Standard Khmer and no transfer of colloquial PPH F0 findings across profiles. |
+
+**Current execution focus:** expand deterministic tests for Unicode grapheme sequences, register/series, coeng, robat, coda and syllable boundaries; preserve typed IPA provenance and uncertainty. No audio acquisition or independent IPA gold is part of the acceptance gate.
