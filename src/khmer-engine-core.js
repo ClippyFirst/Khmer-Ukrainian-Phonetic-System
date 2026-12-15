@@ -427,8 +427,8 @@ function renderFixture(fixture, profile) {
         ? ["KHMER_LEXICAL_FIXTURE_WITHHELD", clusterCandidate ? "PARTIAL_COENG_ONSET_IPA_ONLY" : "PARTIAL_ONSET_IPA_ONLY"]
         : ["KHMER_LEXICAL_FIXTURE_WITHHELD"],
       note: hasPartialOnset
-        ? fixture.note + " Частковий результат: початковий приголосний /" + onsetIpa
-          + "/ розпізнано окремо; голосну, регістр, фіналь і тон не встановлено. Знак ??? позначає невстановлений залишок."
+        ? fixture.note + (clusterCandidate ? " Частковий результат: для точного COENG-кластера розпізнано лише початкову групу /" : " Частковий результат: початковий приголосний /") + onsetIpa
+          + (clusterCandidate ? "/; голосну, фіналь і тон не встановлено. Знак ??? позначає невстановлений залишок." : "/ розпізнано окремо; голосну, регістр, фіналь і тон не встановлено. Знак ??? позначає невстановлений залишок.")
         : fixture.note,
       profile,
       mapping_check: null,
@@ -437,7 +437,7 @@ function renderFixture(fixture, profile) {
       typed_ipa: typedPreview ?? unresolvedTyped,
       ...(hasPartialOnset ? {
         analysis,
-        phonology_evidence: CONSONANTS[analysis.base]?.evidence ?? [],
+        phonology_evidence: clusterCandidate ? ["r12a-orthography"] : CONSONANTS[analysis.base]?.evidence ?? [],
         provisional_ipa: onsetIpa,
         provisional_ukrainian: partialUkrainian,
         partial_ipa: onsetIpa,
