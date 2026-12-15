@@ -103,3 +103,61 @@ def spellout_cardinal(token: str) -> str:
     if fraction is not None:
         result += ZWSP + "ចុច" + ZWSP + ZWSP.join(ONES[int(d)] for d in fraction)
     return ("ដក" + ZWSP if negative else "") + result
+
+
+def expand_numeric_tokens(text: str) -> tuple[str, list[dict]]:
+    """Expand standalone cardinal tokens in mixed text; report context-bound forms."""
+    import re
+
+    source = str(text)
+    protected_patterns = (
+        (re.compile(r"(?<!\\w)[+-]?\\d+(?:[/:.-]\\d+){1,2}(?!\\w)"), "date_time_range_or_version"),
+        (re.compile(r"(?<!\\w)\\d+(?:\\.\\d+){2,}(?!\\w)"), "version"),
+        (re.compile(r"(?<!\\w)(?:[$€£¥]\\s*\\d+(?:[.,]\\d+)?|\\d+(?:[.,]\\d+)?\\s*[%‰])(?!\\w)"), "currency_or_percentage"),
+    )
+    protected = []
+    records = []
+    for pattern, reason in protected_patterns:
+        for match in pattern.finditer(source):
+            if any(match.start() < end and match.end() > start for start, end in protected):
+                continue
+            protected.append((match.start(), match.end()))
+            records.append({
+                "source": match.group(), "start": match.start(), "end": match.end(),
+                "status": "CONTEXT_REQUIRED", "reason": reason,
+            })
+
+    pattern = re.compile(r"(?<!\\w)[+-]?(?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?(?!\\w)")
+    replacements = []
+    for match in pattern.finditer(source):
+        if any(match.start() < end and match.end() > start for start, end in protected):
+            continue
+        token = match.group()
+        try:
+            spoken = spellout_cardinal(token)
+        except NumericContextRequired as exc:
+            records.append({
+                "source": token, "start": match.start(), "end": match.end(),
+                "status": "CONTEXT_REQUIRED", "reason": str(exc),
+            })
+        except ValueError as exc:
+            records.append({
+                "source": token, "start": match.start(), "end": match.end(),
+                "status": "INVALID", "reason": str(exc),
+            })
+        else:
+            replacements.append((match.start(), match.end(), spoken))
+            records.append({
+                "source": token, "start": match.start(), "end": match.end(),
+                "status": "EXPANDED", "spoken_form": spoken,
+            })
+
+    if not replacements:
+        return source, sorted(records, key=lambda item: item["start"])
+    pieces = []
+    cursor = 0
+    for start, end, spoken in replacements:
+        pieces.extend((source[cursor:start], spoken))
+        cursor = end
+    pieces.append(source[cursor:])
+    return "".join(pieces), sorted(records, key=lambda item: item["start"])
