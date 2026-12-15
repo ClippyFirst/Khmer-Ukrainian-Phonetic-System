@@ -426,9 +426,9 @@ class RuleBasedKhmerEngine:
     profile = _PROFILE
     engine_id = _ENGINE
 
-    def analyze(self, text: str) -> dict[str, Any]:
+    def analyze(self, text: str, *, expand_numbers: bool = True) -> dict[str, Any]:
         normalized = normalize_khmer(text)
-        if normalized and any(ch.isdecimal() for ch in normalized) and all(
+        if expand_numbers and normalized and any(ch.isdecimal() for ch in normalized) and all(
             ch.isdecimal() or ch in ".,-" for ch in normalized
         ):
             try:
@@ -470,8 +470,8 @@ class RuleBasedKhmerEngine:
                 "phonetic_result": PhoneticResult((), False, False).to_dict(),
             }
 
-        expanded_text, numeric_tokens = expand_numeric_tokens(normalized)
-        if expanded_text != normalized:
+        expanded_text, numeric_tokens = expand_numeric_tokens(normalized) if expand_numbers else (normalized, [])
+        if expand_numbers and expanded_text != normalized:
             expanded = self.analyze(expanded_text)
             expanded["input"] = text
             expanded["normalized"] = normalized
