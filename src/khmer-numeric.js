@@ -59,12 +59,12 @@ export function spelloutKhmerCardinal(token) {
 
 function expandNumericTokens(text, spellout) {
   const source = String(text ?? "");
-  const left = String.raw`(?<![\\p{L}\\p{M}\\p{N}_])`;
-  const right = String.raw`(?![\\p{L}\\p{M}\\p{N}_])`;
+  const left = String.raw`(?<![\p{L}\p{M}\p{N}_])`;
+  const right = String.raw`(?![\p{L}\p{M}\p{N}_])`;
   const protectedPatterns = [
-    { pattern: new RegExp(left + String.raw`[+-]?\\p{Nd}+(?:[/:.-]\\p{Nd}+){1,2}` + right, "gu"), reason: "date_time_range_or_version" },
-    { pattern: new RegExp(left + String.raw`\\p{Nd}+(?:\\.\\p{Nd}+){2,}` + right, "gu"), reason: "version" },
-    { pattern: new RegExp(left + String.raw`(?:[$€£¥]\\s*\\p{Nd}+(?:,\\p{Nd}{3})*(?:\\.\\p{Nd}+)?|\\p{Nd}+(?:,\\p{Nd}{3})*(?:\\.\\p{Nd}+)?\\s*[%‰])` + right, "gu"), reason: "currency_or_percentage" },
+    { pattern: new RegExp(left + String.raw`[+-]?\p{Nd}+(?:[/:.-]\p{Nd}+){1,2}` + right, "gu"), reason: "date_time_range_or_version" },
+    { pattern: new RegExp(left + String.raw`\p{Nd}+(?:\.\p{Nd}+){2,}` + right, "gu"), reason: "version" },
+    { pattern: new RegExp(left + String.raw`(?:[$€£¥]\s*\p{Nd}+(?:,\p{Nd}{3})*(?:\.\p{Nd}+)?|\p{Nd}+(?:,\p{Nd}{3})*(?:\.\p{Nd}+)?\s*[%‰])` + right, "gu"), reason: "currency_or_percentage" },
   ];
   const protectedSpans = [];
   const tokens = [];
@@ -77,8 +77,8 @@ function expandNumericTokens(text, spellout) {
       tokens.push({source:match[0],start,end,status:"CONTEXT_REQUIRED",reason,offset_unit:"utf16_code_unit"});
     }
   }
-  const commaRun = new RegExp(left + String.raw`\\p{Nd}+(?:,\\p{Nd}+)+` + right, "gu");
-  const validGrouping = /^\\p{Nd}{1,3}(?:,\\p{Nd}{3})+$/u;
+  const commaRun = new RegExp(left + String.raw`\p{Nd}+(?:,\p{Nd}+)+` + right, "gu");
+  const validGrouping = /^\p{Nd}{1,3}(?:,\p{Nd}{3})+$/u;
   for (const match of source.matchAll(commaRun)) {
     const start=match.index,end=start+match[0].length;
     if (!validGrouping.test(match[0]) && !overlaps(start,end)) {
@@ -86,7 +86,7 @@ function expandNumericTokens(text, spellout) {
       tokens.push({source:match[0],start,end,status:"INVALID",reason:"invalid thousands grouping",offset_unit:"utf16_code_unit"});
     }
   }
-  const cardinal = new RegExp(left + String.raw`[+-]?(?:\\p{Nd}{1,3}(?:,\\p{Nd}{3})+|\\p{Nd}+)(?:\\.\\p{Nd}+)?` + right, "gu");
+  const cardinal = new RegExp(left + String.raw`[+-]?(?:\p{Nd}{1,3}(?:,\p{Nd}{3})+|\p{Nd}+)(?:\.\p{Nd}+)?` + right, "gu");
   const replacements = [];
   for (const match of source.matchAll(cardinal)) {
     const start=match.index,end=start+match[0].length;
