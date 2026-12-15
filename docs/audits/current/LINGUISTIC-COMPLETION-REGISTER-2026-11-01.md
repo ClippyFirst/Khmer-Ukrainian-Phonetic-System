@@ -4016,3 +4016,11 @@ Current canonical registry counts: **14 case records**, **13 context dimensions*
 - Post-merge Quality checks [49303480598](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49303480598) passed: 567 Python tests + 70 subtests. Khmer browser smoke [49303480346](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49303480346) passed: 49 tests. External khPOS benchmark [49303480497](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49303480497) passed.
 - Production GitHub Pages deployment [49303480975](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49303480975) succeeded, including exported neural-distilled candidate data and Chromium verification. The standalone independent-vowel abstention regression passed in production.
 - Final status: Super-soft candidate visibility and independent-vowel guard DONE_VERIFIED. General COENG/register/vowel-series coverage remains PARTIAL / evidence-limited; provisional candidates remain explicitly provisional and unsupported units retain uncertainty markers.
+
+
+## 2026-12-15 current-main completion reconciliation
+
+- `KHM-COENG-REGISTER-001`: **DONE_VERIFIED** for exactly one consonant subscript without a register shifter. The following vowel series is taken from the subscript, except the eight source-listed exceptions ង ញ ន ម យ រ ល វ, which retain the first consonant's series. Python/browser parity and positive/negative regression tests pass. Multiple-subscript clusters remain `EVIDENCE_LIMITED`; no IPA or Ukrainian output is inferred by this rule.
+- `KHM-PHON-001`: **PARTIAL**. Full consonant-series × vowel × register × coda × syllable-context phonology, lexical segmentation, and profile-specific /r/-loss remain incomplete.
+- `KHM-GOLD-001`: **DEFERRED / OUT OF SCOPE** for this engineering pass; gold remains empty and empirical accuracy is not claimed.
+- `KHM-REL-001`: **PARTIAL**. Engineering checks pass on PR #606; this is still a research prototype, not a linguistically validated release.
