@@ -234,7 +234,7 @@ def test_coeng_onset_candidate_runtime_rule_is_registered_and_scoped():
     rules = json.loads((ROOT / "data/khmer/rules.json").read_text(encoding="utf-8"))
     rule = next(row for row in rules if row["rule_id"] == "KHMER-PREVIEW-COENG-ONSET-IPA-V1")
     assert rule["source"] == registry["source_id"] == "r12a-orthography"
-    assert rule["status"] == "PROVISIONAL"
+    assert rule["status"] == "ANALYSIS_DEPENDENT"
     assert "onset-cluster IPA only" in rule["output"]
     assert "unresolved" in rule["output"]
     assert len(registry["entries"]) == 10
