@@ -755,9 +755,10 @@ function convert(text, profile, options = {}) {
   if (!normalized.trim()) return null;
 
   const numeric = expandKhmerNumericTokens(normalized);
-  const numericStatus = numeric.tokens.length
-    ? (numeric.tokens.some((item) => item.status !== "EXPANDED") ? "PARTIAL" : "EXPANDED")
-    : null;
+  const numericStatus = !numeric.tokens.length ? null
+    : numeric.tokens.every((item) => item.status === "CONTEXT_REQUIRED") ? "CONTEXT_REQUIRED"
+    : numeric.tokens.every((item) => item.status === "INVALID") ? "INVALID"
+    : numeric.tokens.some((item) => item.status !== "EXPANDED") ? "PARTIAL" : "EXPANDED";
   if (numeric.text !== normalized) {
     const expanded = convert(numeric.text, profile, options);
     return {
