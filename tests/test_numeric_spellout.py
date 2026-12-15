@@ -3,6 +3,19 @@ import pytest
 from khmer_ua import RuleBasedKhmerEngine, spellout_cardinal, NumericContextRequired
 
 
+def test_all_ten_khmer_digit_graphemes_have_spellout_forms():
+    expected = ["សូន្យ", "មួយ", "ពីរ", "បី", "បួន", "ប្រាំ", "ប្រាំមួយ", "ប្រាំពីរ", "ប្រាំបី", "ប្រាំបួន"]
+    assert [spellout_cardinal(str(i)) for i in range(10)] == expected
+    native = "".join(chr(0x17E0 + i) for i in range(10))
+    assert [spellout_cardinal(ch) for ch in native] == expected
+
+
+def test_foreign_or_mixed_digit_scripts_are_not_silently_reinterpreted():
+    for token in ("١٢", "1១", "²"):
+        with pytest.raises(NumericContextRequired):
+            spellout_cardinal(token)
+
+
 def test_khmer_and_ascii_digits_share_cardinal_rules():
     assert spellout_cardinal("១២៣") == "មួយ\u200bរយ\u200bម្ភៃ\u200bបី"
     assert spellout_cardinal("123") == "មួយ\u200bរយ\u200bម្ភៃ\u200bបី"
