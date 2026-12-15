@@ -5,18 +5,32 @@ COENG = "្"
 MUUSIKATOAN = "៉"
 TRIISAP = "៊"
 ZWNJ = "\u200C"
+COENG_BASE_REGISTER_EXCEPTIONS = {"ង", "ញ", "ន", "ម", "យ", "រ", "ល", "វ"}
 
 
-def resolve_effective_register(base: dict, chars: list[str]) -> tuple[str | None, str | None]:
-    """Resolve a base consonant's register after eligible Khmer register shifters.
+def resolve_effective_register(
+    base: dict, chars: list[str], subscripts: list[str] | tuple[str, ...] = ()
+) -> tuple[str | None, str | None]:
+    """Resolve register shifters and the source-described single-COENG context.
 
-    The return value is (effective_register, rule_id). This resolves only the
-    orthographic register layer; it does not predict a vowel's surface IPA.
+    A single subscript normally supplies the vowel register, except for the
+    eight source-listed second-series subscripts whose cluster vowel follows
+    the first consonant. Multiple subscripts remain unresolved. This returns
+    a series label only; it does not predict surface vowel IPA.
     """
     register = base.get("register")
     structural = [ch for ch in chars if ch != ZWNJ]
     positions = [i for i, ch in enumerate(structural) if ch in {MUUSIKATOAN, TRIISAP}]
     if not positions:
+        if len(subscripts) == 1:
+            subscript = next((item for item in CONSONANTS if item["char"] == subscripts[0]), None)
+            if not subscript or not subscript.get("register"):
+                return register, "COENG_SUBSCRIPT_REGISTER_UNRESOLVED"
+            if subscripts[0] in COENG_BASE_REGISTER_EXCEPTIONS:
+                return register, "COENG_SUBSCRIPT_BASE_REGISTER_EXCEPTION"
+            return subscript["register"], "COENG_SUBSCRIPT_REGISTER"
+        if len(subscripts) > 1:
+            return register, "MULTIPLE_COENG_REGISTER_UNRESOLVED"
         return register, None
     if len(positions) > 1:
         return register, "MULTIPLE_REGISTER_SHIFTERS"
@@ -45,7 +59,7 @@ def resolve_register(syllable: KhmerSyllable) -> str | None:
     item = next((x for x in CONSONANTS if x["char"] == syllable.base_consonant), None)
     if not item:
         return None
-    register, rule = resolve_effective_register(item, list(syllable.normalized_text))
+    register, rule = resolve_effective_register(item, list(syllable.normalized_text), syllable.subscripts)
     if rule in {"MULTIPLE_REGISTER_SHIFTERS", "MISPLACED_REGISTER_SHIFTER", "NON_STANDARD_SHIFTER_USE"}:
         return item.get("register")
     return register

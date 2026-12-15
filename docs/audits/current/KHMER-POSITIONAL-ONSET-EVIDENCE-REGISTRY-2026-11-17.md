@@ -43,3 +43,18 @@ Acceptance update:
 - Exact source-located cluster-pair registry, schema, Python/browser parity and negative controls: DONE_VERIFIED by PR #602; exact-head and post-merge main Quality, browser, shared IPA, khPOS and Rust comparison checks passed. Post-merge Pages build/deploy also passed.
 - General COENG/subscript phonology, cluster-conditioned vowel/register behavior, codas and complete profile-matched IPA: PARTIAL / TODO.
 - No independent pronunciation accuracy or gold claim is introduced.
+
+
+## COENG subscript register resolution — 2026-12-15
+
+Richard Ishida's “Stacks and registers” section states that when a base consonant and subscript belong to different registers, the following vowel normally takes the subscript's register. Eight explicit exceptions retain the first consonant's register: ង, ញ, ន, ម, យ, រ, ល, វ (source lines 1053–1058; source URL: https://r12a.github.io/scripts/khmr/km.html).
+
+The Python and browser structural analyzers now implement this as a register-series rule for exactly one consonant subscript and no register shifter. This resolves only the first/second series used by later vowel interpretation; it does not assign vowel IPA, complete syllable IPA, coda realization, or Ukrainian output. Multi-subscript clusters remain EVIDENCE_LIMITED with the base register retained rather than guessing which stack element controls the vowel. Source provenance is attached as r12a-orthography.
+
+- R-COENG-SUBSCRIPT-REGISTER: ANALYSIS_DEPENDENT (source-scoped contextual rule).
+- Positive cross-register probes: synthetic ក្គ and គ្ក verify the general subscript rule without asserting lexical attestation.
+- Exception probes: all eight source-listed exceptions are covered.
+- Negative/uncertainty probe: កន្ត្រៃ remains unresolved for multiple-subscript register.
+- Python and JavaScript parity is covered through the structural parity fixture and direct contract tests.
+
+This closes the previously missing one-subscript register-selection behavior, not the full Khmer vowel × register × coda matrix. Independent IPA gold/audio adjudication remains deferred/out of scope.

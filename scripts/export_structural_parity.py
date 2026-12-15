@@ -37,6 +37,7 @@ for source in FIXTURE["cases"]:
                 "status": syllable.get("status"),
                 "inherent_vowel": syllable.get("inherent_vowel"),
                 "register_shifter": syllable.get("phonology", {}).get("register_shifter"),
+                "register_context_rule": syllable.get("phonology", {}).get("register_context_rule"),
                 "confidence": syllable.get("confidence", 0.0),
                 "sources": syllable.get("sources", []),
                 "graphemes": syllable.get("graphemes", []),

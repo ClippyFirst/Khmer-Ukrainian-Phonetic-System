@@ -43,5 +43,14 @@
     "status": "ANALYSIS_DEPENDENT",
     "source": "r12a-orthography",
     "source_locator": "Richard Ishida, Khmer (Cambodian) Orthography Notes, sections Onsets and Combining characters & stacks; exact examples listed in data/khmer/coeng-onset-candidates.json"
+  },
+  {
+    "rule_id": "R-COENG-SUBSCRIPT-REGISTER",
+    "domain": "orthography_to_phonology",
+    "input": "one consonant subscript in a base+COENG cluster without a register shifter",
+    "output": "following-vowel register from the subscript consonant, except the eight listed subscripts where the first consonant controls",
+    "status": "ANALYSIS_DEPENDENT",
+    "source": "r12a-orthography",
+    "source_locator": "Richard Ishida, Khmer (Cambodian) Orthography Notes, section “Stacks and registers” (lines 1053–1058); exceptions: ង ញ ន ម យ រ ល វ. Multiple-subscript contexts are deliberately unresolved."
   }
 ]
