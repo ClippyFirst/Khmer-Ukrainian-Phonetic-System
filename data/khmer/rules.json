@@ -40,7 +40,7 @@
     "domain": "orthography_to_phonology",
     "input": "exact source-located base + COENG + subscript pairs in coeng-onset-candidates.json",
     "output": "provisional onset-cluster IPA only; all remaining graphemes unresolved",
-    "status": "PROVISIONAL",
+    "status": "ANALYSIS_DEPENDENT",
     "source": "r12a-orthography",
     "source_locator": "Richard Ishida, Khmer (Cambodian) Orthography Notes, sections Onsets and Combining characters & stacks; exact examples listed in data/khmer/coeng-onset-candidates.json"
   }
