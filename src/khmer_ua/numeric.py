@@ -111,7 +111,7 @@ def expand_numeric_tokens(text: str) -> tuple[str, list[dict]]:
 
     source = str(text)
     protected_patterns = (
-        (re.compile(r"(?<!\w)[+-]?\d+(?:[/:.-]\d+){1,2}(?!\w)"), "date_time_range_or_version"),
+        (re.compile(r"(?<!\w)[+-]?\d+(?:[/:-]\d+){1,2}(?!\w)"), "date_time_range_or_version"),
         (re.compile(r"(?<!\w)\d+(?:\.\d+){2,}(?!\w)"), "version"),
         (re.compile(r"(?<!\w)(?:[$€£¥]\s*\d+(?:,\d{3})*(?:\.\d+)?|\d+(?:,\d{3})*(?:\.\d+)?\s*[%‰])(?!\w)"), "currency_or_percentage"),
     )
