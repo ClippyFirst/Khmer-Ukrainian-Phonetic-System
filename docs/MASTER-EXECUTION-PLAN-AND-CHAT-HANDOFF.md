@@ -776,3 +776,13 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 ### ROBAT positional coverage expansion — 2026-12-15
 
 The same Python/Node inventory suite now also covers ROBAT in all 48 base contexts and both structural positions after COENG-subscript sequences across all 48 subscript targets (2,304 combinations). It tests initial ROBAT, ROBAT after a subscript, and initial ROBAT followed by a subscript. Where Unicode §16.4 permits multiple grammar roles, the test requires the parse forest to preserve ambiguity rather than choose one. This adds structural regression coverage only; no phonetic /r/ or other realization is asserted.
+
+
+## Source-located Khmer COENG onset candidates — 2026-12-15
+
+- Added ten exact base+COENG+subscript onset pairs from Richard Ishida's Khmer Orthography Notes: ក្ដ /kɗ/, ឆ្ក /cʰk/, ធ្ម /tʰm/, ផ្ស /pʰs/, ក្រ /kr/, ក្ប /kɓ/, ភ្ល /pʰl/, ឆ្វ /cʰʋ/, ក្ល /kʰl/ and ច្រ /cr/. The registry preserves the full cited example and exact source locator; only the onset portion is used.
+- Python and browser fallback paths expose these as typed PROVISIONAL onset-cluster hints. The target adapter receives only that provisional IPA and an explicit unresolved tail; vowels, codas, complete syllable IPA and profile accuracy are not inferred.
+- Unregistered pairs remain at the existing base-onset-only preview. This is not a Unicode 18 Cartesian-product phonology table and does not assert every structurally valid COENG pair is a legal onset.
+- Added a strict JSON schema, registry validation, ten positive cases and negative controls for unregistered pairs.
+- Branch: agent/khmer-coeng-onset-provisional-2026-12-15; exact-head Quality/browser checks are pending.
+- Full Khmer vowel × register × coda and cluster phonology remains PARTIAL. Independent IPA gold/audio adjudication remains DEFERRED / OUT OF SCOPE.
