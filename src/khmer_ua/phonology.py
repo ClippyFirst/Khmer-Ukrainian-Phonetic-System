@@ -5,6 +5,7 @@ COENG = "្"
 MUUSIKATOAN = "៉"
 TRIISAP = "៊"
 ZWNJ = "\u200C"
+COENG_BASE_REGISTER_EXCEPTIONS = {"ង", "ញ", "ន", "ម", "យ", "រ", "ល", "វ"}
 
 
 def resolve_effective_register(
