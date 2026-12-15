@@ -256,7 +256,7 @@ def test_exact_coeng_cluster_pairs_expose_only_source_linked_onset_previews():
         assert item["source_locator"] == entry["source_locator"]
         assert item["evidence"] == ["r12a-orthography"]
         assert item["typed_ipa"]["status"] == "PROVISIONAL"
-        assert "UNKNOWN_REMAINDER" in item["unresolved_graphemes"]
+        assert item["unresolved_graphemes"] == ["UNKNOWN_REMAINDER"]
 
 
 def test_unregistered_coeng_pairs_keep_only_the_existing_base_onset_hint():
