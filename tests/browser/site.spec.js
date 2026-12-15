@@ -733,3 +733,10 @@ test("date-like Khmer numeric input requires context instead of guessed cardinal
   await page.locator("#source").fill("២០២៦-១២-១៥");
   await expect(page.locator("#status")).toContainText("Числовий запис потребує контексту");
 });
+
+test("Khmer numbers embedded in mixed text are expanded before IPA analysis", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#source").fill("ខ្មែរ 123");
+  await expect(page.locator("#status")).toContainText("Числові записи перед IPA-аналізом розгорнуто");
+  await expect(page.locator("#ipa-result")).not.toHaveText("ខ្មែរ 123");
+});
