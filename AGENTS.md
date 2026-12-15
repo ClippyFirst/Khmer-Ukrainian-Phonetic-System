@@ -116,3 +116,18 @@ The existing repository status vocabulary remains authoritative: `DONE_VERIFIED`
 - When the connected environment cannot run local commands, use exact-head hosted CI evidence where available and state the local-verification limitation; never imply a command ran locally.
 
 See [the documentation index](docs/README.md) and [methodology references](docs/agents/methodology-references.md).
+
+
+## Karpathy Guidelines — implementation discipline
+
+Adopt the selected practices from [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills/tree/2c606141936f1eeef17fa3043a72095b4765b9c2/skills/karpathy-guidelines) (upstream main snapshot `2c606141936f1eeef17fa3043a72095b4765b9c2`). This is a methodology reference, not a project dependency or a wholesale skill import.
+
+- **Think before coding:** inspect the actual call path, project contracts and existing work; state consequential assumptions in the handoff. Ask only when an answer changes the deliverable. Under an explicit autonomous-work instruction, resolve ordinary choices from repository evidence rather than pausing for approval.
+- **Simplicity first:** implement the smallest complete change that satisfies the acceptance criteria. Do not add speculative abstractions, configuration, dependencies, error paths or unrelated cleanup.
+- **Surgical scope:** every changed line must trace to the task. Preserve adjacent conventions and unrelated work; clean up only artifacts introduced by this change.
+- **Goal-driven execution:** express each required outcome as an observable acceptance item, use regression-first tests for behavior changes, and iterate until the relevant full suite and integration checks pass on the exact final head.
+- **Review twice:** check both specification/linguistic-contract compliance and repository maintainability. Report unsupported cases and residual risks without converting them into guessed outputs.
+
+Unlazy's selected completion discipline remains complementary: reuse the canonical handoff, define observable checks before substantial execution, inspect commands before running them, and reverify evidence on the exact final commit. Keep checks sequential unless independence is demonstrated. Do not copy Unlazy's checker, approval store, hooks or orchestration runtime; GitHub Actions and the existing repository test/audit infrastructure remain authoritative.
+
+These practices do not relax source provenance, licensing, typed-IPA boundaries, profile scope, uncertainty preservation or fail-closed behavior. They do not authorize fabricated phonetic values or unrequested external data acquisition.
