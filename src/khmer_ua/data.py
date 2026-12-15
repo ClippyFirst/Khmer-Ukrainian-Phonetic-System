@@ -9,6 +9,7 @@ def load_json(name: str):
         return json.load(f)
 
 CONSONANTS = load_json("consonants.json")
+COENG_ONSET_CANDIDATES = load_json("coeng-onset-candidates.json")
 SIGNS = load_json("signs.json")
 EVIDENCE = load_json("sources.json")
 REGISTERS = load_json("registers.json")

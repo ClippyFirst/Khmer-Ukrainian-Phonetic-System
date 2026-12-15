@@ -1,0 +1,106 @@
+{
+  "schema": "khmer-coeng-onset-candidates/v1",
+  "source_id": "r12a-orthography",
+  "source_license": "CC-BY-4.0",
+  "registry_status": "PROVISIONAL_SPECIALIST_REFERENCE_EXAMPLES",
+  "allowed_use": "PROVISIONAL_ONSET_CLUSTER_ONLY",
+  "prohibited": [
+    "canonical IPA promotion",
+    "complete syllable pronunciation",
+    "coda or vowel inference",
+    "pronunciation accuracy claims",
+    "profile adjudication claims"
+  ],
+  "entries": [
+    {
+      "entry_id": "COENG-ONSET-1780-178A",
+      "base": "ក",
+      "subscript": "ដ",
+      "onset_ipa": "kɗ",
+      "example": "ក្ដារ",
+      "example_ipa": "kɗaː",
+      "source_locator": "Onsets > examples; ក្ដារ kɗaː (plank, flooring)"
+    },
+    {
+      "entry_id": "COENG-ONSET-1786-1780",
+      "base": "ឆ",
+      "subscript": "ក",
+      "onset_ipa": "cʰk",
+      "example": "ឆ្កែ",
+      "example_ipa": "cʰkae",
+      "source_locator": "Onsets > examples; ឆ្កែ cʰkae (dog)"
+    },
+    {
+      "entry_id": "COENG-ONSET-1792-1798",
+      "base": "ធ",
+      "subscript": "ម",
+      "onset_ipa": "tʰm",
+      "example": "ធ្មេញ",
+      "example_ipa": "tʰmɨɲ",
+      "source_locator": "Onsets > examples; ធ្មេញ tʰmɨɲ (tooth)"
+    },
+    {
+      "entry_id": "COENG-ONSET-1795-179F",
+      "base": "ផ",
+      "subscript": "ស",
+      "onset_ipa": "pʰs",
+      "example": "ផ្សែង",
+      "example_ipa": "pʰsaeŋ",
+      "source_locator": "Onsets > examples; ផ្សែង pʰsaeŋ (smoke)"
+    },
+    {
+      "entry_id": "COENG-ONSET-1780-179A",
+      "base": "ក",
+      "subscript": "រ",
+      "onset_ipa": "kr",
+      "example": "ក្រាក់",
+      "example_ipa": "kraʔ",
+      "source_locator": "Combining characters & stacks > examples; ក្រាក់ kraʔ (heartwood)"
+    },
+    {
+      "entry_id": "COENG-ONSET-1780-1794",
+      "base": "ក",
+      "subscript": "ប",
+      "onset_ipa": "kɓ",
+      "example": "ក្បាល",
+      "example_ipa": "kɓaːl",
+      "source_locator": "Combining characters & stacks > examples; ក្បាល kɓaːl (head)"
+    },
+    {
+      "entry_id": "COENG-ONSET-1797-179B",
+      "base": "ភ",
+      "subscript": "ល",
+      "onset_ipa": "pʰl",
+      "example": "ភ្លៀង",
+      "example_ipa": "pʰliəŋ",
+      "source_locator": "Combining characters & stacks > examples; ភ្លៀង pʰliəŋ (rain)"
+    },
+    {
+      "entry_id": "COENG-ONSET-1786-179C",
+      "base": "ឆ",
+      "subscript": "វ",
+      "onset_ipa": "cʰʋ",
+      "example": "ឆ្វេង",
+      "example_ipa": "cʰʋeiŋ",
+      "source_locator": "Combining characters & stacks > examples; ឆ្វេង cʰʋeiŋ (left)"
+    },
+    {
+      "entry_id": "COENG-ONSET-1780-179B",
+      "base": "ក",
+      "subscript": "ល",
+      "onset_ipa": "kʰl",
+      "example": "ក្លិន",
+      "example_ipa": "kʰlən",
+      "source_locator": "Combining characters & stacks > examples; ក្លិន kʰlən (smell)"
+    },
+    {
+      "entry_id": "COENG-ONSET-1785-179A",
+      "base": "ច",
+      "subscript": "រ",
+      "onset_ipa": "cr",
+      "example": "ច្រៀង",
+      "example_ipa": "criəŋ",
+      "source_locator": "Combining characters & stacks > examples; ច្រៀង criəŋ (to sing)"
+    }
+  ]
+}

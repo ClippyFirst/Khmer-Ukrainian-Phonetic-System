@@ -16,6 +16,7 @@ const outputLevelSelector = outputLevelStart >= 0 && outputLevelEnd >= 0 ? html.
 const adapterSource = fs.readFileSync("src/ukrainian-practical.js", "utf8");
 const policy = JSON.parse(fs.readFileSync("data/ukrainian/practical-policy.json", "utf8"));
 const fixtures = JSON.parse(fs.readFileSync("data/tests/web-fixtures.json", "utf8"));
+const coengOnsetRegistry = JSON.parse(fs.readFileSync("data/khmer/coeng-onset-candidates.json", "utf8"));
 const adversarial = JSON.parse(fs.readFileSync("data/tests/adversarial-cases.json", "utf8"));
 const wordSegmentationParity = JSON.parse(fs.readFileSync("data/tests/word-segmentation-parity.json", "utf8"));
 const vite = fs.readFileSync("vite.config.js", "utf8");
@@ -242,7 +243,7 @@ console.log("web-engine structural tests: PASS");
 const sourceGuard = fs.readFileSync("src/main.js", "utf8") + "\n" + fs.readFileSync("src/khmer-engine-core.js", "utf8");
 if (/const\s+shifter\s*=\s*shifters\[0\]/u.test(sourceGuard)) throw new Error("register-shifter resolver uses an undefined shifters variable");
 if (!sourceGuard.includes("const shifter = structural[positions[0]]")) throw new Error("register-shifter resolver is not reading the structurally detected shifter");
-if (!sourceGuard.includes('partial_candidate_kind: "ONSET_ONLY"')) throw new Error("provisional Khmer onset fallback is missing");
+if (!sourceGuard.includes('partial_candidate_kind: clusterCandidate ? "ONSET_CLUSTER_ONLY" : "ONSET_ONLY"')) throw new Error("provisional Khmer onset fallback is missing");
 if (!sourceGuard.includes('provisional_ipa: onsetIpa')) throw new Error("provisional Khmer IPA preview is missing");
 if (!sourceGuard.includes('const provisionalUkrainian = adaptPhoneticResult(typedPreview) ?? "???"')) throw new Error("provisional Khmer Ukrainian preview must use the typed IPA adapter and retain the uncertainty marker");
 if (!sourceGuard.includes('unit.partial_candidate_kind === "ONSET_ONLY"')) throw new Error("Khmer provisional preview is not shown separately from canonical output");
@@ -471,4 +472,26 @@ if (nationalAssembly.ukrainian_output_kind !== "CANONICAL_IPA_DERIVED_OR_UNRESOL
   for (const [source,expected] of Object.entries(cases)) {
     if (spelloutKhmerCardinal(source) !== expected) throw new Error("Khmer CLDR boundary mismatch: " + source);
   }
+}
+
+
+for (const entry of coengOnsetRegistry.entries) {
+  const source = entry.base + "្" + entry.subscript;
+  const result = convert(source, "khmer-pph-careful-citation-v1", { outputLevel: "strict" });
+  const unit = result.units[0];
+  if (unit?.source !== source
+      || unit.partial_candidate_kind !== "ONSET_CLUSTER_ONLY"
+      || unit.provisional_ipa !== entry.onset_ipa
+      || unit.candidate_id !== entry.entry_id
+      || unit.source_locator !== entry.source_locator
+      || unit.typed_ipa?.status !== "PROVISIONAL"
+      || !unit.rule_trace.includes("PARTIAL_COENG_ONSET_IPA_ONLY")) {
+    throw new Error("COENG onset preview must remain exact, source-linked and partial: " + entry.entry_id);
+  }
+}
+const unregisteredCoengPair = convert("ក្ឋ", "khmer-pph-careful-citation-v1", { outputLevel: "strict" });
+if (unregisteredCoengPair.units[0]?.partial_candidate_kind !== "ONSET_ONLY"
+    || unregisteredCoengPair.units[0]?.provisional_ipa !== "k"
+    || unregisteredCoengPair.units[0]?.candidate_id) {
+  throw new Error("unregistered COENG pairs must not inherit a cluster pronunciation candidate");
 }

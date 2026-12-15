@@ -123,3 +123,10 @@ The bounded onset-only fallback now uses the same typed result boundary and targ
 Exact-head Quality workflow [45490428639](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/45490428639) passed 503 Python tests + 70 subtests, web checks, Python/JavaScript parity, benchmarks and Vite build. Exact-head Chromium [45490428728](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/45490428728) passed 42/42 Playwright tests, including the typed IPA detail disclosure. Pinned Rust segmentation comparison [45490428786](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/45490428786) and external khPOS benchmark [45490428814](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/45490428814) also passed. Engineering architecture status: DONE_VERIFIED; linguistic accuracy remains NOT_ASSESSED.
 
 The existing positional-onset register remains research evidence only, not a runtime source. No new vowel, coda, coeng/subscript, register-shifter or tone rule was introduced. Independent Khmer pronunciation accuracy remains NOT_ASSESSED.
+
+
+## COENG cluster-onset preview extension — 2026-12-15
+
+The existing base-consonant onset preview is extended with ten exact source-located base+COENG+subscript pairs from Richard Ishida's Khmer Orthography Notes. The registry is data/khmer/coeng-onset-candidates.json; each row retains the example word, its descriptive IPA transcription, the extracted onset cluster and source locator.
+
+Only the onset cluster is exposed as a typed PROVISIONAL candidate. The remaining graphemes are retained as unresolved; no vowel, coda, complete syllable, register-conditioned nucleus or tone is inferred. Unregistered COENG pairs continue to receive at most the existing base-onset hint. The new registry is not a complete cluster grammar and does not promote any candidate to canonical IPA or a pronunciation-accuracy result.

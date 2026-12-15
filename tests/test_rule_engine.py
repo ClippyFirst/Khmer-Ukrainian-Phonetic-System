@@ -1,4 +1,11 @@
-from khmer_ua.rule_engine import RuleBasedKhmerEngine
+import json
+from pathlib import Path
+
+import jsonschema
+
+from khmer_ua.data import COENG_ONSET_CANDIDATES
+from khmer_ua.parser import analyze as analyze_structure
+from khmer_ua.rule_engine import RuleBasedKhmerEngine, _provisional_preview
 from khmer_ua import HybridKhmerEngine, create_hybrid_engine
 
 
@@ -220,3 +227,43 @@ def test_subscript_independent_vowel_sequence_does_not_receive_inherent_vowel_gu
     assert result["units"][0]["status"] == "NOT_ESTABLISHED"
     assert result["units"][0]["ipa"] is None
     assert result["units"][0].get("provisional_ipa") is not None
+
+
+def test_coeng_onset_candidate_registry_is_schema_valid_source_linked_and_non_promoting():
+    root = Path(__file__).resolve().parents[1]
+    registry = COENG_ONSET_CANDIDATES
+    schema = json.loads((root / "schemas" / "khmer-coeng-onset-candidates.schema.json").read_text(encoding="utf-8"))
+    jsonschema.validate(registry, schema)
+    assert registry["source_id"] == "r12a-orthography"
+    assert registry["source_license"] == "CC-BY-4.0"
+    assert registry["allowed_use"] == "PROVISIONAL_ONSET_CLUSTER_ONLY"
+    assert len(registry["entries"]) == 10
+    assert len({entry["entry_id"] for entry in registry["entries"]}) == 10
+    assert len({(entry["base"], entry["subscript"]) for entry in registry["entries"]}) == 10
+
+
+def test_exact_coeng_cluster_pairs_expose_only_source_linked_onset_previews():
+    for entry in COENG_ONSET_CANDIDATES["entries"]:
+        source = entry["base"] + "្" + entry["subscript"]
+        preview = _provisional_preview(analyze_structure(source), source)
+        assert preview["status"] == "PROVISIONAL"
+        assert preview["ipa_preview"] == entry["onset_ipa"]
+        item = preview["syllables"][0]
+        assert item["ipa"] == entry["onset_ipa"]
+        assert item["position"] == "onset_cluster"
+        assert item["rule_id"] == "KHMER-PREVIEW-COENG-ONSET-IPA-V1"
+        assert item["candidate_id"] == entry["entry_id"]
+        assert item["source_locator"] == entry["source_locator"]
+        assert item["evidence"] == ["r12a-orthography"]
+        assert item["typed_ipa"]["status"] == "PROVISIONAL"
+        assert item["unresolved_graphemes"] == ["UNKNOWN_REMAINDER"]
+
+
+def test_unregistered_coeng_pairs_keep_only_the_existing_base_onset_hint():
+    source = "ក្ឋ"
+    preview = _provisional_preview(analyze_structure(source), source)
+    item = preview["syllables"][0]
+    assert item["ipa"] == "k"
+    assert item["rule_id"] == "KHMER-PREVIEW-ONSET-IPA-V1"
+    assert item["position"] == "onset"
+    assert "candidate_id" not in item

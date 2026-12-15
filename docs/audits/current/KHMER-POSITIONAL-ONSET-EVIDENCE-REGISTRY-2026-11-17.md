@@ -31,3 +31,15 @@ This closes only the evidence-container portion of the previously TODO positiona
 The browser and Python confidence tiers now require an exact per-unit source locator plus an evidence ID registered in `data/khmer/sources.json` with a pronunciation-capable status. The R12A examples for U+1780 `ក` /kɑː/ and U+1782 `គ` /kɔː/ are locatable at §Consonant registers, lines 237–243, and §Inherent vowels, lines 258–266. These two examples can reach B as provisional outputs; this does not promote the full 33-row consonant registry.
 
 The R12A page has an internal class-list conflict for `ឆ`: the Onsets table places it in the ɑ-class (lines 1158–1160), while Basic consonants places it in the ɔ-class (lines 1181–1187). The existing `ឆ` inherent-vowel fallback remains C and is not used as a B example pending reconciliation. The broader positional onset registry remains PARTIAL.
+
+
+## Bounded COENG cluster-onset extension — 2026-12-15
+
+The registry above remains the 33-character basic-onset inventory. A separate machine-readable registry, data/khmer/coeng-onset-candidates.json, now records ten exact base+COENG+subscript onset pairs shown with IPA-oriented transcriptions in Richard Ishida's Khmer Orthography Notes: ក្ដ, ឆ្ក, ធ្ម, ផ្ស, ក្រ, ក្ប, ភ្ល, ឆ្វ, ក្ល and ច្រ. The registry records the complete cited example, the onset portion extracted from it, an exact source locator and the source's CC-BY-4.0 status.
+
+Python and browser fallback paths consume these pairs only as PROVISIONAL onset-cluster previews. They do not infer a vowel, coda, complete syllable, lexical stress or profile-specific realization. The canonical IPA field remains unresolved; typed IPA carries the unresolved tail and source provenance. Unregistered pairs retain the existing base-onset-only preview. The registry is deliberately not a Cartesian rule over all Unicode 18 subscript targets.
+
+Acceptance update:
+- Exact source-located cluster-pair registry, schema, Python/browser parity and negative controls: implemented; pending exact-head CI.
+- General COENG/subscript phonology, cluster-conditioned vowel/register behavior, codas and complete profile-matched IPA: PARTIAL / TODO.
+- No independent pronunciation accuracy or gold claim is introduced.

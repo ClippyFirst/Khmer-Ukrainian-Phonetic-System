@@ -6,6 +6,7 @@ import vowels from "../data/khmer/vowels.json" with { type: "json" };
 import practicalPolicy from "../data/ukrainian/practical-policy.json" with { type: "json" };
 import fixtures from "../data/tests/web-fixtures.json" with { type: "json" };
 import provisionalIpaCandidates from "../data/khmer/provisional-ipa-candidates.json" with { type: "json" };
+import coengOnsetCandidates from "../data/khmer/coeng-onset-candidates.json" with { type: "json" };
 import sources from "../data/khmer/sources.json" with { type: "json" };
 import { khmerToLatin } from "@gmana/km-translit";
 import { mapIpa } from "./ukrainian-practical.js";
@@ -17,6 +18,7 @@ import { parseGooglePhonemic } from "./google-phonemic-ipa.js";
 import { expandKhmerNumericTokens } from "./khmer-numeric.js";
 
 const CONSONANTS = Object.fromEntries(consonants.map((item) => [item.char, item]));
+const COENG_ONSET_BY_PAIR = new Map(coengOnsetCandidates.entries.map(item => [item.base + item.subscript, item]));
 const PRONUNCIATION_SOURCE_STATUSES = new Set(["PRIMARY_PHONETIC_SOURCE", "SPECIALIST_REFERENCE", "SECONDARY_LEXICAL_REFERENCE"]);
 const REGISTERED_PRONUNCIATION_SOURCE_IDS = new Set(sources.filter(item => PRONUNCIATION_SOURCE_STATUSES.has(item.status)).map(item => item.id));
 const SIGN_BY_CHAR = Object.fromEntries(signs.map((item) => [item.char, item]));
@@ -48,6 +50,15 @@ const FIXTURE_TRIE = (() => {
 
 const normalize = (text) => text.normalize("NFC");
 const isKhmerConsonant = (char) => Object.hasOwn(CONSONANTS, char);
+function getCoengOnsetCandidate(analysis) {
+  if (analysis?.status === "INVALID_OR_UNSUPPORTED"
+      || !analysis?.base
+      || !Array.isArray(analysis.subscripts)
+      || analysis.subscripts.length !== 1
+      || analysis.subscript_independent_vowels?.length) return null;
+  return COENG_ONSET_BY_PAIR.get(analysis.base + analysis.subscripts[0]) ?? null;
+}
+
 
 function isSeparator(char) {
   return !char || /\s/u.test(char) || PUNCTUATION.test(char);
@@ -385,13 +396,21 @@ function renderFixture(fixture, profile) {
     // only the structurally identifiable onset; never infer the vowel,
     // register realization, coda, tone or complete lexical pronunciation.
     const analysis = fixture.status === "EVIDENCE_LIMITED" ? parseSyllable(fixture.source) : null;
-    const onsetIpa = analysis?.status === "EVIDENCE_LIMITED" ? analysis.onset_ipa : null;
-    const unresolved = analysis?.graphemes?.slice(1).map((grapheme) => grapheme.text)
-      ?? [...fixture.source].slice(1);
+    const clusterCandidate = getCoengOnsetCandidate(analysis);
+    const onsetIpa = clusterCandidate?.onset_ipa
+      ?? (analysis?.status === "EVIDENCE_LIMITED" ? analysis.onset_ipa : null);
+    const recognized = clusterCandidate
+      ? new Set([analysis.base, COENG + analysis.subscripts[0], ZWNJ])
+      : null;
+    const unresolved = clusterCandidate
+      ? analysis.graphemes.filter((grapheme) => !recognized.has(grapheme.text)).map((grapheme) => grapheme.text)
+      : analysis?.graphemes?.slice(1).map((grapheme) => grapheme.text) ?? [...fixture.source].slice(1);
     const typedPreview = onsetIpa ? fromProvisionalIpa(onsetIpa, {
       unresolvedGraphemes: unresolved.length ? unresolved : ["UNKNOWN_REMAINDER"],
-      provenance: CONSONANTS[analysis.base]?.evidence ?? [],
-      uncertainty: ["CONSONANT_POSITION_OR_RIME_NOT_ESTABLISHED"],
+      provenance: clusterCandidate ? ["r12a-orthography"] : CONSONANTS[analysis.base]?.evidence ?? [],
+      uncertainty: clusterCandidate
+        ? ["COENG_ONSET_ONLY_PROFILE_UNVERIFIED"]
+        : ["CONSONANT_POSITION_OR_RIME_NOT_ESTABLISHED"],
     }) : null;
     const partialUkrainian = typedPreview ? adaptPhoneticResult(typedPreview) : null;
     const hasPartialOnset = Boolean(onsetIpa && typedPreview?.status === "PROVISIONAL");
@@ -405,11 +424,11 @@ function renderFixture(fixture, profile) {
       ua: "⟦НЕВСТАНОВЛЕНО⟧",
       status: fixture.status,
       rule_trace: hasPartialOnset
-        ? ["KHMER_LEXICAL_FIXTURE_WITHHELD", "PARTIAL_ONSET_IPA_ONLY"]
+        ? ["KHMER_LEXICAL_FIXTURE_WITHHELD", clusterCandidate ? "PARTIAL_COENG_ONSET_IPA_ONLY" : "PARTIAL_ONSET_IPA_ONLY"]
         : ["KHMER_LEXICAL_FIXTURE_WITHHELD"],
       note: hasPartialOnset
-        ? fixture.note + " Частковий результат: початковий приголосний /" + onsetIpa
-          + "/ розпізнано окремо; голосну, регістр, фіналь і тон не встановлено. Знак ??? позначає невстановлений залишок."
+        ? fixture.note + (clusterCandidate ? " Частковий результат: для точного COENG-кластера розпізнано лише початкову групу /" : " Частковий результат: початковий приголосний /") + onsetIpa
+          + (clusterCandidate ? "/; голосну, фіналь і тон не встановлено. Знак ??? позначає невстановлений залишок." : "/ розпізнано окремо; голосну, регістр, фіналь і тон не встановлено. Знак ??? позначає невстановлений залишок.")
         : fixture.note,
       profile,
       mapping_check: null,
@@ -418,11 +437,12 @@ function renderFixture(fixture, profile) {
       typed_ipa: typedPreview ?? unresolvedTyped,
       ...(hasPartialOnset ? {
         analysis,
-        phonology_evidence: CONSONANTS[analysis.base]?.evidence ?? [],
+        phonology_evidence: clusterCandidate ? ["r12a-orthography"] : CONSONANTS[analysis.base]?.evidence ?? [],
         provisional_ipa: onsetIpa,
         provisional_ukrainian: partialUkrainian,
         partial_ipa: onsetIpa,
-        partial_candidate_kind: "ONSET_ONLY",
+        partial_candidate_kind: clusterCandidate ? "ONSET_CLUSTER_ONLY" : "ONSET_ONLY",
+        ...(clusterCandidate ? { source_locator: clusterCandidate.source_locator, candidate_id: clusterCandidate.entry_id } : {}),
       } : {}),
     };
   }
@@ -622,37 +642,51 @@ function renderUnknownUnit(unit, profile, { outputLevel = "exploratory", distill
     }
   }
 
-  // A unit may have a recognized base consonant while its coda, subscript,
-  // vowel sequence or syllable boundary remains unresolved. In that case the
-  // onset-only preview is still useful and must be surfaced before the
-  // orthographic-only fallback.
-  if (analysis.onset_ipa && analysis.status !== "INVALID_OR_UNSUPPORTED" && !analysis.unknown?.length) {
-    const onsetIpa = renderIpaProfile(analysis.onset_ipa, profile);
-    const typedPreview = fromProvisionalIpa(onsetIpa, {
-      unresolvedGraphemes: [...unit].slice(1).length ? [...unit].slice(1) : ["UNKNOWN_REMAINDER"],
-      provenance: (CONSONANTS[analysis.base]?.evidence ?? []).filter((sourceId) => sourceId !== "unicode17-ch16"),
-      uncertainty: ["CONSONANT_POSITION_OR_RIME_NOT_ESTABLISHED"],
+  // A recognized COENG pair can expose only a source-located provisional
+  // onset cluster. Vowels, codas, register-conditioned nuclei and tone stay
+  // unresolved; unmatched or multi-subscript clusters retain the old onset-only hint.
+  const clusterCandidate = getCoengOnsetCandidate(analysis);
+  const previewIpa = clusterCandidate?.onset_ipa ?? analysis.onset_ipa;
+  if (previewIpa && analysis.status !== "INVALID_OR_UNSUPPORTED" && !analysis.unknown?.length) {
+    const recognized = clusterCandidate
+      ? new Set([analysis.base, COENG + analysis.subscripts[0], ZWNJ])
+      : null;
+    const unresolved = clusterCandidate
+      ? analysis.graphemes.filter((grapheme) => !recognized.has(grapheme.text)).map((grapheme) => grapheme.text)
+      : [...unit].slice(1);
+    const provenance = clusterCandidate
+      ? ["r12a-orthography"]
+      : (CONSONANTS[analysis.base]?.evidence ?? []).filter((sourceId) => sourceId !== "unicode17-ch16");
+    const uncertainty = clusterCandidate
+      ? ["COENG_ONSET_ONLY_PROFILE_UNVERIFIED"]
+      : ["CONSONANT_POSITION_OR_RIME_NOT_ESTABLISHED"];
+    const typedPreview = fromProvisionalIpa(previewIpa, {
+      unresolvedGraphemes: unresolved.length ? unresolved : ["UNKNOWN_REMAINDER"],
+      provenance,
+      uncertainty,
     });
     const provisionalUkrainian = adaptPhoneticResult(typedPreview) ?? "???";
     if (typedPreview.status === "PROVISIONAL") {
+      const ruleId = clusterCandidate ? "KHMER-PREVIEW-COENG-ONSET-IPA-V1" : "KHMER-PREVIEW-ONSET-IPA-V1";
       return {
         source: unit,
         ipa: "⟦NOT_ESTABLISHED⟧",
         ua: "⟦НЕВСТАНОВЛЕНО⟧",
         status: analysis.status === "EVIDENCE_LIMITED" ? "EVIDENCE_LIMITED" : "NOT_ESTABLISHED",
-        rule_trace: ["KHMER_STRUCTURE_PARSED", "IPA_NOT_ESTABLISHED", "PARTIAL_ONSET_IPA_ONLY"],
-        note: "Повну вимову одиниці не встановлено. Попередній фонетичний результат містить лише початковий приголосний /"
-          + onsetIpa + "/; голосну, підрядкові приголосні, фіналь і тон не виведено. ??? позначає невстановлену частину."
-          + (orthographicFallback ? " Окремий орфографічний кандидат «" + orthographicFallback + "» не є вимовою." : ""),
+        rule_trace: ["KHMER_STRUCTURE_PARSED", "IPA_NOT_ESTABLISHED", clusterCandidate ? "PARTIAL_COENG_ONSET_IPA_ONLY" : "PARTIAL_ONSET_IPA_ONLY"],
+        note: clusterCandidate
+          ? "Повну вимову одиниці не встановлено. Для точного COENG-кластера показано лише попередню початкову групу /" + previewIpa + "/ за спеціалізованим орфографічним описом; голосну, фіналь і тон не виведено. ??? позначає невстановлену частину."
+          : "Повну вимову одиниці не встановлено. Попередній фонетичний результат містить лише початковий приголосний /" + previewIpa + "/; голосну, підрядкові приголосні, фіналь і тон не виведено. ??? позначає невстановлену частину.",
         analysis,
         profile,
-        provisional_ipa: onsetIpa,
+        provisional_ipa: previewIpa,
         provisional_ukrainian: provisionalUkrainian,
         typed_ipa: typedPreview,
-        partial_ipa: onsetIpa,
-        partial_candidate_kind: "ONSET_ONLY",
-        unresolved_graphemes: [...unit].slice(1),
-        phonology_evidence: (CONSONANTS[analysis.base]?.evidence ?? []).filter((sourceId) => sourceId !== "unicode17-ch16"),
+        partial_ipa: previewIpa,
+        partial_candidate_kind: clusterCandidate ? "ONSET_CLUSTER_ONLY" : "ONSET_ONLY",
+        unresolved_graphemes: unresolved,
+        phonology_evidence: provenance,
+        ...(clusterCandidate ? { source_locator: clusterCandidate.source_locator, candidate_id: clusterCandidate.entry_id } : {}),
         orthographic_fallback_ukrainian: orthographicFallback,
         provisional_candidates: lookupGooglePhonemicCandidates(unit).map((candidate) => ({
           candidate_type: "GOOGLE_PHONEMIC_LEXICON",
@@ -669,12 +703,13 @@ function renderUnknownUnit(unit, profile, { outputLevel = "exploratory", distill
         })),
         fallback_trace: [{
           source: unit,
-          position: "onset",
-          ipa: onsetIpa,
+          position: clusterCandidate ? "onset_cluster" : "onset",
+          ipa: previewIpa,
           ukrainian: provisionalUkrainian,
-          rule_id: "KHMER-PREVIEW-ONSET-IPA-V1",
-          evidence: (CONSONANTS[analysis.base]?.evidence ?? []).filter((sourceId) => sourceId !== "unicode17-ch16"),
+          rule_id: ruleId,
+          evidence: provenance,
           certainty: "PROVISIONAL",
+          ...(clusterCandidate ? { source_locator: clusterCandidate.source_locator, candidate_id: clusterCandidate.entry_id } : {}),
         }],
       };
     }
