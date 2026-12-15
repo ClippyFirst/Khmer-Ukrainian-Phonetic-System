@@ -791,3 +791,12 @@ The same Python/Node inventory suite now also covers ROBAT in all 48 base contex
 ### COENG onset rule registry follow-up — 2026-12-15
 
 PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/603) adds the already-implemented KHMER-PREVIEW-COENG-ONSET-IPA-V1 rule to data/khmer/rules.json and links it to the ten-entry source registry with an integrity test. Runtime behavior is unchanged. Exact-head Quality/browser checks are pending.
+
+
+## COENG onset rule registry follow-up verification — 2026-12-15
+
+- PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/603) merged as `4c4c73731be717553ebf4ed3d7ecdc234029cd0f`.
+- The first Quality run exposed one vocabulary mismatch: `PROVISIONAL` was not a permitted rule-registry status. The rule now uses `ANALYSIS_DEPENDENT`, and the integrity test asserts that canonical status.
+- Exact PR-head Quality [49615675022 SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49615675022) and browser smoke [49615675061 SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49615675061).
+- Post-merge main Quality/test [49616102499 SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49616102499), browser [49616106108 SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49616106108), build [49616102483 SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49616102483), and Pages deployment [49616102483 SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49616102483).
+- **DONE_VERIFIED:** the COENG onset preview rule is registered against the canonical status vocabulary, linked to the ten-entry source registry and guarded by the integrity test. Runtime scope remains provisional onset-cluster hints only; full COENG phonology, vowels, register, codas and pronunciation accuracy remain PARTIAL / NOT_ASSESSED. Independent IPA gold/audio adjudication remains DEFERRED / OUT OF SCOPE.
