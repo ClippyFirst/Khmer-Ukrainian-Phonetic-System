@@ -120,7 +120,7 @@ def expand_numeric_tokens(text: str) -> tuple[str, list[dict]]:
     comma_runs = re.compile(r"(?<![\w-])\d+(?:,\d+)+(?!\w)")
     valid_grouping = re.compile(r"\d{1,3}(?:,\d{3})+")
     for match in comma_runs.finditer(source):
-        if not valid_grouping.fullmatch(match.group()):
+        if not valid_grouping.fullmatch(match.group().split(".", 1)[0]):
             protected.append((match.start(), match.end()))
             records.append({
                 "source": match.group(), "start": match.start(), "end": match.end(),
