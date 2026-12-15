@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/blob/main/schemas/khmer-coeng-onset-candidates.schema.json",
+  "title": "Khmer source-located COENG onset candidates",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "source_id",
+    "source_license",
+    "registry_status",
+    "allowed_use",
+    "prohibited",
+    "entries"
+  ],
+  "properties": {
+    "schema": {
+      "const": "khmer-coeng-onset-candidates/v1"
+    },
+    "source_id": {
+      "const": "r12a-orthography"
+    },
+    "source_license": {
+      "const": "CC-BY-4.0"
+    },
+    "registry_status": {
+      "const": "PROVISIONAL_SPECIALIST_REFERENCE_EXAMPLES"
+    },
+    "allowed_use": {
+      "const": "PROVISIONAL_ONSET_CLUSTER_ONLY"
+    },
+    "prohibited": {
+      "type": "array",
+      "minItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entry_id",
+          "base",
+          "subscript",
+          "onset_ipa",
+          "example",
+          "example_ipa",
+          "source_locator"
+        ],
+        "properties": {
+          "entry_id": {
+            "type": "string",
+            "pattern": "^COENG-ONSET-[0-9A-F]{4}-[0-9A-F]{4}$"
+          },
+          "base": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1
+          },
+          "subscript": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1
+          },
+          "onset_ipa": {
+            "type": "string",
+            "minLength": 1
+          },
+          "example": {
+            "type": "string",
+            "minLength": 2
+          },
+          "example_ipa": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_locator": {
+            "type": "string",
+            "minLength": 12
+          }
+        }
+      }
+    }
+  }
+}
