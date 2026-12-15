@@ -111,7 +111,15 @@ def expand_numeric_tokens(text: str) -> tuple[str, list[dict]]:
 
     source = str(text)
     protected_patterns = (
-        (re.compile(r"(?<!\w)[+-]?\d+(?:[/:-]\d+){1,2}(?!\w)"), "date_time_range_or_version"),
+        (re.compile(r"(?<!\w)[+-]?\d+(?:[/:-]\d+)+(?!\w)"), "date_time_range_phone_or_range"),
+        (re.compile(r"(?i)(?<!\w)(?:https?://|www\.)\S+"), "url"),
+        (re.compile(r"(?<!\w)[\w.+-]+@[\w.-]+(?:\.[A-Za-z]{2,})?(?!\w)"), "email_or_handle"),
+        (re.compile(r"(?<!\w)@[A-Za-z0-9_]+"), "social_handle"),
+        (re.compile(r"(?<!\w)#\d+(?!\w)"), "hashtag_or_identifier"),
+        (re.compile(r"(?i)(?<!\w)(?:USD|EUR|GBP|LAK|MMK|KHR|THB|JPY|CNY|VND)\s*\d+(?:,\d{3})*(?:\.\d+)?(?!\w)"), "currency_code"),
+        (re.compile(r"(?i)(?<!\w)\d+(?:\.\d+)?(?:st|nd|rd|th)(?!\w)"), "ordinal"),
+        (re.compile(r"(?i)(?<!\w)\d+(?:\.\d+)?(?:kg|km|cm|mm|mg|ml|lb|oz|°c|°f)(?!\w)"), "measurement_unit"),
+        (re.compile(r"(?<!\w)\d+\s*[+*/=]\s*\d+(?!\w)"), "mathematical_expression"),
         (re.compile(r"(?<!\w)\d+(?:\.\d+){2,}(?!\w)"), "version"),
         (re.compile(r"(?<!\w)(?:[$€£¥]\s*\d+(?:,\d{3})*(?:\.\d+)?|\d+(?:,\d{3})*(?:\.\d+)?\s*[%‰])(?!\w)"), "currency_or_percentage"),
     )
