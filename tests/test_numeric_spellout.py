@@ -109,3 +109,10 @@ def test_numeric_prefix_hyphenated_identifier_is_not_spelled_out():
     assert expanded == source
     assert records[0]["status"] == "CONTEXT_REQUIRED"
     assert records[0]["reason"] == "hyphenated_identifier"
+
+
+def test_spaced_date_and_range_are_not_spelled_as_separate_cardinals():
+    source = "date 12 / 15 / 2026 and range 3 - 4"
+    expanded, records = expand_numeric_tokens(source)
+    assert expanded == source
+    assert [item["status"] for item in records] == ["CONTEXT_REQUIRED", "CONTEXT_REQUIRED"]
