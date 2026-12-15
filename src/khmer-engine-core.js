@@ -320,7 +320,7 @@ function parseSyllable(raw) {
       const sub = chars[index + 1];
       if (!sub || (!isKhmerConsonant(sub) && !INDEPENDENT_VOWELS.has(sub))) {
         return {
-          status: "INVALID_OR_UNSUPPORTED", raw, base,
+          status: "INVALID_OR_UNSUPPORTED", raw, base, sources: ["unicode17-ch16"],
           subscripts, subscript_independent_vowels: subscriptIndependentVowels,
           additionalConsonants, vowelSigns, unknown: sub ? [COENG, sub] : [COENG],
           unknown_codepoints: unknownCodepoints(sub ? [COENG, sub] : [COENG]),
@@ -357,7 +357,7 @@ function parseSyllable(raw) {
   // the recognized base consonant. Match the Python parser's fail-closed rule.
   if (unknown.length) {
     return {
-      status: "INVALID_OR_UNSUPPORTED", raw, base, subscripts, additionalConsonants, vowelSigns,
+      status: "INVALID_OR_UNSUPPORTED", raw, base, sources: ["unicode17-ch16"], subscripts, additionalConsonants, vowelSigns,
       unknown, unknown_codepoints: unknownCodepoints(unknown), graphemes,
       reason: "Unknown character(s) inside Khmer orthographic unit: " + unknownCodepoints(unknown).join(", ") + ".", orthographic_structure,
     };
@@ -370,7 +370,7 @@ function parseSyllable(raw) {
     register: register.register,
     register_rule: register.rule,
     register_context_rule: register.contextRule,
-    sources: ["unicode17-ch16", ...(register.contextRule ? ["r12a-orthography"] : []), ...(subscriptIndependentVowels.length ? ["unicode18-ch16"] : [])],
+    sources: ["unicode17-ch16", ...(subscripts.length ? ["r12a-orthography"] : []), ...(subscriptIndependentVowels.length ? ["unicode18-ch16"] : [])],
     subscripts,
     subscript_independent_vowels: subscriptIndependentVowels,
     additional_consonants: additionalConsonants,
