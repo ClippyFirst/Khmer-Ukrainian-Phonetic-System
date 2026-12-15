@@ -696,7 +696,7 @@ class RuleBasedKhmerEngine:
                 "tokens": numeric_tokens, "ruleset": "CLDR-RBNF-km",
                 "cldr_revision": "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
             }
-            result["note"] += " Числові фрагменти з неоднозначним контекстом не вгадувалися."
+            result["note"] = result.get("note", "") + " Числові фрагменти з неоднозначним контекстом не вгадувалися."
             if result["status"] == "PROPOSED":
                 result["status"] = "EVIDENCE_LIMITED"
         return result
