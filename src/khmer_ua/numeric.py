@@ -52,13 +52,24 @@ def _cardinal(value: int) -> str:
 
 def _ascii_digits(token: str) -> str:
     out = []
+    families = set()
     for char in token:
-        try:
+        if char.isdecimal():
+            codepoint = ord(char)
+            if codepoint < 0x80:
+                families.add("ascii")
+            elif 0x17E0 <= codepoint <= 0x17E9:
+                families.add("khmer")
+            else:
+                raise NumericContextRequired("only ASCII and Khmer decimal digits are supported by this locale ruleset")
             out.append(str(unicodedata.decimal(char)))
-        except (TypeError, ValueError):
+        elif char.isdigit():
+            raise NumericContextRequired("non-decimal numeric glyph requires an explicit reading mode")
+        else:
             out.append(char)
+    if len(families) > 1:
+        raise NumericContextRequired("mixed digit scripts require an explicit reading mode")
     return "".join(out)
-
 
 def _parse(token: str) -> tuple[int, str | None]:
     normalized = _ascii_digits(token.strip())
