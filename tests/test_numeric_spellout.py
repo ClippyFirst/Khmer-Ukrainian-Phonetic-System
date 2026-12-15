@@ -30,6 +30,14 @@ def test_valid_grouped_decimal_expands_as_one_number():
     assert records[0]["source"] == "1,234.56"
 
 
+def test_urls_identifiers_ordinals_units_and_math_require_context():
+    source = "price $12 and 20% and 12,34 #7 1st 5kg 3+4 USD 10 https://x.test/9 user123@example.com @user123"
+    expanded, records = expand_numeric_tokens(source)
+    assert expanded == source
+    assert len(records) == 11
+    assert all(item["status"] in {"CONTEXT_REQUIRED", "INVALID"} for item in records)
+
+
 def test_all_ten_khmer_digit_graphemes_have_spellout_forms():
     expected = ["សូន្យ", "មួយ", "ពីរ", "បី", "បួន", "ប្រាំ", "ប្រាំមួយ", "ប្រាំពីរ", "ប្រាំបី", "ប្រាំបួន"]
     assert [spellout_cardinal(str(i)) for i in range(10)] == expected
