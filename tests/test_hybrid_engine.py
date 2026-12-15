@@ -162,12 +162,12 @@ def test_rule_engine_keeps_foreign_script_and_numerals_out_of_adjacent_khmer_uni
     assert typed_numeral["uncertainty"] == []
 
 
-def test_numeral_only_input_is_preserved_without_claiming_phonetic_output():
+def test_numeral_only_input_is_spelled_out_before_ipa_without_claiming_gold():
     result = RuleBasedKhmerEngine().analyze("៦១១")
 
-    assert result["status"] == "NOT_ESTABLISHED"
-    assert result["ipa"] == "៦១១"
-    assert result["ukrainian"] == "៦១១"
+    assert result["input"] == "៦១១"
+    assert result["numeric_expansion"]["status"] == "EXPANDED"
+    assert result["numeric_expansion"]["spoken_form"] == "ប្រាំមួយ\u200bរយ\u200bដប់\u200bមួយ"
+    assert "NUMERIC_SPELLOUT:CLDR-RBNF-km" in result["rule_trace"]
     assert result["complete"] is False
-    assert result["units"][0]["status"] == "NON_LINGUISTIC"
-    assert result["phonetic_result"]["units"][0]["ipa_kind"] == "NOT_APPLICABLE"
+    assert result["ipa"] != "៦១១"

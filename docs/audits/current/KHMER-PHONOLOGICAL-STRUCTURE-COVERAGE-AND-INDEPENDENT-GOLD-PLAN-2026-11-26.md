@@ -233,3 +233,29 @@ Mam et al. (2025), *Phonologization of pitch in Phnom Penh and Standard Khmer fo
 - Therefore, any tone_category or tone_contour_ipa value must be tied to a colloquial PPK profile, exact lexical/environmental evidence and confidence; Standard Khmer must not inherit the PPK analysis. Exact locators: §2.1–2.3 and §3–4, PDF pp.2–4.
 
 The 2026 Chem thesis is publicly available at [KUPS](https://kups.ub.uni-koeln.de/81756/); the repository audit still requires a page-level methods/results review and a separate rights assessment before using its recordings, corpus or annotations.
+
+
+## Owner scope decision and exact-head numeric continuation — 2026-12-15
+
+- **User-directed scope:** independent IPA gold collection, audio submission, outside adjudication and independent-expert review are explicitly **DEFERRED / OUT OF SCOPE** for this continuation. They are not current execution blockers and no request for those materials is outstanding. Do not acquire, annotate or claim independent gold. Existing counts/accuracy statements remain historical factual disclosures only; no accuracy claim is introduced.
+- **Work retained in scope:** continue using already registered, rights-checked public sources and existing code/tests to improve deterministic orthographic structure, source-phonology rules, typed IPA boundaries, Ukrainian IPA adaptation, numeric preprocessing, Python/browser parity, and fail-closed handling. Only add IPA values where existing source evidence gives an exact, applicable environment; unsupported combinations stay explicit.
+- **Numeric continuation branch:** `feat/cldr-numeric-spellout-ipa-2026-12-15`, PR #596, exact head `896c62845b325dcf94069fdb9959b03ce93c0c99`. The latest exact-head workflows are all complete: Quality #8827 (run 49538026709) SUCCESS; browser smoke #2417 (run 49538026400) SUCCESS; khPOS #597 (run 49538026401) SUCCESS; Rust segmentation #511 (run 49538026651) SUCCESS; shared IPA benchmark #316 (run 49538026696) SUCCESS; phonemizer diagnostic #261 (run 49538026416) SUCCESS.
+- **Verified fixes on this head:** protected numeric-leading hyphenated identifiers and spaced date/range separators from accidental cardinal expansion; Khmer structural segmentation benchmarks can disable pronunciation-number expansion so their source-reconstruction contract remains orthographic. Regression tests are included in the branch.
+- **Numeric acceptance status:** cardinal spellout and the tested protected contexts are implemented; explicit date/time/year/currency/percentage/ordinal/phone reading modes remain TODO rather than being guessed. Python source spans are Unicode code-point offsets; browser source spans are UTF-16 code-unit offsets and carry an explicit unit label. This runtime-specific contract remains documented; no false parity claim is made.
+- **Remaining phonological work:** existing profile-specific structural/context matrices remain PARTIAL/TODO and should be advanced from already available source-located evidence. Do not promote dictionary/model agreement, CLDR spellout, or parser coverage into pronunciation evidence. Preserve unresolved/provisional statuses and source provenance.
+- **Local verification:** not run in this connector-only environment (the prior local clone attempt failed because github.com DNS was unavailable). Hosted exact-head CI above is the verification evidence; it does not replace unrun local commands or establish linguistic accuracy.
+
+
+## Owner-directed scope correction — 2026-12-15
+
+This section supersedes the earlier gold-corpus status and any next-step wording that treated independent audio adjudication as a current prerequisite.
+
+| Work item | Current status | In-scope acceptance |
+|---|---|---|
+| Independent Khmer IPA gold | **DEFERRED / OUT OF SCOPE** | No audio collection, annotator recruitment or independent adjudication in this continuation. Do not report its absence as a blocker. |
+| Vowel × register/series × coda realization | PARTIAL | Extend structural and source-backed phonological cases; never derive an IPA vowel from orthographic series alone. |
+| Productive onset/coeng/robat and cluster transitions | PARTIAL / profile-limited | Preserve profile-specific segmentation and typed uncertainty; do not treat every transitional interval as a lexical vowel or syllable. |
+| Connected-speech reduction, weak-syllable deletion, breathiness and devoicing | TODO / evidence-limited | Implement only deterministic rules explicitly supported by already registered sources and exact style/prosodic environments; otherwise retain unresolved variants. |
+| Standard Khmer vs colloquial Phnom Penh pitch | PARTIAL / profile-limited | Keep profiles separate; no global lexical-tone claim for Standard Khmer and no transfer of colloquial PPH F0 findings across profiles. |
+
+**Current execution focus:** expand deterministic tests for Unicode grapheme sequences, register/series, coeng, robat, coda and syllable boundaries; preserve typed IPA provenance and uncertainty. No audio acquisition or independent IPA gold is part of the acceptance gate.

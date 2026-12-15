@@ -166,7 +166,7 @@ def score_current(sentences: list[BenchmarkSentence]) -> dict:
     boundaries, all_spans, khmer_spans = [], [], []
     started = time.perf_counter()
     for sentence in sentences:
-        units = engine.analyze(sentence.source)["units"]
+        units = engine.analyze(sentence.source, expand_numbers=False)["units"]
         b, a, k = predicted_spans_from_units(units, sentence)
         boundaries.append(b); all_spans.append(a); khmer_spans.append(k)
     return {

@@ -301,7 +301,7 @@ def main() -> None:
         python_all_token_predictions = []
         python_khmer_word_predictions = []
         for sentence in sentences:
-            units = engine.analyze(sentence.source)["units"]
+            units = engine.analyze(sentence.source, expand_numbers=False)["units"]
             boundaries, all_tokens, khmer_words = predicted_spans_from_units(
                 units, sentence
             )
