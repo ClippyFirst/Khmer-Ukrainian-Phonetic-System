@@ -4099,3 +4099,11 @@ This is a status/provenance correction only. It does not resolve vowel-series ×
 - **PARTIAL:** two speakers show categorical and three gradient model classifications for front-vowel velar nasal /N/ targets. This is not a coda × vowel duration/formant table, historical series comparison, velar stop /k/ experiment, connected-speech corpus or full lexical inventory.
 - **WITHHELD:** no project IPA gold, orthographic Khmer forms, Ukrainian adaptation or runtime coda-palatalization rule. The source does not state an explicit reuse license; no audio/model artifact is redistributed.
 - The vowel × series × coda × positional-context matrix remains PARTIAL/TODO; independent speaker/style adjudication remains required.
+
+
+## 2026-12-16 — Mam et al. (2025) PPK/SK pitch evidence
+
+- **DONE_VERIFIED (bounded evidence extraction):** added source `mam2025-ppk-tonogenesis` and schema-backed register `data/khmer/tonogenesis-pitch-evidence.json` with five-speaker profile, 50-word/two-variety design, F0 analysis method, Table 1 examples and aggregate onset × syllable-structure effects.
+- **PARTIAL:** the paper supports possible PPK pitch phonologization associated with `r>h` and voiced/nasal disyllabic onsets; the authors explicitly identify missing perceptual evidence and further segmental investigation. It does not establish a completed lexical tone inventory or /r/-loss predictor.
+- **WITHHELD:** no word-level project IPA, Ukrainian mapping or runtime pitch/tone rule. The paper does not state an explicit reuse license; no audio/raw data redistributed.
+- The full vowel × series × coda × positional-context matrix remains PARTIAL/TODO.
