@@ -4130,3 +4130,13 @@ This is a status/provenance correction only. It does not resolve vowel-series ×
 | KHM-CHEM-SEALS32-RATES-001 | PARTIAL / EVIDENCE-LIMITED | Acceptance requires full paper/thesis extraction or underlying dataset: item- and speaker-specific /r/ rates, style-specific denominators, target wordlist, token annotations and acoustic locators. The abstract alone supplies none of these. |
 
 No /r/-deletion, syllable-deletion, IPA or Ukrainian runtime rule is authorized by this abstract.
+
+
+## SEALS 32 abstract evidence verification closeout — 2026-12-17
+
+| Workstream | Status | Evidence |
+|---|---|---|
+| KHM-CHEM-SEALS32-REGISTRY-TESTS-001 | DONE_VERIFIED | Exact evidence/test head `efbd73e4976eff6896817c995d353a1900bdd16d`; Quality [49926303720 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49926303720), browser smoke [49926303774 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49926303774). Schema, source linkage, abstract sample scope and runtime-withholding regression checks passed. |
+| KHM-CHEM-SEALS32-LINGUISTIC-COVERAGE-001 | PARTIAL / EVIDENCE-LIMITED | CI verifies the evidence record, not missing item-/speaker-level /r/ rates, token denominators, acoustic measures or full Chem (2026) extraction. |
+
+No runtime rule or pronunciation accuracy claim is promoted by this verification.

@@ -934,3 +934,11 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - The abstract compares canonical forms from a laboratory setting/reading task involving 20 informants with casual speech from two social-media influencers; it reports 3,995 words. Target domains include function-word consonant reduction (with trills in first and second syllable-onset positions) and unstressed-syllable reduction in infixed/prefixed words.
 - The abstract only says reduction was rampant across the compared styles. It does not provide numeric /r/ realization rates, item-level or speaker-level tables, style-specific token denominators, a complete wordlist, acoustic measurements or audio. The 20 informants and two influencers are not established as matched within-speaker participants.
 - Added a schema-backed evidence record and regression tests. This supports a preliminary style-sensitive research lead only; it does not replace Chem (2026) item-level extraction or Kirby (2014) speaker/item rates. No IPA gold, orthographic form, Ukrainian mapping or runtime rule is inferred. Reuse license is not stated in the inspected abstract book.
+
+
+## SEALS 32 preliminary Chem reduction evidence verification — 2026-12-17
+
+- Evidence/test head: `efbd73e4976eff6896817c995d353a1900bdd16d`; exact Quality run [49926303720 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49926303720) and browser smoke [49926303774 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49926303774).
+- Quality includes Python tests, JSON Schema validation, source-registry checks and build/parity checks. Browser smoke includes deterministic web checks, production build and visible Chromium results.
+- No runtime code, generated pronunciation output, IPA gold or Ukrainian mapping changed. These checks verify the evidence registry and existing application, not completeness of Khmer /r/ or vowel/coda phonology.
+- Final PR branch remains open and unmerged; no release or deployment was performed.
