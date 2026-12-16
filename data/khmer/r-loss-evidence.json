@@ -1,0 +1,213 @@
+{
+  "schema": "khmer-r-loss-evidence/v1",
+  "status": "SOURCE_SCOPED_EVIDENCE_NOT_RUNTIME_RULE",
+  "purpose": "Structured summary of Kirby (2014) Phnom Penh /CrV/ production results. Probabilities describe /r/ realization, not /r/-loss; values are source-reported and not a prediction model.",
+  "source": {
+    "source_id": "kirby2014",
+    "citation": "James P. Kirby (2014), Incipient tonogenesis in Phnom Penh Khmer: Acoustic and perceptual studies, Journal of Phonetics 43, 69–85.",
+    "doi": "10.1016/j.wocn.2014.02.001",
+    "url": "https://doi.org/10.1016/j.wocn.2014.02.001",
+    "inspected_version": "peer-reviewed author manuscript",
+    "locators": {
+      "participants_and_method": "§3.1, pp.8–10",
+      "item_rates": "§3.3.7, Table 2, p.26",
+      "speaker_rates": "§3.3.7, Table 3, p.26",
+      "realization_types": "§3.3.7, pp.27–28, Tables 4 and 5",
+      "acoustic_cues": "§§3.3.1–3.3.6, pp.12–24",
+      "perception": "§4, pp.29–37"
+    },
+    "rights": "Author manuscript states copyright retained by author/rightsholders. This register summarizes factual results; no source audio, supplementary audio, or source tables are redistributed."
+  },
+  "study_scope": {
+    "profile": "colloquial Phnom Penh Khmer compared with careful reading",
+    "participants_recruited": 20,
+    "participants_excluded_from_acoustic_analysis": 4,
+    "exclusion_reason": "These four consistently produced /r/-retaining forms in both conditions.",
+    "participants_in_item_and_speaker_rate_tables": 16,
+    "reading_wordlist_items": 41,
+    "colloquial_targets": 15,
+    "total_isolated_tokens": 2664,
+    "obstruent_onset_tokens_analyzed": 2099,
+    "recording_context": "Phrase-medial carrier sentence in reading task; colloquial forms elicited by oral prompting with Standard Khmer forms.",
+    "repetition_design": "Each reading item appeared three times; each of 15 colloquial target items was elicited three times.",
+    "generalization_limit": "Speaker and lexical-item variation is substantial; these values do not support automatic deletion for an arbitrary /Cr/ word."
+  },
+  "item_rates": [
+    {
+      "item": "/krɑː/",
+      "gloss": "poor",
+      "reading_r_realization": 0.91,
+      "colloquial_r_realization": 0.19,
+      "sbbic_frequency": 383
+    },
+    {
+      "item": "/priej/",
+      "gloss": "spirit",
+      "reading_r_realization": 0.85,
+      "colloquial_r_realization": 0.19,
+      "sbbic_frequency": 24
+    },
+    {
+      "item": "/crien/",
+      "gloss": "to sing",
+      "reading_r_realization": 0.89,
+      "colloquial_r_realization": 0.23,
+      "sbbic_frequency": 284
+    },
+    {
+      "item": "/kruː/",
+      "gloss": "teacher",
+      "reading_r_realization": 0.85,
+      "colloquial_r_realization": 0.23,
+      "sbbic_frequency": 435
+    },
+    {
+      "item": "/prap/",
+      "gloss": "to inform",
+      "reading_r_realization": 0.88,
+      "colloquial_r_realization": 0.25,
+      "sbbic_frequency": 1947
+    },
+    {
+      "item": "/creh/",
+      "gloss": "rust",
+      "reading_r_realization": 0.92,
+      "colloquial_r_realization": 0.27,
+      "sbbic_frequency": 5
+    },
+    {
+      "item": "/crap/",
+      "gloss": "to shudder",
+      "reading_r_realization": 0.83,
+      "colloquial_r_realization": 0.36,
+      "sbbic_frequency": 8
+    },
+    {
+      "item": "/traː/",
+      "gloss": "seal; stamp",
+      "reading_r_realization": 1,
+      "colloquial_r_realization": 0.36,
+      "sbbic_frequency": 223
+    },
+    {
+      "item": "/trap/",
+      "gloss": "to imitate",
+      "reading_r_realization": 0.92,
+      "colloquial_r_realization": 0.4,
+      "sbbic_frequency": 21
+    },
+    {
+      "item": "/trae/",
+      "gloss": "trumpet",
+      "reading_r_realization": 0.98,
+      "colloquial_r_realization": 0.51,
+      "sbbic_frequency": 95
+    }
+  ],
+  "speaker_rates": [
+    {
+      "speaker": "s1",
+      "reading_r_realization": 1,
+      "colloquial_r_realization": 0.3
+    },
+    {
+      "speaker": "s2",
+      "reading_r_realization": 1,
+      "colloquial_r_realization": 0.18
+    },
+    {
+      "speaker": "s3",
+      "reading_r_realization": 0.97,
+      "colloquial_r_realization": 0.24
+    },
+    {
+      "speaker": "s4",
+      "reading_r_realization": 1,
+      "colloquial_r_realization": 0.27
+    },
+    {
+      "speaker": "s5",
+      "reading_r_realization": 0.45,
+      "colloquial_r_realization": 0.24
+    },
+    {
+      "speaker": "s6",
+      "reading_r_realization": 1,
+      "colloquial_r_realization": 0
+    },
+    {
+      "speaker": "s7",
+      "reading_r_realization": 1,
+      "colloquial_r_realization": 0.06
+    },
+    {
+      "speaker": "s8",
+      "reading_r_realization": 1,
+      "colloquial_r_realization": 0.09
+    },
+    {
+      "speaker": "s9",
+      "reading_r_realization": 0.67,
+      "colloquial_r_realization": 0.42
+    },
+    {
+      "speaker": "s10",
+      "reading_r_realization": 1,
+      "colloquial_r_realization": 0.09
+    },
+    {
+      "speaker": "s11",
+      "reading_r_realization": 0.97,
+      "colloquial_r_realization": 0
+    },
+    {
+      "speaker": "s12",
+      "reading_r_realization": 0.94,
+      "colloquial_r_realization": 0.75
+    },
+    {
+      "speaker": "s13",
+      "reading_r_realization": 0.88,
+      "colloquial_r_realization": 0.97
+    },
+    {
+      "speaker": "s14",
+      "reading_r_realization": 0.85,
+      "colloquial_r_realization": 0.12
+    },
+    {
+      "speaker": "s19",
+      "reading_r_realization": 1,
+      "colloquial_r_realization": 0.94
+    },
+    {
+      "speaker": "s20",
+      "reading_r_realization": 0.88,
+      "colloquial_r_realization": 0.3
+    }
+  ],
+  "realization_summary": {
+    "reading_tokens_with_some_r_realization": 527,
+    "voiced_taps_or_trills": 350,
+    "voiceless_taps_or_trills": 53,
+    "approximants": 59,
+    "fricatives": 65,
+    "voiceless_fricatives": 7,
+    "note": "Counts are the author's reported breakdown; categories and labels follow the source's coding and are not project IPA transcriptions."
+  },
+  "acoustic_findings": [
+    "Colloquial /CrV/ tokens show longer VOT than corresponding reading /CrV/ tokens, but do not simply equal the VOT of careful aspirated-stop tokens.",
+    "Colloquial F0 is lower on average; individual contours vary, including falling-rising, falling and low-level patterns.",
+    "Voice-quality measures vary over the rime and may partly reflect aspiration carryover; breathiness is not a universal categorical substitute for /r/.",
+    "Low-vowel F1 changes are conditioned by vowel class and measurement position; the source does not justify a universal diphthongization rule.",
+    "F0 is a sufficient perceptual cue in the tested /kruː/ versus /kuː/ continuum, but the experiment is not a full lexical inventory."
+  ],
+  "runtime_policy": {
+    "automatic_r_deletion": false,
+    "automatic_aspiration_or_phonation_insertion": false,
+    "automatic_f0_or_vowel_quality_change": false,
+    "allowed_use": "Profile-scoped diagnostic evidence only; retain r_retained and r_reduced_or_lost as alternatives unless lexical, speaker, style and token evidence select a form.",
+    "project_ipa_gold": false,
+    "ukrainian_mapping": false
+  }
+}
