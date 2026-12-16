@@ -4091,3 +4091,11 @@ This is a status/provenance correction only. It does not resolve vowel-series ×
 - Exact-head Quality [49833906592 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49833906592) after rerunning the cancelled setup attempt. Post-merge main Quality [49835910438 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49835910438), browser smoke [49835910425 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49835910425), and Pages deployment [49835910408 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49835910408).
 - The source register preserves 16 speaker-specific realization rows and the source-internal count discrepancy (Table 4 sum 8 vs p.27 prose 7). This is not a speaker × lexeme × style /r/-loss predictor. No runtime rule, IPA gold, aspiration/phonation insertion, F0/vowel-quality rule or Ukrainian mapping was enabled.
 - The broader Khmer vowel-series × coda × positional-context matrix and predictive /r/-loss profile remain PARTIAL/TODO pending source-matched lexical coverage, audio/token adjudication and specialist review.
+
+
+## 2026-12-16 — Mam et al. (2024) Khmer coda-palatalization evidence
+
+- **DONE_VERIFIED (bounded evidence extraction):** source `mam2024-coda-palatalization` and schema-validated `data/khmer/coda-palatalization-evidence.json` record the five-speaker experiment, baseline/target design, exact Table 3 model classification percentages, source notation and source locators.
+- **PARTIAL:** two speakers show categorical and three gradient model classifications for front-vowel velar nasal /N/ targets. This is not a coda × vowel duration/formant table, historical series comparison, velar stop /k/ experiment, connected-speech corpus or full lexical inventory.
+- **WITHHELD:** no project IPA gold, orthographic Khmer forms, Ukrainian adaptation or runtime coda-palatalization rule. The source does not state an explicit reuse license; no audio/model artifact is redistributed.
+- The vowel × series × coda × positional-context matrix remains PARTIAL/TODO; independent speaker/style adjudication remains required.
