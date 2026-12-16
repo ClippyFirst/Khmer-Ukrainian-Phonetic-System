@@ -4126,7 +4126,7 @@ This is a status/provenance correction only. It does not resolve vowel-series ×
 
 | Workstream | Status | Evidence / acceptance criterion |
 |---|---|---|
-| KHM-CHEM-SEALS32-ABSTRACT-001 | DONE_VERIFIED (abstract scope only) | SEALS 32 abstracts book p. 82: 20 laboratory/reading informants, two social-media influencers in casual speech, 3,995 words; qualitative function-word onset-trill and unstressed affixal-syllable reduction claims. Structured record and regression tests added. |
+| KHM-CHEM-SEALS32-ABSTRACT-001 | DONE_VERIFIED (abstract scope only) | SEALS 32 abstracts book, printed p. 81 (PDF page 82): 20 laboratory/reading informants, two social-media influencers in casual speech, 3,995 words; qualitative function-word onset-trill and unstressed affixal-syllable reduction claims. Structured record and regression tests added. |
 | KHM-CHEM-SEALS32-RATES-001 | PARTIAL / EVIDENCE-LIMITED | Acceptance requires full paper/thesis extraction or underlying dataset: item- and speaker-specific /r/ rates, style-specific denominators, target wordlist, token annotations and acoustic locators. The abstract alone supplies none of these. |
 
 No /r/-deletion, syllable-deletion, IPA or Ukrainian runtime rule is authorized by this abstract.

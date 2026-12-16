@@ -4,14 +4,14 @@
   "purpose": "Preserve the limited design and qualitative reduction claims in Chem et al.'s SEALS 32 abstract without treating the abstract as a full acoustic study or lexical /r/ realization dataset.",
   "source": {
     "source_id": "chem-vatho-seals32-reduction-2023",
-    "citation": "Vatho Chem, Martine Grice, T. Mark Ellison & Francesco Cangemi (2023), “Phonetic reduction in Central Khmer,” 32nd Annual Meeting of the Southeast Asian Linguistics Society (SEALS 32), Abstracts Book, p. 82.",
+    "citation": "Vatho Chem, Martine Grice, T. Mark Ellison & Francesco Cangemi (2023), “Phonetic reduction in Central Khmer,” 32nd Annual Meeting of the Southeast Asian Linguistics Society (SEALS 32), Abstracts Book, printed p. 81 (PDF page 82).",
     "year": 2023,
-    "venue": "SEALS 32, Chiang Mai University, 16–18 May 2023",
+    "venue": "SEALS 32, Chiang Mai University, 16–18 May 2023, printed p. 81 (PDF page 82)",
     "url": "https://ah.lib.nccu.edu.tw/retrieve/262990/0516.pdf#page=82",
     "inspected_version": "Conference abstracts book, PDF p. 82; abstract only.",
     "locators": {
-      "participants_and_style": "PDF p. 82, study-design paragraph",
-      "reduction_targets": "PDF p. 82, target-domain and preliminary-results paragraphs"
+      "participants_and_style": "PDF page 82 (printed p. 81), study-design paragraph",
+      "reduction_targets": "PDF page 82 (printed p. 81), target-domain and preliminary-results paragraphs"
     },
     "rights": "No explicit reuse license was identified in the inspected abstract book. Only bibliographic metadata and factual summaries are recorded; no audio, corpus, tables or substantial source text are redistributed."
   },
