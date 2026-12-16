@@ -423,3 +423,7 @@ The new `PPH-CTX-014` context dimension and two lexical examples are reflected i
 ## Chem (2020) coda evidence — merge verification — 2026-12-16
 
 PR [#616](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/616) merged as `f85ae5d3ccd2a6e4819e4c1558c27d01e8f44c96`. Exact-head Quality [49824083669](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49824083669) and browser smoke [49824083695](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49824083695) passed. The two source lexical examples, schema, generated canonical/public coverage reports and regression tests are verified. They remain source-attested, not IPA gold; no runtime rule or Ukrainian adaptation was enabled. Full vowel × series × coda × positional-context coverage remains PARTIAL.
+
+## Kirby (2014) Table 4 — speaker-level /r/ realization types — 2026-12-16
+
+The /r/-loss evidence register now includes all 16 speaker-specific Table 4 counts for retained /r/ taps/trills, approximants, and voiced/voiceless fricatives. Totals are 350 voiced /r/, 53 voiceless /r/, 59 approximants, 57 voiced fricatives and 8 voiceless fricatives. The article's p.27 narrative states 7 voiceless fricatives; both the table-derived total and narrative value are retained as a source discrepancy. These counts are not a colloquial /r/-loss predictor or an IPA gold corpus. Runtime surface selection remains withheld.
