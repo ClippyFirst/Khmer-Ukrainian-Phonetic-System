@@ -260,5 +260,5 @@ def analyze(text: str) -> AnalysisResult:
         analysis_sources.append("unicode18-ch16")
     return AnalysisResult(text,n,[],sg,{"syllables":sg},{"status":"phoneticization_not_yet_established"},
                           None,[],[],None,[],[],analysis_sources,
-                          min((s.confidence for s in syllables),default=0.0),
+                          min((item["confidence"] for item in sg),default=0.0),
                           overall_status)
