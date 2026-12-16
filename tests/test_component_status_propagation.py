@@ -6,6 +6,7 @@ def test_ambiguous_unsubscripted_bases_downgrade_syllable_and_analysis_status():
     result = analyze("សង្គ្រាម")
 
     assert result.status == "EVIDENCE_LIMITED"
+    assert result.confidence <= 0.6
     assert result.syllables
     limited = [
         syllable for syllable in result.syllables
