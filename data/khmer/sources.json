@@ -1123,5 +1123,23 @@
     "status": "PRIMARY_PHONETIC_SOURCE_PROFILE_SPECIFIC",
     "license_status": "NOT_STATED_IN_INSPECTED_PAPER",
     "redistribution_status": "NO_AUDIO_OR_MODEL_REDISTRIBUTION"
+  },
+  {
+    "id": "mam2025-ppk-tonogenesis",
+    "type": "primary_phonetic_source",
+    "title": "Phonologization of Pitch in Phnom Penh and Standard Khmer for Cluster and Disyllabic Words",
+    "authors": [
+      "Sothornin Mam",
+      "Pittayawat Pittayaporn",
+      "Sireemas Maspong"
+    ],
+    "year": 2025,
+    "venue": "Proceedings of the Third International Conference on Tone and Intonation, pp.139–143",
+    "doi": "10.21437/TAI.2025-29",
+    "url": "https://www.isca-archive.org/tai_2025/mam25_tai.html",
+    "scope": "F0 comparison in 50 cluster/disyllabic words across PPK and SK, five native speakers from the greater Phnom Penh area. Reports onset × syllable-structure pitch interactions and possible PPK pitch phonologization. Source wordlist examples and aggregate statistics only; no independent project IPA, perceptual validation, or token-level public corpus.",
+    "status": "PRIMARY_PHONETIC_SOURCE_PROFILE_SPECIFIC",
+    "license_status": "NOT_STATED_IN_INSPECTED_PAPER",
+    "redistribution_status": "NO_AUDIO_OR_RAW_DATA_REDISTRIBUTION"
   }
 ]
