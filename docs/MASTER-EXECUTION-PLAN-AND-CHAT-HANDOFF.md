@@ -902,3 +902,12 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - Exact PR-head Quality [49888903385 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49888903385) and browser smoke [49888903727 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49888903727). Exact merged-main Quality [49892011713 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49892011713), browser smoke [49892011653 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49892011653), and Pages deployment [49892011650 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49892011650). A duplicate main Quality run [49892327283] also completed SUCCESS.
 - `KHM-PHON-001` remains PARTIAL / evidence-limited: the full vowel × series × coda × positional-context matrix is incomplete. `KHM-R-LOSS-001` remains PARTIAL: no token-level speaker/style selector. `KHM-GOLD-001` remains DEFERRED / OUT OF SCOPE under the existing owner decision.
 - Main engineering verification is complete for this correction; this does not establish independent Khmer pronunciation accuracy or release readiness.
+
+
+## Khmer source evidence: Mam et al. (2024, 2025) — 2026-12-16
+
+- Added `mam2024-coda-palatalization` and `mam2025-ppk-tonogenesis` source records plus two schema-backed evidence registers; PR [#624](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/624).
+- **Mam et al. (2024):** five Phnom Penh-variety speakers, velar nasal coda /N/ after front vowels; model palatal classifications 53%, 53%, 93%, 98%, 67% by speaker (three gradient, two categorical). Does not test /k/ despite the introduction discussing velar stops.
+- **Mam et al. (2025):** 50 cluster/disyllabic words across PPK/SK, five greater-Phnom-Penh speakers. Lower PPK pitch group includes `r>h` forms and voiced/nasal onsets in disyllables; voiceless disyllables pattern higher. Authors suggest possible phonologization but do not provide perception validation.
+- Both registers preserve source notation and aggregate findings only; no project IPA, lexical tone assignment, Ukrainian mapping or runtime rule is enabled. Neither source states an explicit reuse license; no audio/raw measurements redistributed.
+- Full vowel × series × coda × position remains PARTIAL; independent IPA gold remains DEFERRED.
