@@ -874,3 +874,9 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - Chem reports /i/, /ɛ/ and /ɔ/ in closed Phnom Penh syllables and states that coda/final consonants can affect vowel-nucleus quality and length. The study began with 21 speakers in casual/formal observation, selected four Phnom Penh informants, and recorded 61 lexical items three times in a formal frame sentence. The journal landing page declares CC BY 4.0; attribution and license link are retained.
 - Scope caution: the article does not provide a balanced series × vowel-sign × coda-identity cross-product or a reusable token-level audio corpus. Its notation is not normalized here, and its selected-speaker 'speaking clearly' profile must not be treated as the whole Phnom Penh population or all Standard Khmer.
 - Updated the canonical/public generated coverage reports and regression expectations. No runtime IPA, Ukrainian mapping, vowel rule or gold label was added. Full vowel × series × coda × positional-context coverage remains PARTIAL.
+
+## Chem (2020) closed-vowel/coda evidence — merge verification — 2026-12-16
+
+- PR [#616](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/616) merged by squash as `f85ae5d3ccd2a6e4819e4c1558c27d01e8f44c96`.
+- Exact PR-head Quality [49824083669 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49824083669) and browser smoke [49824083695 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49824083695). The run included 602 Python tests + 70 subtests; generated coverage report parity, Python/JS structural and lexical parity, benchmarks, production build and Chromium visible-results checks all passed.
+- The new context dimension and two lexical source transcriptions are DONE_VERIFIED as evidence engineering only. Full vowel × series × coda × syllable-position coverage remains PARTIAL; no runtime IPA or Ukrainian mapping changed.
