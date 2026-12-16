@@ -1,0 +1,380 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/blob/main/schemas/khmer-coda-palatalization-evidence.schema.json",
+  "title": "Khmer source-scoped coda palatalization evidence",
+  "type": "object",
+  "required": [
+    "schema",
+    "status",
+    "purpose",
+    "source",
+    "study_scope",
+    "model_evaluation",
+    "table_1_examples",
+    "speaker_results",
+    "transcription_policy",
+    "runtime_policy",
+    "license",
+    "interpretation_limit"
+  ],
+  "properties": {
+    "schema": {
+      "const": "khmer-coda-palatalization-evidence/v1"
+    },
+    "status": {
+      "const": "SOURCE_SCOPED_EVIDENCE_NOT_RUNTIME_RULE"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "citation",
+        "doi",
+        "url",
+        "inspected_version",
+        "locators",
+        "rights"
+      ],
+      "properties": {
+        "source_id": {
+          "const": "mam2024-coda-palatalization"
+        },
+        "citation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "inspected_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locators": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rights": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "study_scope": {
+      "type": "object",
+      "required": [
+        "participants",
+        "phnom_penh_variety_speakers",
+        "phnom_penh_locality_counts",
+        "sex_counts",
+        "age_range_years",
+        "age_mean_years",
+        "age_sd_years",
+        "standard_khmer_literacy",
+        "true_velar_palatal_baseline_unique_words",
+        "true_velar_palatal_baseline_repetitions_per_word",
+        "true_velar_palatal_baseline_tokens_per_speaker",
+        "palatalized_velar_unique_words",
+        "repetitions_per_palatalized_word",
+        "palatalized_velar_tokens_per_speaker",
+        "baseline_non_front_vowels",
+        "palatalized_front_vowels",
+        "carrier_sentence_used",
+        "recording_sample_rate_hz",
+        "recording_context"
+      ],
+      "properties": {
+        "participants": {
+          "type": "integer",
+          "const": 5
+        },
+        "phnom_penh_variety_speakers": {
+          "type": "integer",
+          "const": 5
+        },
+        "phnom_penh_locality_counts": {
+          "type": "object",
+          "required": [
+            "Phnom Penh",
+            "Takhmao"
+          ],
+          "properties": {
+            "Phnom Penh": {
+              "const": 2
+            },
+            "Takhmao": {
+              "const": 3
+            }
+          },
+          "additionalProperties": false
+        },
+        "sex_counts": {
+          "type": "object",
+          "required": [
+            "male",
+            "female"
+          ],
+          "properties": {
+            "male": {
+              "const": 2
+            },
+            "female": {
+              "const": 3
+            }
+          },
+          "additionalProperties": false
+        },
+        "age_range_years": {
+          "type": "string"
+        },
+        "age_mean_years": {
+          "type": "number"
+        },
+        "age_sd_years": {
+          "type": "number"
+        },
+        "standard_khmer_literacy": {
+          "const": true
+        },
+        "true_velar_palatal_baseline_unique_words": {
+          "type": "integer",
+          "const": 16
+        },
+        "true_velar_palatal_baseline_repetitions_per_word": {
+          "type": "integer",
+          "const": 20
+        },
+        "true_velar_palatal_baseline_tokens_per_speaker": {
+          "type": "integer",
+          "const": 320
+        },
+        "palatalized_velar_unique_words": {
+          "type": "integer",
+          "const": 10
+        },
+        "repetitions_per_palatalized_word": {
+          "type": "integer",
+          "const": 10
+        },
+        "palatalized_velar_tokens_per_speaker": {
+          "type": "integer",
+          "const": 100
+        },
+        "baseline_non_front_vowels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "palatalized_front_vowels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 5,
+          "maxItems": 5
+        },
+        "carrier_sentence_used": {
+          "const": true
+        },
+        "recording_sample_rate_hz": {
+          "const": 44100
+        },
+        "recording_context": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "model_evaluation": {
+      "type": "object",
+      "required": [
+        "separate_model_per_speaker",
+        "baseline_train_validation_test_split",
+        "baseline_tokens_per_split_per_speaker",
+        "baseline_classification_accuracy_percent",
+        "prediction_interpretation"
+      ],
+      "properties": {
+        "separate_model_per_speaker": {
+          "const": true
+        },
+        "baseline_train_validation_test_split": {
+          "const": "40:30:30"
+        },
+        "baseline_tokens_per_split_per_speaker": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "const": [
+            128,
+            96,
+            96
+          ]
+        },
+        "baseline_classification_accuracy_percent": {
+          "const": 100
+        },
+        "prediction_interpretation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "table_1_examples": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "column",
+          "source_form",
+          "gloss"
+        ],
+        "properties": {
+          "column": {
+            "enum": [
+              "palatal",
+              "velar",
+              "palatalized_velar"
+            ]
+          },
+          "source_form": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gloss": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "speaker_results": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "speaker",
+          "palatal_classified_percent",
+          "velar_classified_percent",
+          "pattern"
+        ],
+        "properties": {
+          "speaker": {
+            "type": "string"
+          },
+          "palatal_classified_percent": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "velar_classified_percent": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "pattern": {
+            "enum": [
+              "categorical",
+              "gradient"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "transcription_policy": {
+      "type": "object",
+      "required": [
+        "source_notation_is_preserved",
+        "project_ipa_gold",
+        "ukrainian_adaptation",
+        "note"
+      ],
+      "properties": {
+        "source_notation_is_preserved": {
+          "const": true
+        },
+        "project_ipa_gold": {
+          "const": false
+        },
+        "ukrainian_adaptation": {
+          "const": false
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "runtime_policy": {
+      "type": "object",
+      "required": [
+        "automatic_coda_palatalization",
+        "automatic_ipa_or_ukrainian_output",
+        "allowed_use"
+      ],
+      "properties": {
+        "automatic_coda_palatalization": {
+          "const": false
+        },
+        "automatic_ipa_or_ukrainian_output": {
+          "const": false
+        },
+        "allowed_use": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "license": {
+      "type": "object",
+      "required": [
+        "status",
+        "audio_redistribution"
+      ],
+      "properties": {
+        "status": {
+          "const": "NOT_STATED"
+        },
+        "audio_redistribution": {
+          "const": "NOT_REDISTRIBUTED"
+        }
+      },
+      "additionalProperties": false
+    },
+    "interpretation_limit": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}
