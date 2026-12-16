@@ -1,18 +1,28 @@
 import json
 from pathlib import Path
 
+from jsonschema import Draft202012Validator, FormatChecker, validate
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "khmer" / "r-loss-evidence.json"
 SCHEMA = ROOT / "schemas" / "khmer-r-loss-evidence.schema.json"
 
 
-def test_kirby_r_loss_register_preserves_item_and_speaker_variation():
+def load_register():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
-    assert data["schema"] == schema["properties"]["schema"]["const"]
+    Draft202012Validator.check_schema(schema)
+    validate(data, schema, format_checker=FormatChecker())
+    return data
+
+
+def test_kirby_r_loss_register_conforms_to_schema_and_preserves_item_speaker_variation():
+    data = load_register()
+    assert data["schema"] == "khmer-r-loss-evidence/v1"
     assert data["source"]["source_id"] == "kirby2014"
     assert data["study_scope"]["participants_recruited"] == 20
     assert data["study_scope"]["participants_excluded_from_acoustic_analysis"] == 4
+    assert data["study_scope"]["participants_in_item_and_speaker_rate_tables"] == 16
     assert len(data["speaker_rates"]) == 16
     assert len(data["item_rates"]) == 10
     assert len({x["speaker"] for x in data["speaker_rates"]}) == 16
@@ -26,7 +36,7 @@ def test_kirby_r_loss_register_preserves_item_and_speaker_variation():
 
 
 def test_kirby_r_loss_evidence_never_promotes_a_surface_rule():
-    data = json.loads(DATA.read_text(encoding="utf-8"))
+    data = load_register()
     policy = data["runtime_policy"]
     assert policy["automatic_r_deletion"] is False
     assert policy["automatic_aspiration_or_phonation_insertion"] is False
@@ -38,7 +48,7 @@ def test_kirby_r_loss_evidence_never_promotes_a_surface_rule():
 
 
 def test_kirby_table_four_preserves_speaker_specific_r_realization_types_and_source_discrepancy():
-    data = json.loads(DATA.read_text(encoding="utf-8"))
+    data = load_register()
     rows = data["speaker_realization_counts"]
     assert len(rows) == 16
     assert {row["speaker"] for row in rows} == {row["speaker"] for row in data["speaker_rates"]}
