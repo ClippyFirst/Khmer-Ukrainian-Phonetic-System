@@ -811,9 +811,20 @@
         "profile_scope": "R12A is a descriptive modern Khmer synthesis with colloquial qualifications. Chem is a four-speaker selected PP sample but stress was not modeled. Mam is a five-speaker PPK/SK F0 study; it did not compare vowel quality or stressed vs unstressed vowel realization.",
         "evidence_status": "SOURCE_REPORTED_NOT_EXPERIMENTALLY_VERIFIED",
         "implementation": "Require explicit stress, word-boundary and speech-style context before applying these alternations. Keep glottal closure and schwa reduction separate from lexical tone and from vowel-quality rules. No automatic stress assignment or runtime promotion is justified by the current sources."
+      },
+      {
+        "id": "PPH-CTX-014",
+        "dimension": "closed_syllable_vowel_inventory_and_coda_conditioning",
+        "source_ids": [
+          "chem2020"
+        ],
+        "locator": "Chem (2020), printed pp.103–105 (PDF pp.10–12) for closed-vowel examples and methods; printed pp.109–110 (PDF pp.16–17) for coda-conditioned formant/duration discussion.",
+        "profile_scope": "Selected Phnom Penh speakers in the study's 'speaking clearly' formal-reading profile; four selected informants, not a population-wide standard or a complete dialect comparison.",
+        "evidence_status": "SOURCE_REPORTED_CONTEXT_DEPENDENT",
+        "implementation": "Retain the two lexical examples as source phonological transcriptions, not project IPA. Do not infer a series value or generalize /i ɛ ɔ/ to every closed coda; preserve the need for lexical, series and coda-specific evidence before runtime promotion."
       }
     ],
-    "context_dimension_count": 13,
+    "context_dimension_count": 14,
     "source_backed_coda_pattern_observations": [
       {
         "id": "BANTOC-O-NONVELAR",
@@ -1472,9 +1483,51 @@
           "No audio token or independent expert adjudication is supplied for this lexical record.",
           "No Ukrainian adaptation is justified until the source transcription is normalized under the approved target-profile IPA convention."
         ]
+      },
+      {
+        "id": "KHV-LEX-021",
+        "orthography": "កាពិ",
+        "source_phonological_transcription": "/kaːpiʔ/",
+        "transcription_system": "Chem (2020) author phonological transcription; retained verbatim, not normalized project IPA",
+        "gloss": "cheese",
+        "phonological_context": "Phnom Penh closed final syllable /piʔ/; source reports /i/ in a closed syllable before glottal coda /ʔ/",
+        "source_id": "chem2020",
+        "source_locator": "Chem (2020), printed p.103 (PDF p.10), closed-syllable vowel examples.",
+        "profile_scope": "Selected Phnom Penh speakers in the study's 'speaking clearly' formal-reading profile; four selected informants from an initial 21-person observation.",
+        "evidence_status": "SOURCE_ATTESTED_NOT_GOLD",
+        "ipa": null,
+        "ukrainian_adaptation": null,
+        "ukrainian_status": "NOT_ESTABLISHED",
+        "limitations": [
+          "Chem's source notation is retained verbatim as the author's phonological transcription and is not normalized to project IPA.",
+          "The study selected four Phnom Penh speakers from an initial 21-person observation; it is not a broad population sample.",
+          "The article does not provide a balanced vowel-series × vowel-sign × coda-identity cross-product or per-token audio in this register.",
+          "No independent expert adjudication or Ukrainian adaptation is supplied."
+        ]
+      },
+      {
+        "id": "KHV-LEX-022",
+        "orthography": "ជន",
+        "source_phonological_transcription": "/cɔn/",
+        "transcription_system": "Chem (2020) author phonological transcription; retained verbatim, not normalized project IPA",
+        "gloss": "people",
+        "phonological_context": "Phnom Penh closed syllable with nasal coda /n/; source reports /ɔ/ in a closed syllable",
+        "source_id": "chem2020",
+        "source_locator": "Chem (2020), printed p.103 (PDF p.10), closed-syllable vowel examples.",
+        "profile_scope": "Selected Phnom Penh speakers in the study's 'speaking clearly' formal-reading profile; four selected informants from an initial 21-person observation.",
+        "evidence_status": "SOURCE_ATTESTED_NOT_GOLD",
+        "ipa": null,
+        "ukrainian_adaptation": null,
+        "ukrainian_status": "NOT_ESTABLISHED",
+        "limitations": [
+          "Chem's source notation is retained verbatim as the author's phonological transcription and is not normalized to project IPA.",
+          "The study selected four Phnom Penh speakers from an initial 21-person observation; it is not a broad population sample.",
+          "The article does not provide a balanced vowel-series × vowel-sign × coda-identity cross-product or per-token audio in this register.",
+          "No independent expert adjudication or Ukrainian adaptation is supplied."
+        ]
       }
     ],
-    "lexical_coda_example_count": 20,
+    "lexical_coda_example_count": 22,
     "source_backed_lexical_stress_examples": [
       {
         "id": "KHV-STRESS-001",
@@ -2863,7 +2916,7 @@
       "ORTHOGRAPHIC_STRUCTURE_ESTABLISHED_PHONETIC_PARSE_CONTEXTUAL": 1,
       "RECENT_BOUNDED_PROSODIC_EVIDENCE": 1,
       "SOURCE_ATTESTED_NOT_GOLD": 2,
-      "SOURCE_REPORTED_CONTEXT_DEPENDENT": 2,
+      "SOURCE_REPORTED_CONTEXT_DEPENDENT": 3,
       "SOURCE_REPORTED_NOT_EXPERIMENTALLY_VERIFIED": 2,
       "SOURCE_REPORTED_WITH_EXCEPTIONS": 1
     },
