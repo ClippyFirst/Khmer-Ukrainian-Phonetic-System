@@ -918,3 +918,11 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - Current `main` after documentation PR #622: `39581fcf5c7812037f5571f208e8a3d334fa8a8a`; Quality [49904047848 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49904047848), browser smoke [49904047829 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49904047829), Pages [49904047841 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49904047841).
 - Evidence PR [#624](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/624), head `509f4a6dea741241bf3d7b3a1f63c03051926ad6`: Quality [49905477065 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49905477065), **609 passed + 70 subtests**; browser smoke [49905476975 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49905476975), **52 passed**.
 - Earlier un-reconciled PR #623 was closed as superseded by #624; its branch was preserved. PR #624 is open and mergeable; no merge was performed.
+
+
+## Chem (2026) Central Khmer dissertation — source access and next evidence gate
+
+- The existing primary source record `chem-vatho-2026-central-khmer-reduction` now includes the exact 46-MB published PDF URL: [Phonetic reduction in Central Khmer](http://kups.ub.uni-koeln.de/81756/1/Vatho_Chem_Phonetic_reduction_in_Central_Khmer_Dissertation_KUPS.pdf).
+- The repository marks the item Open Access; this is not treated as a data-reuse license. `rights_status=OPEN_ACCESS_LABEL_LICENSE_UNVERIFIED`; no audio or corpus annotations are redistributed.
+- The abstract confirms Central Khmer/Phnom Penh and surrounding provinces, lab/spontaneous/news corpora, /r/ lenition/loss, devoicing/breathy phonation, vowel reduction, and weak-syllable reduction. Exact speaker/style /r/ rates, token counts and lexical locators remain unextracted; no item-level IPA is inferred.
+- This is the next high-value Khmer evidence task: page- and table-level extraction of /r/ variants and connected-speech reduction with speaker/style metadata, then rights review before any corpus data reuse.
