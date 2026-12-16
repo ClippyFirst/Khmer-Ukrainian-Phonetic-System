@@ -4106,3 +4106,10 @@ This is a status/provenance correction only. It does not resolve vowel-series ×
 - **PARTIAL:** 2024 study reports speaker-variable model classification of velar nasal coda /N/ after front vowels; 2025 study reports PPK/SK onset × syllable-structure F0 interactions and possible pitch phonologization. Neither provides a full vowel × series × coda × position matrix or a complete lexical pronunciation corpus.
 - **WITHHELD:** no project IPA gold, Ukrainian adaptation, automatic coda palatalization, lexical tone assignment or runtime pitch rule. Explicit reuse licenses were not found in the papers; no audio/raw model data redistributed.
 - Full Khmer vowel × series × coda × positional-context coverage remains PARTIAL/TODO; independent profile-matched IPA gold remains DEFERRED.
+
+
+## 2026-12-16 — Khmer evidence PR verification status
+
+- **DONE_VERIFIED:** PR #624 head `509f4a6dea741241bf3d7b3a1f63c03051926ad6` passed Quality (609 tests + 70 subtests) and browser smoke (52 tests), runs 49905477065 and 49905476975.
+- **DONE_VERIFIED:** current main after PR #622 merge (`39581fcf5c7812037f5571f208e8a3d334fa8a8a`) passed Quality, browser smoke and Pages, runs 49904047848, 49904047829 and 49904047841.
+- PR #623 closed as superseded by #624; branch retained. PR #624 remains open for integration review.
