@@ -36,3 +36,18 @@ def test_vowel_context_registry_has_known_statuses_and_source_references():
         elif case["status"] == "SOURCE_ATTESTED_NOT_GOLD":
             assert case["evidence_level"] == "SOURCE_ATTESTED_NOT_GOLD", case["id"]
             assert case.get("limitations"), case["id"]
+
+def test_chem2020_closed_vowel_examples_remain_source_transcriptions_not_ipa():
+    data = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    dimension = next(x for x in data["context_dimensions"] if x["id"] == "PPH-CTX-014")
+    assert dimension["source_ids"] == ["chem2020"]
+    assert "61 lexical items" in dimension["finding"]
+    examples = {x["id"]: x for x in data["lexical_coda_examples"] if x["source_id"] == "chem2020"}
+    assert examples["KHV-LEX-021"]["orthography"] == "កាពិ"
+    assert examples["KHV-LEX-021"]["source_phonological_transcription"] == "/kaːpiʔ/"
+    assert examples["KHV-LEX-022"]["orthography"] == "ជន"
+    assert examples["KHV-LEX-022"]["source_phonological_transcription"] == "/cɔn/"
+    assert all(x["ipa"] is None for x in examples.values())
+    assert all(x["ukrainian_adaptation"] is None for x in examples.values())
+    assert all(x["ukrainian_status"] == "NOT_ESTABLISHED" for x in examples.values())
+    assert data["sources"]["chem2020"]["license_id"] == "CC-BY-4.0"
