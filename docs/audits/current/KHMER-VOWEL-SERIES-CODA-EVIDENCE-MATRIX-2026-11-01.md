@@ -411,3 +411,11 @@ The full peer-reviewed author manuscript was inspected and its bounded /r/-reali
 - Acoustic/prosodic layer: VOT, F0, spectral balance/voice quality and vowel quality co-vary, but their magnitudes and contours depend on speaker, item and elicitation context. The paper explicitly notes uncertainty about lexical vs post-lexical F0 targets and phrase-context effects.
 
 **Implementation consequence:** the existing `analyze_r_loss_candidate` remains a profile-gated diagnostic returning alternatives and `surface_ipa=null`. The new register is evidence-only; it does not select a surface variant, delete /r/, add aspiration/breathiness/F0, create IPA gold, or map Ukrainian output. The full /r/-loss realization task remains PARTIAL pending token-level audio access, profile-matched speaker/lexeme annotations and specialist adjudication. Source manuscript rights do not authorize redistributing its audio or supplementary recordings.
+
+## Chem (2020) — Phnom Penh closed-vowel/coda evidence — 2026-12-16
+
+Chem's *The Standard Khmer Vowel System: An Acoustic Study* adds a bounded modern Phnom Penh observation: /i/, /ɛ/ and /ɔ/ are reported in closed syllables, including កាពិ /kaːpiʔ/ ‘cheese’ and ជន /cɔn/ ‘people’ (printed p.103, PDF p.10). The article also states that coda/final consonants can affect vowel-nucleus quality and length (printed pp.109–110, PDF pp.16–17).
+
+The study's scope is limited: 21 speakers were initially observed in casual/formal speech, four Phnom Penh informants were selected, and 61 lexical items were read three times in a formal frame sentence (printed pp.104–105, PDF pp.11–12). This is not a balanced consonant-series × vowel-sign × coda-identity design. The article's notation is preserved as the author's phonological transcription, not project IPA; the two lexical examples have `ipa: null` and `ukrainian_adaptation: null`. The journal landing page states CC BY 4.0, and attribution/license metadata are recorded.
+
+The new `PPH-CTX-014` context dimension and two lexical examples are reflected in the canonical and public coverage reports. This does not resolve the 32-cell dependent-vowel × series first-order matrix or the larger coda × nucleus × syllable-context cross-product; no runtime rule is promoted.
