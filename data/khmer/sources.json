@@ -1106,5 +1106,22 @@
     "license": "Unicode License v3",
     "license_spdx": "Unicode-3.0",
     "attribution_required": true
+  },
+  {
+    "id": "mam2024-coda-palatalization",
+    "type": "primary_phonetic_source",
+    "title": "Towards a token-by-token whole-spectrum approach to sound change using deep learning: A case study of Khmer coda palatalization",
+    "authors": [
+      "Sothornin Mam",
+      "Francesco Burroni",
+      "Sireemas Maspong"
+    ],
+    "year": 2024,
+    "venue": "Proceedings of PACLIC 37, pp.1243–1250",
+    "url": "https://aclanthology.org/2024.paclic-1.120/",
+    "scope": "Experimental study of velar nasal coda /N/ palatalization after five front vowels in five speakers of the Phnom Penh variety (two Phnom Penh, three Takhmao). Sixteen non-front-vowel baseline words and ten front-vowel target words; per-speaker CNN classification reports categorical outcomes for two speakers and gradient outcomes for three. Does not test velar stop /k/, onset series, vowel duration/formants, or connected speech. Model classifications are not IPA annotations.",
+    "status": "PRIMARY_PHONETIC_SOURCE_PROFILE_SPECIFIC",
+    "license_status": "NOT_STATED_IN_INSPECTED_PAPER",
+    "redistribution_status": "NO_AUDIO_OR_MODEL_REDISTRIBUTION"
   }
 ]
