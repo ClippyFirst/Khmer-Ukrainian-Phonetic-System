@@ -398,3 +398,16 @@ The first rights review missed the CC BY 4.0 license line in the source-page foo
 - Tests: ambiguous-base example `សង្គ្រាម`; Unicode 18 subscript independent-vowel example `ផ្ឯម`; explicit rule-engine status propagation; Python↔JavaScript structural parity.
 - CI: Quality [49810867554 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49810867554); Chromium browser smoke [49810867565 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49810867565); external khPOS [49810867452 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49810867452); pinned Rust comparison [49810867394 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49810867394).
 - **No status promotion:** Khmer vowel-series/coda/context phonology remains PARTIAL; independent IPA gold/profile adjudication remains DEFERRED.
+
+
+## 2026-12-16 — Kirby (2014) item × speaker /r/-realization evidence
+
+The full peer-reviewed author manuscript was inspected and its bounded /r/-realization results are now represented in `data/khmer/r-loss-evidence.json`, validated by `schemas/khmer-r-loss-evidence.schema.json` and `tests/test_khmer_r_loss_evidence.py`.
+
+- Study scope: 20 native Phnom Penh participants; four participants who consistently retained /r/ in both conditions were excluded from the acoustic analysis, leaving 16 participants in the reported item/speaker-rate tables. The reading wordlist contained 41 items; 15 /CrV/ items were elicited colloquially. The paper reports 2,664 isolated tokens and focuses most subsequent analysis on 2,099 obstruent-onset tokens.
+- Item layer: ten exact lexical items with source-reported /r/-realization rates in reading and colloquial conditions, plus the SBBIC frequency counts used by the paper. The colloquial realization rate varies from 0.19 to 0.51 across these ten items; it is not a word-level rule or a complete 15-item inventory.
+- Speaker layer: sixteen pseudonymous participants show colloquial /r/-realization rates from 0.00 to 0.97. This is direct evidence against treating /r/-loss as categorical for all speakers or all colloquial tokens.
+- Segment layer: the paper reports voiced and voiceless taps/trills, approximants and fricatives among retained /r/ realizations. These are source coding categories, not normalized project IPA.
+- Acoustic/prosodic layer: VOT, F0, spectral balance/voice quality and vowel quality co-vary, but their magnitudes and contours depend on speaker, item and elicitation context. The paper explicitly notes uncertainty about lexical vs post-lexical F0 targets and phrase-context effects.
+
+**Implementation consequence:** the existing `analyze_r_loss_candidate` remains a profile-gated diagnostic returning alternatives and `surface_ipa=null`. The new register is evidence-only; it does not select a surface variant, delete /r/, add aspiration/breathiness/F0, create IPA gold, or map Ukrainian output. The full /r/-loss realization task remains PARTIAL pending token-level audio access, profile-matched speaker/lexeme annotations and specialist adjudication. Source manuscript rights do not authorize redistributing its audio or supplementary recordings.
