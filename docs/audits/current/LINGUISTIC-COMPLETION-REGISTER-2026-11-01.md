@@ -4050,3 +4050,10 @@ PR #608 and merged main 14aa7c68714b7fd32cd8fe67d11c302997342df5 passed exact-he
 | Independent IPA gold/audio adjudication | DEFERRED / OUT OF SCOPE | Preserve the explicit scope decision; do not relabel as an engineering blocker or fabricate gold. |
 
 No language rule or data row was added by this reconciliation. Local tests were not run in the connector-only environment.
+
+
+## 2026-12-16 — Khmer structural status consistency fix
+
+The component scanner already marked multiple un-subscripted bases as `EVIDENCE_LIMITED`, but parser and engine outputs could still report `ESTABLISHED_STRUCTURE` or generic `NOT_ESTABLISHED`. PR #611 aligns the component scanner, syllable parser, aggregate analysis, Python rule engine and browser JS engine. It also makes aggregate confidence reflect the effective per-syllable confidence. Regression examples cover `សង្គ្រាម` and `ផ្ឯម`; Python↔JavaScript structural parity passes. Merge SHA `197bf0b79202e493307ea708d905d104dc51c6f4`. Quality 49810867554, Chromium browser 49810867565, external khPOS 49810867452 and pinned Rust comparison 49810867394 all passed.
+
+This is a status/provenance correction only. It does not resolve vowel-series × coda × nucleus × context gaps or add pronunciation/IPA mappings. Khmer phonological coverage remains PARTIAL.
