@@ -24,6 +24,7 @@ def test_mam2024_coda_palatalization_register_preserves_study_scope_and_source()
     assert data["schema"] == "khmer-coda-palatalization-evidence/v1"
     assert data["source"]["source_id"] == "mam2024-coda-palatalization"
     assert data["source"]["source_id"] in source_ids
+    assert "38th Pacific Asia Conference on Language, Information and Computation" in data["source"]["citation"]
     assert data["study_scope"]["participants"] == 5
     assert data["study_scope"]["phnom_penh_variety_speakers"] == 5
     assert data["study_scope"]["phnom_penh_locality_counts"] == {"Phnom Penh": 2, "Takhmao": 3}
