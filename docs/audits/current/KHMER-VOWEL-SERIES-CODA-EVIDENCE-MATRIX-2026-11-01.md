@@ -419,3 +419,7 @@ Chem's *The Standard Khmer Vowel System: An Acoustic Study* adds a bounded moder
 The study's scope is limited: 21 speakers were initially observed in casual/formal speech, four Phnom Penh informants were selected, and 61 lexical items were read three times in a formal frame sentence (printed pp.104–105, PDF pp.11–12). This is not a balanced consonant-series × vowel-sign × coda-identity design. The article's notation is preserved as the author's phonological transcription, not project IPA; the two lexical examples have `ipa: null` and `ukrainian_adaptation: null`. The journal landing page states CC BY 4.0, and attribution/license metadata are recorded.
 
 The new `PPH-CTX-014` context dimension and two lexical examples are reflected in the canonical and public coverage reports. This does not resolve the 32-cell dependent-vowel × series first-order matrix or the larger coda × nucleus × syllable-context cross-product; no runtime rule is promoted.
+
+## Kirby (2014) Table 4 — speaker-level /r/ realization types — 2026-12-16
+
+The /r/-loss evidence register now includes all 16 speaker-specific Table 4 counts for retained /r/ taps/trills, approximants, and voiced/voiceless fricatives. Totals are 350 voiced /r/, 53 voiceless /r/, 59 approximants, 57 voiced fricatives and 8 voiceless fricatives. The article's p.27 narrative states 7 voiceless fricatives; both the table-derived total and narrative value are retained as a source discrepancy. These counts are not a colloquial /r/-loss predictor or an IPA gold corpus. Runtime surface selection remains withheld.
