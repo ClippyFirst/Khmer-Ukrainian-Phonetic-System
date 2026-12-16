@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/blob/main/schemas/khmer-r-loss-evidence.schema.json",
+  "title": "Khmer /r/-loss source evidence register",
+  "type": "object",
+  "required": [
+    "schema",
+    "status",
+    "purpose",
+    "source",
+    "study_scope",
+    "item_rates",
+    "speaker_rates",
+    "realization_summary",
+    "acoustic_findings",
+    "runtime_policy"
+  ],
+  "properties": {
+    "schema": {
+      "const": "khmer-r-loss-evidence/v1"
+    },
+    "status": {
+      "const": "SOURCE_SCOPED_EVIDENCE_NOT_RUNTIME_RULE"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "citation",
+        "doi",
+        "url",
+        "inspected_version",
+        "locators",
+        "rights"
+      ],
+      "properties": {
+        "source_id": {
+          "const": "kirby2014"
+        },
+        "citation": {
+          "type": "string"
+        },
+        "doi": {
+          "const": "10.1016/j.wocn.2014.02.001"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "inspected_version": {
+          "type": "string"
+        },
+        "locators": {
+          "type": "object",
+          "minProperties": 1
+        },
+        "rights": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "study_scope": {
+      "type": "object",
+      "required": [
+        "profile",
+        "participants_recruited",
+        "participants_excluded_from_acoustic_analysis",
+        "participants_in_item_and_speaker_rate_tables",
+        "reading_wordlist_items",
+        "colloquial_targets",
+        "total_isolated_tokens",
+        "obstruent_onset_tokens_analyzed",
+        "generalization_limit"
+      ],
+      "properties": {
+        "profile": {
+          "type": "string"
+        },
+        "participants_recruited": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "participants_excluded_from_acoustic_analysis": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "participants_in_item_and_speaker_rate_tables": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reading_wordlist_items": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "colloquial_targets": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "total_isolated_tokens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "obstruent_onset_tokens_analyzed": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "recording_context": {
+          "type": "string"
+        },
+        "repetition_design": {
+          "type": "string"
+        },
+        "exclusion_reason": {
+          "type": "string"
+        },
+        "generalization_limit": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "item_rates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "item",
+          "gloss",
+          "reading_r_realization",
+          "colloquial_r_realization",
+          "sbbic_frequency"
+        ],
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "gloss": {
+            "type": "string"
+          },
+          "reading_r_realization": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "colloquial_r_realization": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "sbbic_frequency": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "speaker_rates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "speaker",
+          "reading_r_realization",
+          "colloquial_r_realization"
+        ],
+        "properties": {
+          "speaker": {
+            "type": "string"
+          },
+          "reading_r_realization": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "colloquial_r_realization": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "realization_summary": {
+      "type": "object",
+      "required": [
+        "reading_tokens_with_some_r_realization",
+        "voiced_taps_or_trills",
+        "voiceless_taps_or_trills",
+        "approximants",
+        "fricatives",
+        "voiceless_fricatives",
+        "note"
+      ],
+      "properties": {
+        "reading_tokens_with_some_r_realization": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "voiced_taps_or_trills": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "voiceless_taps_or_trills": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "approximants": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fricatives": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "voiceless_fricatives": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "acoustic_findings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "runtime_policy": {
+      "type": "object",
+      "required": [
+        "automatic_r_deletion",
+        "automatic_aspiration_or_phonation_insertion",
+        "automatic_f0_or_vowel_quality_change",
+        "allowed_use",
+        "project_ipa_gold",
+        "ukrainian_mapping"
+      ],
+      "properties": {
+        "automatic_r_deletion": {
+          "const": false
+        },
+        "automatic_aspiration_or_phonation_insertion": {
+          "const": false
+        },
+        "automatic_f0_or_vowel_quality_change": {
+          "const": false
+        },
+        "allowed_use": {
+          "type": "string"
+        },
+        "project_ipa_gold": {
+          "const": false
+        },
+        "ukrainian_mapping": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
