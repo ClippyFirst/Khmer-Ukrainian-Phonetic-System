@@ -13,7 +13,8 @@
     "speaker_rates",
     "realization_summary",
     "acoustic_findings",
-    "runtime_policy"
+    "runtime_policy",
+    "speaker_realization_counts"
   ],
   "properties": {
     "schema": {
@@ -198,7 +199,11 @@
         "approximants",
         "fricatives",
         "voiceless_fricatives",
-        "note"
+        "note",
+        "voiced_fricatives",
+        "speaker_table_voiceless_fricatives",
+        "narrative_voiceless_fricatives",
+        "voiceless_fricative_discrepancy_note"
       ],
       "properties": {
         "reading_tokens_with_some_r_realization": {
@@ -227,6 +232,22 @@
         },
         "note": {
           "type": "string"
+        },
+        "voiced_fricatives": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "speaker_table_voiceless_fricatives": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "narrative_voiceless_fricatives": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "voiceless_fricative_discrepancy_note": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "additionalProperties": false
@@ -270,6 +291,48 @@
         }
       },
       "additionalProperties": false
+    },
+    "speaker_realization_counts": {
+      "type": "array",
+      "minItems": 16,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "required": [
+          "speaker",
+          "voiced_r",
+          "voiceless_r",
+          "approximant",
+          "voiced_fricative",
+          "voiceless_fricative"
+        ],
+        "properties": {
+          "speaker": {
+            "type": "string"
+          },
+          "voiced_r": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "voiceless_r": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "approximant": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "voiced_fricative": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "voiceless_fricative": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
     }
   },
   "additionalProperties": false
