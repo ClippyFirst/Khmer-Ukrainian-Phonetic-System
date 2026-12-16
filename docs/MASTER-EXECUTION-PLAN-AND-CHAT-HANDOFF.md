@@ -857,3 +857,13 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - Regression coverage includes ambiguous adjacent bases (`សង្គ្រាម`), Unicode 18 subscript independent-vowel structure (`ផ្ឯម`), rule-engine propagation and Python↔JavaScript parity.
 - Exact PR-head checks: Quality [49810867554 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49810867554); browser/Chromium [49810867565 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49810867565); external khPOS [49810867452 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49810867452); pinned upstream Rust comparison [49810867394 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49810867394). Quality included Python tests, generated-data verification, web checks, structural/lexical/consonant/segmentation parity, deterministic engine benchmarks and browser-tokenizer benchmark.
 - No Khmer phonological rule, vowel value, coda value, IPA gold or Ukrainian mapping was added. Full vowel-series × coda × nucleus × context coverage and profile adjudication remain PARTIAL.
+
+
+## Continuation — Khmer /r/-loss item × speaker evidence (2026-12-16)
+
+- Starting main: `a8bc94960de9fa5d4a26a65613599cec02ebcc46`; working branch: `research/khmer-kirby-r-loss-item-speaker-matrix-2026-12-16`.
+- Inspected Kirby (2014) peer-reviewed author manuscript, including §3.1 and §§3.3.1–3.3.7, Tables 2–4, and perception study §4.
+- Added a source-scoped machine-readable evidence register with ten lexical item realization rates, sixteen speaker realization rates, study/sample limits, reported retained-/r/ realization categories and acoustic/prosodic findings. Added JSON Schema and tests.
+- This closes only the evidence-register engineering task. The diagnostic remains profile-gated and surface-IPA-null. No runtime deletion, aspiration, breathiness, F0 or vowel-quality rule; no gold labels or Ukrainian mapping.
+- Local test execution is unavailable in this connector-only session. Exact-head hosted CI is required before merge.
+- Remaining: full Khmer vowel × series × coda × syllable-context matrix; token-level /r/-loss realization and speaker/style/lexeme adjudication; independent IPA gold remains DEFERRED / OUT OF SCOPE.
