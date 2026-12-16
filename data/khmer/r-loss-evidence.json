@@ -14,7 +14,8 @@
       "speaker_rates": "§3.3.7, Table 3, p.26",
       "realization_types": "§3.3.7, pp.27–28, Tables 4 and 5",
       "acoustic_cues": "§§3.3.1–3.3.6, pp.12–24",
-      "perception": "§4, pp.29–37"
+      "perception": "§4, pp.29–37",
+      "speaker_realization_counts": "§3.3.7, Table 4, p.28"
     },
     "rights": "Author manuscript states copyright retained by author/rightsholders. This register summarizes factual results; no source audio, supplementary audio, or source tables are redistributed."
   },
@@ -193,7 +194,11 @@
     "approximants": 59,
     "fricatives": 65,
     "voiceless_fricatives": 7,
-    "note": "Counts are the author's reported breakdown; categories and labels follow the source's coding and are not project IPA transcriptions."
+    "note": "Counts are the author's reported breakdown; categories and labels follow the source's coding and are not project IPA transcriptions.",
+    "voiced_fricatives": 57,
+    "speaker_table_voiceless_fricatives": 8,
+    "narrative_voiceless_fricatives": 7,
+    "voiceless_fricative_discrepancy_note": "Table 4 speaker counts sum to 8 potentially voiceless fricatives; the prose on p.27 reports 7. Preserve both source reports; do not silently reconcile."
   },
   "acoustic_findings": [
     "Colloquial /CrV/ tokens show longer VOT than corresponding reading /CrV/ tokens, but do not simply equal the VOT of careful aspirated-stop tokens.",
@@ -209,5 +214,135 @@
     "allowed_use": "Profile-scoped diagnostic evidence only; retain r_retained and r_reduced_or_lost as alternatives unless lexical, speaker, style and token evidence select a form.",
     "project_ipa_gold": false,
     "ukrainian_mapping": false
-  }
+  },
+  "speaker_realization_counts": [
+    {
+      "speaker": "s1",
+      "voiced_r": 28,
+      "voiceless_r": 4,
+      "approximant": 0,
+      "voiced_fricative": 1,
+      "voiceless_fricative": 0
+    },
+    {
+      "speaker": "s2",
+      "voiced_r": 29,
+      "voiceless_r": 1,
+      "approximant": 0,
+      "voiced_fricative": 1,
+      "voiceless_fricative": 2
+    },
+    {
+      "speaker": "s3",
+      "voiced_r": 20,
+      "voiceless_r": 3,
+      "approximant": 3,
+      "voiced_fricative": 7,
+      "voiceless_fricative": 0
+    },
+    {
+      "speaker": "s4",
+      "voiced_r": 26,
+      "voiceless_r": 6,
+      "approximant": 1,
+      "voiced_fricative": 0,
+      "voiceless_fricative": 0
+    },
+    {
+      "speaker": "s5",
+      "voiced_r": 10,
+      "voiceless_r": 2,
+      "approximant": 5,
+      "voiced_fricative": 16,
+      "voiceless_fricative": 0
+    },
+    {
+      "speaker": "s6",
+      "voiced_r": 22,
+      "voiceless_r": 1,
+      "approximant": 5,
+      "voiced_fricative": 5,
+      "voiceless_fricative": 0
+    },
+    {
+      "speaker": "s7",
+      "voiced_r": 22,
+      "voiceless_r": 3,
+      "approximant": 6,
+      "voiced_fricative": 2,
+      "voiceless_fricative": 0
+    },
+    {
+      "speaker": "s8",
+      "voiced_r": 14,
+      "voiceless_r": 8,
+      "approximant": 6,
+      "voiced_fricative": 4,
+      "voiceless_fricative": 1
+    },
+    {
+      "speaker": "s9",
+      "voiced_r": 19,
+      "voiceless_r": 2,
+      "approximant": 11,
+      "voiced_fricative": 1,
+      "voiceless_fricative": 0
+    },
+    {
+      "speaker": "s10",
+      "voiced_r": 8,
+      "voiceless_r": 19,
+      "approximant": 1,
+      "voiced_fricative": 2,
+      "voiceless_fricative": 3
+    },
+    {
+      "speaker": "s11",
+      "voiced_r": 20,
+      "voiceless_r": 0,
+      "approximant": 11,
+      "voiced_fricative": 2,
+      "voiceless_fricative": 0
+    },
+    {
+      "speaker": "s12",
+      "voiced_r": 31,
+      "voiceless_r": 0,
+      "approximant": 1,
+      "voiced_fricative": 1,
+      "voiceless_fricative": 0
+    },
+    {
+      "speaker": "s13",
+      "voiced_r": 25,
+      "voiceless_r": 2,
+      "approximant": 5,
+      "voiced_fricative": 1,
+      "voiceless_fricative": 0
+    },
+    {
+      "speaker": "s14",
+      "voiced_r": 32,
+      "voiceless_r": 1,
+      "approximant": 0,
+      "voiced_fricative": 0,
+      "voiceless_fricative": 0
+    },
+    {
+      "speaker": "s19",
+      "voiced_r": 19,
+      "voiceless_r": 1,
+      "approximant": 2,
+      "voiced_fricative": 9,
+      "voiceless_fricative": 1
+    },
+    {
+      "speaker": "s20",
+      "voiced_r": 25,
+      "voiceless_r": 0,
+      "approximant": 2,
+      "voiced_fricative": 5,
+      "voiceless_fricative": 1
+    }
+  ]
 }
