@@ -1117,7 +1117,7 @@
       "Sireemas Maspong"
     ],
     "year": 2024,
-    "venue": "Proceedings of PACLIC 37, pp.1243–1250",
+    "venue": "Proceedings of the 38th Pacific Asia Conference on Language, Information and Computation, pp.1243–1250",
     "url": "https://aclanthology.org/2024.paclic-1.120/",
     "scope": "Experimental study of velar nasal coda /N/ palatalization after five front vowels in five speakers of the Phnom Penh variety (two Phnom Penh, three Takhmao). Sixteen non-front-vowel baseline words and ten front-vowel target words; per-speaker CNN classification reports categorical outcomes for two speakers and gradient outcomes for three. Does not test velar stop /k/, onset series, vowel duration/formants, or connected speech. Model classifications are not IPA annotations.",
     "status": "PRIMARY_PHONETIC_SOURCE_PROFILE_SPECIFIC",
