@@ -874,3 +874,10 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - Chem reports /i/, /ɛ/ and /ɔ/ in closed Phnom Penh syllables and states that coda/final consonants can affect vowel-nucleus quality and length. The study began with 21 speakers in casual/formal observation, selected four Phnom Penh informants, and recorded 61 lexical items three times in a formal frame sentence. The journal landing page declares CC BY 4.0; attribution and license link are retained.
 - Scope caution: the article does not provide a balanced series × vowel-sign × coda-identity cross-product or a reusable token-level audio corpus. Its notation is not normalized here, and its selected-speaker 'speaking clearly' profile must not be treated as the whole Phnom Penh population or all Standard Khmer.
 - Updated the canonical/public generated coverage reports and regression expectations. No runtime IPA, Ukrainian mapping, vowel rule or gold label was added. Full vowel × series × coda × positional-context coverage remains PARTIAL.
+
+## Kirby (2014) Table 4 — speaker-level retained-/r/ realization counts — 2026-12-16
+
+- Added all 16 speaker rows from Table 4 to `data/khmer/r-loss-evidence.json`: voiced/voiceless /r/ taps or trills, approximants, voiced fricatives and voiceless fricatives. Schema and tests verify speaker alignment and column totals.
+- Table 4 totals: 350 voiced /r/, 53 voiceless /r/, 59 approximants, 57 voiced fricatives and 8 voiceless fricatives. The paper's prose on p.27 reports 7 voiceless fricatives; the register preserves both counts and explicitly marks the discrepancy rather than silently correcting it.
+- This extends the reading-condition retained-/r/ realization breakdown only. It does not provide colloquial token-level /r/-loss rates by speaker × lexical item × style, and it does not enable a runtime selector, IPA gold or Ukrainian mapping.
+- Local tests were not run in this connector-only environment; exact-head hosted CI is required.
