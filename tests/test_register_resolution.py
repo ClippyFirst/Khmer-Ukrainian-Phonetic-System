@@ -50,3 +50,20 @@ def test_multiple_coeng_subscripts_do_not_guess_vowel_register():
     assert syllable.register == "first"
     assert syllable.status == "EVIDENCE_LIMITED"
     assert syllable.phonology["register_context_rule"] == "MULTIPLE_COENG_REGISTER_UNRESOLVED"
+
+
+
+def test_phnom_penh_r_loss_is_a_profile_scoped_candidate_not_a_surface_rule():
+    import pytest
+    from khmer_ua.phonology import analyze_r_loss_candidate
+
+    candidate = analyze_r_loss_candidate(("p", "r"), "colloquial_phnom_penh")
+    assert candidate["status"] == "PROFILE_SCOPED_VARIANT_CANDIDATE"
+    assert candidate["underlying_onset_ipa"] == "pr"
+    assert candidate["surface_ipa"] is None
+    assert candidate["candidate_variants"] == ["r_retained", "r_reduced_or_lost"]
+    assert set(candidate["evidence"]) == {"wayland-guion2005", "kirby2014"}
+    assert analyze_r_loss_candidate(("p", "r"), "careful_standard") is None
+    assert analyze_r_loss_candidate(("p", "l"), "colloquial_phnom_penh") is None
+    with pytest.raises(ValueError):
+        analyze_r_loss_candidate(("p", "r"), "unspecified")

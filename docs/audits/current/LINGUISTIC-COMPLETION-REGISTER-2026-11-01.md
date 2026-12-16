@@ -4024,3 +4024,13 @@ Current canonical registry counts: **14 case records**, **13 context dimensions*
 - `KHM-PHON-001`: **PARTIAL**. Full consonant-series × vowel × register × coda × syllable-context phonology, lexical segmentation, and profile-specific /r/-loss remain incomplete.
 - `KHM-GOLD-001`: **DEFERRED / OUT OF SCOPE** for this engineering pass; gold remains empty and empirical accuracy is not claimed.
 - `KHM-REL-001`: **PARTIAL**. Engineering checks pass on PR #606; this is still a research prototype, not a linguistically validated release.
+
+## Continuation checkpoint — Khmer /r/-loss profile gate (2026-12-16)
+
+| Workstream | Status | Evidence / acceptance |
+|---|---|---|
+| Colloquial Phnom Penh /Cr/ reduction candidate | PARTIAL (diagnostic implemented) | New analyze_r_loss_candidate requires explicit colloquial_phnom_penh profile and /r/-final onset cluster; exposes retained/reduced alternatives with Kirby (2014) and Wayland & Guion (2005) provenance but no surface IPA. |
+| Careful Standard Khmer | DONE_VERIFIED (negative profile guard) | The /r/-loss candidate helper returns no candidate for careful_standard; no global /r/ deletion. |
+| Full vowel × register × coda × syllable-context matrix | PARTIAL / evidence-limited | 14 source-indexed lexical examples and structural resolver exist; most 32 dependent-vowel × series cells and coda interactions remain NOT_ESTABLISHED. |
+| Lexical segmentation | PARTIAL | 61,980-entry Google-derived dictionary Viterbi candidate segmenter exists; accuracy remains null. Project word/morpheme convention and independently annotated, rights-compatible evaluation data remain acceptance requirements. |
+| Surface /r/-loss realization | TODO / audio-limited | Acceptance: source-token-specific cluster, speaker/style/profile metadata, independently labeled retained/reduced variants and co-varying acoustic cues; no rule may emit deletion, aspiration, breathiness or F0 until adjudicated. |

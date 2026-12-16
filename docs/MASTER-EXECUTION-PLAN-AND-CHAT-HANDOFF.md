@@ -822,3 +822,12 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - **DEFERRED / OUT OF SCOPE:** independent IPA gold and audio adjudication. Gold remains empty; empirical accuracy remains null.
 - Post-merge main checks were still running when this note was prepared; do not mark them passed until the exact-main workflow runs complete.
 - Readiness: engineering-verified research prototype, not linguistically release-ready.
+
+## Continuation — vowel/register, lexical segmentation and colloquial /r/-loss (2026-12-16)
+
+- Starting main: d61186690e9093f61acb98feee31fbcfc5528bd6; branch: research/phonology-coverage-2026-12-16.
+- Added analyze_r_loss_candidate as a profile-scoped diagnostic for explicit /Cr/ onset sequences. In colloquial_phnom_penh it records retained vs reduced/lost /r/ as alternatives and lists reported co-varying cues (VOT/aspiration, voice quality, F0 and vowel quality); it deliberately returns surface_ipa=null. It is not applied to careful Standard Khmer and does not delete /r/ or synthesize phonation/F0.
+- Added tests for profile gating, non-/r/ controls and rejection of unspecified profiles. Exact-head CI pending PR creation.
+- Existing 61,980-entry Google pronunciation/frequency Viterbi segmenter is preserved as a dictionary candidate system; its output is not an adjudicated segmentation benchmark (accuracy remains null). The separate evidence-container API continues to require adjudicated boundaries before selecting them.
+- Remaining PARTIAL/TODO: 16 dependent vowel signs × 2 series are not fully source-attested as a surface-IPA matrix; coda × nucleus × syllable-context cells remain incomplete; lexical segmentation convention and independent evaluation require compatible annotated data; /r/-loss needs token/speaker/style-specific evidence before any surface form can be selected; multisubscript and minor-syllable cases remain evidence-limited.
+- No audio/IPA gold or universal Khmer tone system was fabricated. Readiness remains partial research prototype.
