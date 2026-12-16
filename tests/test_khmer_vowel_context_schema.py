@@ -138,8 +138,11 @@ def test_reahmuk_lexical_examples_keep_custom_transcription_out_of_ipa():
         assert item["ukrainian_status"] == "NOT_ESTABLISHED"
         if item["source_id"] == "huffman1970":
             assert "Standard Cambodian" in item["profile_scope"]
-        else:
+        elif item["source_id"] == "r12a-block-notes":
             assert "not established as contemporary Phnom Penh" in item["profile_scope"]
+        else:
+            assert item["source_id"] == "chem2020"
+            assert "Selected Phnom Penh speakers" in item["profile_scope"]
         assert item["limitations"]
 
 
