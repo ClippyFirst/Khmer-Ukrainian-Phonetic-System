@@ -847,3 +847,13 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - This reconciles the handoff SHA only; no phonological rule, lexical record, IPA value, or runtime output was changed. The #608 profile-scoped /r/-loss candidate remains diagnostic and must not select/delete a surface /r/.
 - Remaining linguistic work: source-attested dependent-vowel × series surface values, coda × nucleus × syllable-context interactions, multisubscript/minor-syllable cases, and token/speaker/style-specific /r/-loss evidence. Keep unestablished cells unresolved. Independent IPA gold/audio adjudication remains DEFERRED / OUT OF SCOPE under the recorded owner decision.
 - No open PRs were reported at the current-main inspection. This connector-only session did not provide a local checkout; no local shell/test result is claimed.
+
+
+## Khmer structural-status propagation — 2026-12-16
+
+- Implementation PR [#611](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/611) merged as `197bf0b79202e493307ea708d905d104dc51c6f4`.
+- The orthographic component scanner's `EVIDENCE_LIMITED` and `INVALID_OR_UNSUPPORTED` states now propagate into serialized syllable status and confidence, aggregate `AnalysisResult.status`, and aggregate confidence. A component-level ambiguity can no longer be hidden by a permissive syllable parse.
+- Python rule-engine abstention now exposes `EVIDENCE_LIMITED` for a single structurally ambiguous unit while preserving `NOT_ESTABLISHED` for multi-syllable units whose canonical IPA remains unavailable. JS parse/convert status is aligned with Python.
+- Regression coverage includes ambiguous adjacent bases (`សង្គ្រាម`), Unicode 18 subscript independent-vowel structure (`ផ្ឯម`), rule-engine propagation and Python↔JavaScript parity.
+- Exact PR-head checks: Quality [49810867554 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49810867554); browser/Chromium [49810867565 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49810867565); external khPOS [49810867452 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49810867452); pinned upstream Rust comparison [49810867394 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49810867394). Quality included Python tests, generated-data verification, web checks, structural/lexical/consonant/segmentation parity, deterministic engine benchmarks and browser-tokenizer benchmark.
+- No Khmer phonological rule, vowel value, coda value, IPA gold or Ukrainian mapping was added. Full vowel-series × coda × nucleus × context coverage and profile adjudication remain PARTIAL.
