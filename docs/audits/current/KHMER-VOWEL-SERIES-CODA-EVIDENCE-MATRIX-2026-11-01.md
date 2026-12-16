@@ -427,3 +427,11 @@ PR [#616](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/61
 ## Kirby (2014) Table 4 — speaker-level /r/ realization types — 2026-12-16
 
 The /r/-loss evidence register now includes all 16 speaker-specific Table 4 counts for retained /r/ taps/trills, approximants, and voiced/voiceless fricatives. Totals are 350 voiced /r/, 53 voiceless /r/, 59 approximants, 57 voiced fricatives and 8 voiceless fricatives. The article's p.27 narrative states 7 voiceless fricatives; both the table-derived total and narrative value are retained as a source discrepancy. These counts are not a colloquial /r/-loss predictor or an IPA gold corpus. Runtime surface selection remains withheld.
+
+
+## 2026-12-16 — Kirby (2014) /r/ realization register merge verification
+
+- PR [#619](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/619) merged as `30add4cb127e32e11029b7e9cfd6fff3b03f3362`.
+- Exact-head Quality [49833906592 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49833906592) after rerunning the cancelled setup attempt. Post-merge main Quality [49835910438 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49835910438), browser smoke [49835910425 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49835910425), and Pages deployment [49835910408 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49835910408).
+- The source register preserves 16 speaker-specific realization rows and the source-internal count discrepancy (Table 4 sum 8 vs p.27 prose 7). This is not a speaker × lexeme × style /r/-loss predictor. No runtime rule, IPA gold, aspiration/phonation insertion, F0/vowel-quality rule or Ukrainian mapping was enabled.
+- The broader Khmer vowel-series × coda × positional-context matrix and predictive /r/-loss profile remain PARTIAL/TODO pending source-matched lexical coverage, audio/token adjudication and specialist review.
