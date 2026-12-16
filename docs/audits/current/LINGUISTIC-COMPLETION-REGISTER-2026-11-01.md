@@ -4120,3 +4120,13 @@ This is a status/provenance correction only. It does not resolve vowel-series ×
 - **DONE_VERIFIED (source discovery):** exact published 46-MB PDF URL recorded for Chem's Central Khmer dissertation; repository marks it Open Access.
 - **BLOCKED / PARTIAL (item-level extraction):** the thesis covers Phnom Penh/Central Khmer laboratory, spontaneous and news corpora, including /r/ lenition/loss, devoicing/breathy phonation, vowel reduction and weak-syllable reduction. Exact speaker/style rates, token counts and lexical locators have not yet been verified in a structured evidence register.
 - **RIGHTS BLOCK:** Open Access metadata is not a license grant for bulk corpus/audio reuse. Keep audio and annotations out of the repository until explicit terms and provenance are confirmed; do not infer item-level IPA.
+
+
+## Chem et al. (2023) SEALS 32 preliminary reduction abstract — 2026-12-17
+
+| Workstream | Status | Evidence / acceptance criterion |
+|---|---|---|
+| KHM-CHEM-SEALS32-ABSTRACT-001 | DONE_VERIFIED (abstract scope only) | SEALS 32 abstracts book p. 82: 20 laboratory/reading informants, two social-media influencers in casual speech, 3,995 words; qualitative function-word onset-trill and unstressed affixal-syllable reduction claims. Structured record and regression tests added. |
+| KHM-CHEM-SEALS32-RATES-001 | PARTIAL / EVIDENCE-LIMITED | Acceptance requires full paper/thesis extraction or underlying dataset: item- and speaker-specific /r/ rates, style-specific denominators, target wordlist, token annotations and acoustic locators. The abstract alone supplies none of these. |
+
+No /r/-deletion, syllable-deletion, IPA or Ukrainian runtime rule is authorized by this abstract.

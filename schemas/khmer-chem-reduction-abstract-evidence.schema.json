@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/blob/main/schemas/khmer-chem-reduction-abstract-evidence.schema.json",
+  "title": "Khmer preliminary Chem connected-speech reduction abstract evidence",
+  "type": "object",
+  "required": [
+    "schema",
+    "status",
+    "purpose",
+    "source",
+    "study_scope",
+    "findings",
+    "transcription_policy",
+    "runtime_policy",
+    "interpretation_limit"
+  ],
+  "properties": {
+    "schema": {
+      "const": "khmer-chem-reduction-abstract-evidence/v1"
+    },
+    "status": {
+      "const": "SOURCE_SCOPED_PRELIMINARY_ABSTRACT_ONLY"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "citation",
+        "year",
+        "venue",
+        "url",
+        "inspected_version",
+        "locators",
+        "rights"
+      ],
+      "properties": {
+        "source_id": {
+          "const": "chem-vatho-seals32-reduction-2023"
+        },
+        "citation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "year": {
+          "const": 2023
+        },
+        "venue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "inspected_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locators": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rights": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "study_scope": {
+      "type": "object",
+      "required": [
+        "laboratory_informants",
+        "casual_speech_influencers",
+        "word_tokens_compared",
+        "comparison_design",
+        "target_domains",
+        "reported_result"
+      ],
+      "properties": {
+        "laboratory_informants": {
+          "const": 20
+        },
+        "casual_speech_influencers": {
+          "const": 2
+        },
+        "word_tokens_compared": {
+          "const": 3995
+        },
+        "comparison_design": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_domains": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "reported_result": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "findings": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "transcription_policy": {
+      "type": "object",
+      "required": [
+        "source_notation_preserved",
+        "project_ipa_gold",
+        "ukrainian_adaptation",
+        "note"
+      ],
+      "properties": {
+        "source_notation_preserved": {
+          "const": true
+        },
+        "project_ipa_gold": {
+          "const": false
+        },
+        "ukrainian_adaptation": {
+          "const": false
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "runtime_policy": {
+      "type": "object",
+      "required": [
+        "automatic_r_deletion",
+        "automatic_syllable_deletion",
+        "automatic_ipa_or_ukrainian_output",
+        "allowed_use"
+      ],
+      "properties": {
+        "automatic_r_deletion": {
+          "const": false
+        },
+        "automatic_syllable_deletion": {
+          "const": false
+        },
+        "automatic_ipa_or_ukrainian_output": {
+          "const": false
+        },
+        "allowed_use": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "interpretation_limit": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

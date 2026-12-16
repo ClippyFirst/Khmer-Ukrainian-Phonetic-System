@@ -926,3 +926,11 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - The repository marks the item Open Access; this is not treated as a data-reuse license. `rights_status=OPEN_ACCESS_LABEL_LICENSE_UNVERIFIED`; no audio or corpus annotations are redistributed.
 - The abstract confirms Central Khmer/Phnom Penh and surrounding provinces, lab/spontaneous/news corpora, /r/ lenition/loss, devoicing/breathy phonation, vowel reduction, and weak-syllable reduction. Exact speaker/style /r/ rates, token counts and lexical locators remain unextracted; no item-level IPA is inferred.
 - This is the next high-value Khmer evidence task: page- and table-level extraction of /r/ variants and connected-speech reduction with speaker/style metadata, then rights review before any corpus data reuse.
+
+
+## Chem et al. (2023) SEALS 32 preliminary reduction abstract — 2026-12-17
+
+- Added a separate source record for the SEALS 32 abstract book, p. 82, by Vatho Chem, Martine Grice, T. Mark Ellison and Francesco Cangemi. This is a preliminary conference abstract and is distinct from the 2026 dissertation source profile.
+- The abstract compares canonical forms from a laboratory setting/reading task involving 20 informants with casual speech from two social-media influencers; it reports 3,995 words. Target domains include function-word consonant reduction (with trills in first and second syllable-onset positions) and unstressed-syllable reduction in infixed/prefixed words.
+- The abstract only says reduction was rampant across the compared styles. It does not provide numeric /r/ realization rates, item-level or speaker-level tables, style-specific token denominators, a complete wordlist, acoustic measurements or audio. The 20 informants and two influencers are not established as matched within-speaker participants.
+- Added a schema-backed evidence record and regression tests. This supports a preliminary style-sensitive research lead only; it does not replace Chem (2026) item-level extraction or Kirby (2014) speaker/item rates. No IPA gold, orthographic form, Ukrainian mapping or runtime rule is inferred. Reuse license is not stated in the inspected abstract book.

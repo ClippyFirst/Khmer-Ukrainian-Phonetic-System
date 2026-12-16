@@ -460,3 +460,10 @@ The full ISCA Archive paper, “Phonologization of Pitch in Phnom Penh and Stand
 - **Rights/output:** no explicit reuse license is stated in the paper; audio and raw measurements are not redistributed. Table 1's source phonetic forms are retained as source notation; no project IPA, Ukrainian adaptation or automatic tone assignment is created.
 
 This study strengthens the source evidence for onset × syllable-structure pitch interactions in PPK and distinguishes those patterns from SK. It does not complete the vowel × series × coda × positional-context matrix or validate a deterministic word-level pitch/tone output.
+
+
+## Chem et al. (2023) preliminary connected-speech reduction evidence
+
+The SEALS 32 abstract book (p. 82) reports a preliminary comparison of canonical laboratory/reading forms from 20 informants with casual speech from two social-media influencers, covering 3,995 words. It identifies function-word consonant reduction, including trills in first and second onset positions, and unstressed-syllable reduction in infixed/prefixed words. The abstract qualitatively calls both processes rampant.
+
+**Evidence boundary:** this is an abstract-only, unbalanced between-group comparison. The 3,995-word total is not divided by speaker, style, target or token; no /r/ rate, item list, acoustic measurement, speaker table, audio or reuse license is provided. It is a style-sensitive research lead, not a replacement for Kirby's source-located /r/ rates or the pending Chem (2026) thesis extraction. No runtime /r/-deletion or syllable-deletion rule follows.

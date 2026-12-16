@@ -1145,5 +1145,22 @@
     "status": "PRIMARY_PHONETIC_SOURCE_PROFILE_SPECIFIC",
     "license_status": "NOT_STATED_IN_INSPECTED_PAPER",
     "redistribution_status": "NO_AUDIO_OR_RAW_DATA_REDISTRIBUTION"
+  },
+  {
+    "id": "chem-vatho-seals32-reduction-2023",
+    "type": "conference_abstract",
+    "title": "Phonetic reduction in Central Khmer",
+    "authors": [
+      "Vatho Chem",
+      "Martine Grice",
+      "T. Mark Ellison",
+      "Francesco Cangemi"
+    ],
+    "year": 2023,
+    "venue": "32nd Annual Meeting of the Southeast Asian Linguistics Society (SEALS 32), Chiang Mai University, 16–18 May 2023, Abstracts Book, p. 82",
+    "url": "https://ah.lib.nccu.edu.tw/retrieve/262990/0516.pdf#page=82",
+    "scope": "Preliminary style comparison of canonical forms elicited in a laboratory setting and reading task from 20 informants against casual speech from two social-media influencers; 3,995 words. The abstract reports function-word consonant reduction, including trills in first and second syllable-onset positions, and reduction of unstressed syllables in infixed/prefixed words. Abstract-only evidence; no item-level or speaker-specific /r/ rates, token table, complete wordlist, audio or acoustic measurements are reported.",
+    "status": "PRELIMINARY_CONFERENCE_ABSTRACT",
+    "license_status": "NOT_STATED_IN_INSPECTED_ABSTRACT"
   }
 ]
