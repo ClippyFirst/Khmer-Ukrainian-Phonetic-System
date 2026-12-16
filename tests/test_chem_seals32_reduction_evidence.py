@@ -23,6 +23,8 @@ def test_chem_seals32_abstract_preserves_sample_and_style_scope():
 
     assert data["source"]["source_id"] == "chem-vatho-seals32-reduction-2023"
     assert data["source"]["source_id"] in sources
+    assert "printed p. 81 (PDF page 82)" in data["source"]["citation"]
+    assert "PDF page 82 (printed p. 81)" in data["source"]["locators"]["participants_and_style"]
     assert sources[data["source"]["source_id"]]["status"] == "PRELIMINARY_CONFERENCE_ABSTRACT"
     assert sources[data["source"]["source_id"]]["license_status"] == "NOT_STATED_IN_INSPECTED_ABSTRACT"
     assert data["study_scope"]["laboratory_informants"] == 20
