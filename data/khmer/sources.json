@@ -1090,7 +1090,11 @@
     "scope": "PhD thesis, University of Cologne; Central Khmer / Phnom Penh and surrounding provinces. Segmental, syllabic and word-level reduction across laboratory recordings, spontaneous speech and news broadcast corpus; /r/ lenition/loss, devoicing, breathy phonation, vowel reduction, weak first-syllable compression/deletion, and frequency-sensitive word-duration reduction.",
     "status": "PRIMARY_PHONETIC_SOURCE_PROFILE_SPECIFIC",
     "method": "Corpus-based acoustic and computational phonetic study; source page describes laboratory, spontaneous-speech and news-broadcast corpora, forced alignment, generalized additive models and classifiers.",
-    "limitations": "Page-level review of methods/results and item-level IPA locators remains required. Open-access availability is not a licence grant for bulk data reuse. Do not infer Standard Khmer universal rules from Central Khmer results or copy corpus annotations before rights review."
+    "limitations": "Full PDF is available at the recorded URL, but item-level extraction of speaker/style-specific /r/ rates, token counts and lexical locators remains incomplete. The abstract confirms Central Khmer/Phnom Penh and surrounding provinces, laboratory, spontaneous-speech and news-broadcast corpora, /r/ lenition/loss, devoicing, breathy phonation, vowel reduction and weak-syllable reduction. Open-access availability is not a licence grant for bulk data reuse; no item-level IPA values are inferred, and no corpus annotations or audio are redistributed.",
+    "full_text_url": "http://kups.ub.uni-koeln.de/81756/1/Vatho_Chem_Phonetic_reduction_in_Central_Khmer_Dissertation_KUPS.pdf",
+    "full_text_size_mb": 46,
+    "full_text_review_status": "AVAILABLE_PDF_ITEM_LEVEL_EXTRACTION_INCOMPLETE",
+    "rights_status": "OPEN_ACCESS_LABEL_LICENSE_UNVERIFIED"
   },
   {
     "id": "cldr-rbnf-km",
