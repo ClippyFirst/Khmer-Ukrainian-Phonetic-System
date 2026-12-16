@@ -4065,3 +4065,10 @@ This is a status/provenance correction only. It does not resolve vowel-series ×
 - **PARTIAL (phonological realization):** item rates and speaker rates establish strong heterogeneity, not a predictive rule. Ten item observations and sixteen speaker summaries are not a full lexical/token corpus. The existing profile-gated diagnostic continues to return alternatives with no selected surface IPA.
 - **Acceptance still required:** rights-cleared audio or independent lexical annotations; token-level profile/speaker/style/phrase-context evidence; qualified adjudication of retained, reduced and lost /r/ and co-varying VOT/F0/phonation/vowel cues. No automatic /r/ deletion, aspiration, breathiness, F0 or vowel change is enabled.
 - **DEFERRED / OUT OF SCOPE:** independent IPA gold/audio adjudication under the existing owner scope decision.
+
+
+## 2026-12-16 — Khmer Kirby Table 4 speaker realization counts
+
+- **DONE_VERIFIED (source extraction):** added 16 speaker-specific Table 4 rows for voiced/voiceless /r/, approximants and voiced/voiceless fricatives, with regression checks against the reported column totals.
+- **DONE_VERIFIED (source discrepancy preservation):** Table 4 sums to 8 potentially voiceless fricatives, while the p.27 prose says 7. Both values and the exact discrepancy are retained; no silent correction.
+- **PARTIAL:** these are retained-/r/ realization counts in the reading condition, not a token-level model of /r/-loss. Lexical, speaker, style and prosodic-context selection remains unresolved.
