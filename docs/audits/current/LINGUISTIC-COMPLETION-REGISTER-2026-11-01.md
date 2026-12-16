@@ -4057,3 +4057,11 @@ No language rule or data row was added by this reconciliation. Local tests were 
 The component scanner already marked multiple un-subscripted bases as `EVIDENCE_LIMITED`, but parser and engine outputs could still report `ESTABLISHED_STRUCTURE` or generic `NOT_ESTABLISHED`. PR #611 aligns the component scanner, syllable parser, aggregate analysis, Python rule engine and browser JS engine. It also makes aggregate confidence reflect the effective per-syllable confidence. Regression examples cover `សង្គ្រាម` and `ផ្ឯម`; Python↔JavaScript structural parity passes. Merge SHA `197bf0b79202e493307ea708d905d104dc51c6f4`. Quality 49810867554, Chromium browser 49810867565, external khPOS 49810867452 and pinned Rust comparison 49810867394 all passed.
 
 This is a status/provenance correction only. It does not resolve vowel-series × coda × nucleus × context gaps or add pronunciation/IPA mappings. Khmer phonological coverage remains PARTIAL.
+
+
+## 2026-12-16 — bounded Khmer colloquial /r/-loss evidence register
+
+- **DONE_VERIFIED (source-evidence engineering):** added `data/khmer/r-loss-evidence.json` with Kirby (2014) item-level and speaker-level /r/-realization rates, study scope, retained-/r/ phonetic realization counts, acoustic findings and an explicit no-promotion policy. Added strict schema and regression tests.
+- **PARTIAL (phonological realization):** item rates and speaker rates establish strong heterogeneity, not a predictive rule. Ten item observations and sixteen speaker summaries are not a full lexical/token corpus. The existing profile-gated diagnostic continues to return alternatives with no selected surface IPA.
+- **Acceptance still required:** rights-cleared audio or independent lexical annotations; token-level profile/speaker/style/phrase-context evidence; qualified adjudication of retained, reduced and lost /r/ and co-varying VOT/F0/phonation/vowel cues. No automatic /r/ deletion, aspiration, breathiness, F0 or vowel change is enabled.
+- **DEFERRED / OUT OF SCOPE:** independent IPA gold/audio adjudication under the existing owner scope decision.
