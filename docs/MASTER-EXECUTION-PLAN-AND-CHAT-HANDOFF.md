@@ -838,3 +838,12 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - Exact merged-main Quality checks run 49736671348 SUCCESS; pinned upstream Rust comparison 49736671372 SUCCESS; external khPOS benchmark 49736671439 SUCCESS; browser smoke 49736671390 SUCCESS; Pages deployment 49736671416 SUCCESS.
 - Test evidence from the quality job: 597 pytest tests + 70 subtests passed; shared register-shifter/COENG-register browser contract passed. The /r/-loss helper remains a profile-scoped candidate diagnostic, not a surface transcription rule.
 - Final main SHA for this continuation: 14aa7c68714b7fd32cd8fe67d11c302997342df5. No open PRs remain in this repository.
+
+
+## Exact-current-main reconciliation — 2026-12-16
+
+- Repository default branch was re-read after the PR #608 closeout. Current `main` is `583ad9183de47cb1b2ac9285986ec7cf8d7e92e9` (PR #609 documentation-only exact-main verification); the earlier `14aa7c68714b7fd32cd8fe67d11c302997342df5` remains the implementation merge for PR #608, not the current branch head.
+- Exact current-main push workflows: Quality [49737902071 SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49737902071), browser smoke [49737901953 SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49737901953), Pages deployment [49737902002 SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49737902002). The exact-main Quality result is consistent with the recorded 597 pytest tests + 70 subtests; browser smoke passed.
+- This reconciles the handoff SHA only; no phonological rule, lexical record, IPA value, or runtime output was changed. The #608 profile-scoped /r/-loss candidate remains diagnostic and must not select/delete a surface /r/.
+- Remaining linguistic work: source-attested dependent-vowel × series surface values, coda × nucleus × syllable-context interactions, multisubscript/minor-syllable cases, and token/speaker/style-specific /r/-loss evidence. Keep unestablished cells unresolved. Independent IPA gold/audio adjudication remains DEFERRED / OUT OF SCOPE under the recorded owner decision.
+- No open PRs were reported at the current-main inspection. This connector-only session did not provide a local checkout; no local shell/test result is claimed.
