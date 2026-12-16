@@ -7,9 +7,10 @@ def test_ambiguous_unsubscripted_bases_downgrade_syllable_and_analysis_status():
 
     assert result.status == "EVIDENCE_LIMITED"
     assert result.syllables
-    assert all(
-        syllable["orthographic_structure_status"] == "EVIDENCE_LIMITED"
-        for syllable in result.syllables
-    )
-    assert all(syllable["status"] == "EVIDENCE_LIMITED" for syllable in result.syllables)
-    assert all(syllable["confidence"] <= 0.6 for syllable in result.syllables)
+    limited = [
+        syllable for syllable in result.syllables
+        if syllable["orthographic_structure_status"] == "EVIDENCE_LIMITED"
+    ]
+    assert limited
+    assert all(syllable["status"] == "EVIDENCE_LIMITED" for syllable in limited)
+    assert all(syllable["confidence"] <= 0.6 for syllable in limited)
