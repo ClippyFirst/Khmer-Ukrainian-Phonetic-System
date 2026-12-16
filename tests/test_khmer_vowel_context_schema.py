@@ -112,7 +112,7 @@ def test_reahmuk_lexical_examples_keep_custom_transcription_out_of_ipa():
     examples = register["lexical_coda_examples"]
     ids = [item["id"] for item in examples]
 
-    assert len(examples) == 20
+    assert len(examples) == 22
     assert len(ids) == len(set(ids))
     by_form = {item["orthography"]: item for item in examples}
     assert by_form["សេះ"]["source_phonological_transcription"] == "/seh/"
@@ -128,16 +128,21 @@ def test_reahmuk_lexical_examples_keep_custom_transcription_out_of_ipa():
         assert item["source_id"] in source_ids
         if item["source_id"] == "huffman1970":
             assert "not IPA" in item["transcription_system"]
+        elif item["source_id"] == "r12a-block-notes":
+            assert "not independently normalized to IPA" in item["transcription_system"]
         else:
-            assert item["source_id"] == "r12a-block-notes"
+            assert item["source_id"] == "chem2020"
             assert "not independently normalized to IPA" in item["transcription_system"]
         assert item["ipa"] is None
         assert item["ukrainian_adaptation"] is None
         assert item["ukrainian_status"] == "NOT_ESTABLISHED"
         if item["source_id"] == "huffman1970":
             assert "Standard Cambodian" in item["profile_scope"]
-        else:
+        elif item["source_id"] == "r12a-block-notes":
             assert "not established as contemporary Phnom Penh" in item["profile_scope"]
+        else:
+            assert item["source_id"] == "chem2020"
+            assert "Selected Phnom Penh speakers" in item["profile_scope"]
         assert item["limitations"]
 
 
