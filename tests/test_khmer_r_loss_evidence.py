@@ -22,7 +22,7 @@ def test_kirby_r_loss_register_preserves_item_and_speaker_variation():
     assert any(x["colloquial_r_realization"] == 0 for x in data["speaker_rates"])
     assert any(x["colloquial_r_realization"] > 0.9 for x in data["speaker_rates"])
     assert any(x["colloquial_r_realization"] > 0.5 for x in data["item_rates"])
-    assert "speaker and lexical-item variation" in data["study_scope"]["generalization_limit"]
+    assert "speaker and lexical-item variation" in data["study_scope"]["generalization_limit"].lower()
 
 
 def test_kirby_r_loss_evidence_never_promotes_a_surface_rule():
