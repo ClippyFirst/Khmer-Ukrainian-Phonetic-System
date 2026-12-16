@@ -35,3 +35,27 @@ def test_kirby_r_loss_evidence_never_promotes_a_surface_rule():
     assert policy["ukrainian_mapping"] is False
     assert data["status"] == "SOURCE_SCOPED_EVIDENCE_NOT_RUNTIME_RULE"
     assert all("speaker" not in row for row in data["item_rates"])
+
+
+def test_kirby_table_four_preserves_speaker_specific_r_realization_types_and_source_discrepancy():
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    rows = data["speaker_realization_counts"]
+    assert len(rows) == 16
+    assert {row["speaker"] for row in rows} == {row["speaker"] for row in data["speaker_rates"]}
+    totals = {
+        key: sum(row[key] for row in rows)
+        for key in ("voiced_r", "voiceless_r", "approximant", "voiced_fricative", "voiceless_fricative")
+    }
+    assert totals == {
+        "voiced_r": 350,
+        "voiceless_r": 53,
+        "approximant": 59,
+        "voiced_fricative": 57,
+        "voiceless_fricative": 8,
+    }
+    summary = data["realization_summary"]
+    assert summary["voiced_fricatives"] == 57
+    assert summary["speaker_table_voiceless_fricatives"] == 8
+    assert summary["narrative_voiceless_fricatives"] == 7
+    assert "Table 4" in summary["voiceless_fricative_discrepancy_note"]
+    assert "p.27" in summary["voiceless_fricative_discrepancy_note"]
