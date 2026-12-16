@@ -60,3 +60,14 @@ def test_mam2024_keeps_source_notation_and_model_classification_out_of_ipa_gold(
     assert data["runtime_policy"]["automatic_ipa_or_ukrainian_output"] is False
     assert data["license"]["status"] == "NOT_STATED"
     assert "model classification" in data["model_evaluation"]["prediction_interpretation"].lower()
+
+
+def test_chem2026_dissertation_fulltext_pointer_does_not_imply_reuse_license():
+    sources = {item["id"]: item for item in json.loads(SOURCES.read_text(encoding="utf-8"))}
+    chem = sources["chem-vatho-2026-central-khmer-reduction"]
+
+    assert chem["full_text_url"] == "http://kups.ub.uni-koeln.de/81756/1/Vatho_Chem_Phonetic_reduction_in_Central_Khmer_Dissertation_KUPS.pdf"
+    assert chem["full_text_size_mb"] == 46
+    assert chem["full_text_review_status"] == "AVAILABLE_PDF_ITEM_LEVEL_EXTRACTION_INCOMPLETE"
+    assert chem["rights_status"] == "OPEN_ACCESS_LABEL_LICENSE_UNVERIFIED"
+    assert "no item-level IPA values are inferred" in chem["limitations"].lower()
