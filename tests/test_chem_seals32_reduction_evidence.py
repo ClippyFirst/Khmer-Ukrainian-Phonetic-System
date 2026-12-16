@@ -19,10 +19,12 @@ def load_register():
 
 def test_chem_seals32_abstract_preserves_sample_and_style_scope():
     data = load_register()
-    sources = {item["id"] for item in json.loads(SOURCES.read_text(encoding="utf-8"))}
+    sources = {item["id"]: item for item in json.loads(SOURCES.read_text(encoding="utf-8"))}
 
     assert data["source"]["source_id"] == "chem-vatho-seals32-reduction-2023"
     assert data["source"]["source_id"] in sources
+    assert sources[data["source"]["source_id"]]["status"] == "PRELIMINARY_CONFERENCE_ABSTRACT"
+    assert sources[data["source"]["source_id"]]["license_status"] == "NOT_STATED_IN_INSPECTED_ABSTRACT"
     assert data["study_scope"]["laboratory_informants"] == 20
     assert data["study_scope"]["casual_speech_influencers"] == 2
     assert data["study_scope"]["word_tokens_compared"] == 3995
