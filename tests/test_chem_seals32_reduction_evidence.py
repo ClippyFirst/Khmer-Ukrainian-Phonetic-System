@@ -29,7 +29,8 @@ def test_chem_seals32_abstract_preserves_sample_and_style_scope():
     assert sources[data["source"]["source_id"]]["license_status"] == "NOT_STATED_IN_INSPECTED_ABSTRACT"
     assert data["study_scope"]["laboratory_informants"] == 20
     assert data["study_scope"]["casual_speech_influencers"] == 2
-    assert data["study_scope"]["word_tokens_compared"] == 3995
+    assert data["study_scope"]["words_reported"] == 3995
+    assert "word_tokens_compared" not in data["study_scope"]
     assert "laboratory" in data["study_scope"]["comparison_design"]
     assert "casual" in data["study_scope"]["comparison_design"]
 

@@ -80,7 +80,7 @@
       "required": [
         "laboratory_informants",
         "casual_speech_influencers",
-        "word_tokens_compared",
+        "words_reported",
         "comparison_design",
         "target_domains",
         "reported_result"
@@ -92,7 +92,7 @@
         "casual_speech_influencers": {
           "const": 2
         },
-        "word_tokens_compared": {
+        "words_reported": {
           "const": 3995
         },
         "comparison_design": {
