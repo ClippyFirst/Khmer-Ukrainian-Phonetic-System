@@ -4065,3 +4065,9 @@ This is a status/provenance correction only. It does not resolve vowel-series ×
 - **PARTIAL (phonological realization):** item rates and speaker rates establish strong heterogeneity, not a predictive rule. Ten item observations and sixteen speaker summaries are not a full lexical/token corpus. The existing profile-gated diagnostic continues to return alternatives with no selected surface IPA.
 - **Acceptance still required:** rights-cleared audio or independent lexical annotations; token-level profile/speaker/style/phrase-context evidence; qualified adjudication of retained, reduced and lost /r/ and co-varying VOT/F0/phonation/vowel cues. No automatic /r/ deletion, aspiration, breathiness, F0 or vowel change is enabled.
 - **DEFERRED / OUT OF SCOPE:** independent IPA gold/audio adjudication under the existing owner scope decision.
+
+## 2026-12-16 — Chem (2020) closed-vowel/coda evidence
+
+- **DONE_VERIFIED (bounded evidence-register engineering after CI):** added `PPH-CTX-014` and two source-located lexical examples from Chem (2020), with CC BY 4.0 attribution, source notation preserved, schema and generated-report parity.
+- **PARTIAL:** these examples document /i/ before /ʔ/ and /ɔ/ before /n/ in selected Phnom Penh forms and support a source-level coda effect on vowel quality/length. They do not fill the full series × vowel × coda × position cross-product; the four-speaker selected sample and formal frame-sentence design limit generalization.
+- `ipa` and Ukrainian adaptation remain null. No runtime vowel/coda rule or accuracy claim is added. Full Khmer contextual phonology remains PARTIAL.
