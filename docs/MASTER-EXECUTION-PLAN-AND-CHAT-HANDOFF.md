@@ -867,3 +867,12 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - This closes only the evidence-register engineering task. The diagnostic remains profile-gated and surface-IPA-null. No runtime deletion, aspiration, breathiness, F0 or vowel-quality rule; no gold labels or Ukrainian mapping.
 - Local test execution is unavailable in this connector-only session. Exact-head hosted CI is required before merge.
 - Remaining: full Khmer vowel × series × coda × syllable-context matrix; token-level /r/-loss realization and speaker/style/lexeme adjudication; independent IPA gold remains DEFERRED / OUT OF SCOPE.
+
+
+## Continuation — Khmer Kirby Table 4 speaker realization counts (2026-12-16)
+
+- Base: `624ec88f1c00fecc3734a6a9254c35c68989765f`; branch: `research/khmer-kirby-speaker-realization-types-2026-12-16`.
+- Expanded `data/khmer/r-loss-evidence.json` with the 16-speaker Table 4 breakdown: voiced/voiceless /r/, approximants, voiced fricatives and voiceless fricatives. Updated schema and regression tests.
+- Preserved a source discrepancy: Table 4 totals 8 potentially voiceless fricatives; prose p.27 reports 7. Both are represented explicitly with no silent correction.
+- This is evidence-only. No /r/-loss runtime rule, surface IPA, IPA gold or Ukrainian mapping is enabled. Full lexical/speaker/style/prosody-conditioned /r/ selection remains PARTIAL.
+- Local tests not run in this connector-only environment; exact-head hosted CI required.
