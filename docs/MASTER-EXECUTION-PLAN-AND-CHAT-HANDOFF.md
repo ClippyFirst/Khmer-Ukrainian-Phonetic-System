@@ -880,3 +880,9 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - PR [#616](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/616) merged by squash as `f85ae5d3ccd2a6e4819e4c1558c27d01e8f44c96`.
 - Exact PR-head Quality [49824083669 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49824083669) and browser smoke [49824083695 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49824083695). The run included 602 Python tests + 70 subtests; generated coverage report parity, Python/JS structural and lexical parity, benchmarks, production build and Chromium visible-results checks all passed.
 - The new context dimension and two lexical source transcriptions are DONE_VERIFIED as evidence engineering only. Full vowel × series × coda × syllable-position coverage remains PARTIAL; no runtime IPA or Ukrainian mapping changed.
+
+## Kirby (2014) Table 4 — speaker-level retained-/r/ realization counts — 2026-12-16
+
+- Added all 16 speaker rows from Table 4 to `data/khmer/r-loss-evidence.json`: voiced/voiceless /r/ taps or trills, approximants, voiced fricatives and voiceless fricatives. Schema and tests verify speaker alignment and column totals.
+- Table 4 totals: 350 voiced /r/, 53 voiceless /r/, 59 approximants, 57 voiced fricatives and 8 voiceless fricatives. The paper's prose on p.27 reports 7 voiceless fricatives; the register preserves both counts and explicitly marks the discrepancy rather than silently correcting it.
+- This extends the reading-condition retained-/r/ realization breakdown only. It does not provide colloquial token-level /r/-loss rates by speaker × lexical item × style, and it does not enable a runtime selector, IPA gold or Ukrainian mapping.
