@@ -902,3 +902,11 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - Mam, Burroni & Maspong (2024), PACLIC 37, pp.1243–1250, reports five speakers of Phnom Penh variety (two Phnom Penh, three Takhmao). The per-speaker model classifies front-vowel velar nasal coda tokens as palatal at 53%, 53%, 93%, 98%, 67%; two categorical, three gradient.
 - Only velar nasal /N/ is experimentally tested; /k/ is discussed in the introduction but not tested. These are speaker-specific model predictions, not IPA annotations, and no source lexical forms or Ukrainian adaptations are inferred.
 - The paper states no explicit reuse license; audio and model artifacts are not redistributed. Runtime coda palatalization remains disabled; vowel × series × coda × position remains PARTIAL.
+
+
+## Khmer PPK/SK pitch study evidence — 2026-12-16
+
+- Added source `mam2025-ppk-tonogenesis` and schema-validated `data/khmer/tonogenesis-pitch-evidence.json`; included in PR [#623](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/623).
+- Mam, Pittayaporn & Maspong (2025), TAI, pp.139–143, compares 50 cluster/disyllabic words across PPK and SK, five native speakers from the greater Phnom Penh area, three repetitions per word/variety. The lower PPK pitch group includes `r>h` forms and voiced/nasal onsets in disyllables; voiceless disyllables pattern higher.
+- F0 was measured only on the stressed final rime. The authors suggest possible high/low pitch phonologization, but there is no perceptual validation, and the stressed disyllabic `r>h` sample uses a single [r] onset rather than a Cr cluster. No lexical tone inventory, IPA gold or word-level output is inferred.
+- Explicit reuse license was not identified; no audio/raw measurements redistributed. Runtime pitch assignment remains disabled; Khmer vowel × series × coda × position remains PARTIAL.
