@@ -4038,3 +4038,15 @@ Current canonical registry counts: **14 case records**, **13 context dimensions*
 ## Post-merge verification — 2026-12-16
 
 PR #608 and merged main 14aa7c68714b7fd32cd8fe67d11c302997342df5 passed exact-head and exact-main quality, browser, upstream Rust comparison, khPOS benchmark and Pages deployment checks. Quality tests: 597 passed + 70 subtests; shared browser register/COENG contract passed. This validates the diagnostic/profile guard and repository consistency, not independent Khmer pronunciation accuracy. Full vowel × register × coda × syllable-context coverage and surface /r/-loss realization remain partial/evidence-limited.
+
+
+## Exact-current-main reconciliation — 2026-12-16
+
+| Item | Status | Evidence / boundary |
+|---|---|---|
+| Current-main engineering verification | DONE_VERIFIED | `main` `583ad9183de47cb1b2ac9285986ec7cf8d7e92e9`; Quality run [49737902071](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49737902071), browser [49737901953](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49737901953), Pages [49737902002](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49737902002) all SUCCESS. Engineering consistency only; not pronunciation accuracy. |
+| Full dependent-vowel × series × coda × syllable-context realization | PARTIAL / evidence-limited | Existing source register and resolver remain useful; unestablished surface values and coda interactions stay withheld. |
+| Colloquial /r/-loss surface selection | TODO / profile-evidence-limited | Diagnostic candidate is profile-gated; selecting a variant requires token/speaker/style-specific labels and co-varying acoustic evidence. |
+| Independent IPA gold/audio adjudication | DEFERRED / OUT OF SCOPE | Preserve the explicit scope decision; do not relabel as an engineering blocker or fabricate gold. |
+
+No language rule or data row was added by this reconciliation. Local tests were not run in the connector-only environment.
