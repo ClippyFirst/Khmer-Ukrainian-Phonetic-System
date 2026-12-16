@@ -58,4 +58,4 @@ def test_mam2024_keeps_source_notation_and_model_classification_out_of_ipa_gold(
     assert data["runtime_policy"]["automatic_coda_palatalization"] is False
     assert data["runtime_policy"]["automatic_ipa_or_ukrainian_output"] is False
     assert data["license"]["status"] == "NOT_STATED"
-    assert "model classification" in data["interpretation_limit"].lower()
+    assert "model classifications" in data["interpretation_limit"].lower()
