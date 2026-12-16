@@ -128,8 +128,10 @@ def test_reahmuk_lexical_examples_keep_custom_transcription_out_of_ipa():
         assert item["source_id"] in source_ids
         if item["source_id"] == "huffman1970":
             assert "not IPA" in item["transcription_system"]
+        elif item["source_id"] == "r12a-block-notes":
+            assert "not independently normalized to IPA" in item["transcription_system"]
         else:
-            assert item["source_id"] == "r12a-block-notes"
+            assert item["source_id"] == "chem2020"
             assert "not independently normalized to IPA" in item["transcription_system"]
         assert item["ipa"] is None
         assert item["ukrainian_adaptation"] is None
