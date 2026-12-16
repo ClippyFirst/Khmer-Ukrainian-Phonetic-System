@@ -1,0 +1,143 @@
+{
+  "schema": "khmer-tonogenesis-pitch-evidence/v1",
+  "status": "SOURCE_SCOPED_PITCH_EVIDENCE_NOT_LEXICAL_TONE_GOLD",
+  "purpose": "Preserve the acoustic comparison of Phnom Penh Khmer (PPK) and Standard Khmer (SK) pitch by onset category and cluster versus disyllabic structure. This is a source-scoped experimental result about possible phonologization, not a lexicon or a project tone inventory.",
+  "source": {
+    "source_id": "mam2025-ppk-tonogenesis",
+    "citation": "Sothornin Mam, Pittayawat Pittayaporn & Sireemas Maspong (2025), “Phonologization of Pitch in Phnom Penh and Standard Khmer for Cluster and Disyllabic Words,” Proceedings of the Third International Conference on Tone and Intonation, pp. 139–143.",
+    "doi": "10.21437/TAI.2025-29",
+    "url": "https://www.isca-archive.org/tai_2025/mam25_tai.html",
+    "inspected_version": "Full ISCA Archive PDF; inspected methods, Tables 1 and Figures 1–5, results and discussion.",
+    "locators": {
+      "abstract": "PDF p.1",
+      "wordlist_and_participants": "§2.1, PDF p.2",
+      "f0_extraction_and_processing": "§2.2, PDF p.2",
+      "statistical_model": "§2.3, PDF p.2",
+      "results": "§§3.1–3.2.3, PDF pp.2–3",
+      "discussion": "§4, PDF pp.3–4",
+      "wordlist_examples": "Table 1, PDF p.2"
+    },
+    "rights": "The inspected paper does not state an explicit reuse license. Only bibliographic metadata and factual summaries are recorded; recordings, raw measurements and substantial text are not redistributed."
+  },
+  "study_scope": {
+    "participants": 5,
+    "sex_counts": {
+      "male": 2,
+      "female": 3
+    },
+    "age_range_years": "20–25",
+    "locality_profile": "Participants lived in Phnom Penh and surrounding areas including Ta Khmau; all were born, raised and completed twelve years of education in the greater Phnom Penh area.",
+    "native_language": "Khmer",
+    "proficiency": "Participants were proficient in both Standard Khmer (SK) and Phnom Penh Khmer (PPK), and were aware of the two forms.",
+    "target_words": 50,
+    "repetitions_per_word_per_variety": 3,
+    "varieties": [
+      "PPK",
+      "SK"
+    ],
+    "onset_types": [
+      "r>h",
+      "voiced",
+      "voiceless",
+      "nasal"
+    ],
+    "syllable_structures": [
+      "cluster",
+      "disyllable"
+    ],
+    "recording_sample_rate_hz": 44100,
+    "stimulus_presentation": "All stimuli were presented in Khmer orthography in a frame sentence. Target words were elicited in both varieties; participants began with PPK and immediately proceeded to SK.",
+    "recording_order": "PPK task first, then SK task; three repetitions per target word."
+  },
+  "f0_analysis": {
+    "analysis_window": "Final rime of the stressed syllable, including the vowel and any sonorant coda.",
+    "extraction_tool": "CREPE",
+    "sampling_interval_ms": 1,
+    "confidence_threshold_percent": 70,
+    "outlier_rule": "F0 points with confidence below 70% were excluded; values more than three standard deviations from the mean were removed grouped by speaker, variety and syllable type.",
+    "time_warp_points": 51,
+    "filter": "Median filter, kernel size five, after linear interpolation to 51 equidistant time points.",
+    "normalization": "F0 values were z-score normalized by speaker."
+  },
+  "reported_effects": {
+    "fpca_pc1_variance_percent": 81,
+    "fpca_pc2_additional_variance_percent": 14,
+    "cluster_vs_disyllable_pc1_mean_difference": 5.75,
+    "ppk_syllable_interaction_increment": 1.56,
+    "ppk_voiceless_vs_voiced_disyllable_pc1_mean_difference": 9.51,
+    "sk_voiceless_vs_voiced_disyllable_pc1_mean_difference": 3.83,
+    "ppk_voiceless_vs_nasal_pc1_mean_difference": 5.15,
+    "ppk_voiced_vs_nasal_is_significant": false,
+    "r_to_h_cluster_vs_disyllable_is_significant": false,
+    "interpretation_notes": "PC1 represents pitch height; PC1 and PC2 explain 81% and an additional 14% of trajectory variance. In PPK, the lower-pitch group includes r>h onsets in both structures and voiced/nasal onsets in disyllables; voiceless disyllables are higher. The authors interpret the pattern as possible phonologization into a high/low distinction. The effect of voiced vs nasal onsets is neutralized in PPK, and the r>h cluster/disyllable difference is not significant."
+  },
+  "wordlist_examples": [
+    {
+      "onset_type": "r>h",
+      "structure": "cluster",
+      "sk_form": "[krɔːn]",
+      "ppk_form": "[kʰoːŋ]",
+      "gloss": "to braid"
+    },
+    {
+      "onset_type": "r>h",
+      "structure": "disyllable",
+      "sk_form": "[ʔɓɔŋ.krɔːn]",
+      "ppk_form": "[ŋ̩kʰoːŋ]",
+      "gloss": "weaver ant"
+    },
+    {
+      "onset_type": "voiced",
+      "structure": "cluster",
+      "sk_form": "[tbouŋ]",
+      "ppk_form": "[tbouŋ]",
+      "gloss": "south"
+    },
+    {
+      "onset_type": "voiced",
+      "structure": "disyllable",
+      "sk_form": "[ɗɔm.bouŋ]",
+      "ppk_form": "[tʔbouŋ]",
+      "gloss": "first"
+    },
+    {
+      "onset_type": "voiceless",
+      "structure": "cluster",
+      "sk_form": "[pkaː]",
+      "ppk_form": "[pkaː]",
+      "gloss": "flower"
+    },
+    {
+      "onset_type": "voiceless",
+      "structure": "disyllable",
+      "sk_form": "[prɔ.kaː]",
+      "ppk_form": "[pʔkaː]",
+      "gloss": "type"
+    },
+    {
+      "onset_type": "nasal",
+      "structure": "cluster",
+      "sk_form": "[cniəŋ]",
+      "ppk_form": "[cniəŋ]",
+      "gloss": "scoop net"
+    },
+    {
+      "onset_type": "nasal",
+      "structure": "disyllable",
+      "sk_form": "[cum.niəŋ]",
+      "ppk_form": "[cʔniəŋ]",
+      "gloss": "guardian"
+    }
+  ],
+  "interpretation": "The paper reports an enlarged PPK pitch separation: the lower group comprises r>h forms and voiced/nasal onsets in disyllables, while voiceless disyllables pattern higher. The authors suggest pitch may have phonologized into a high/low distinction, but they explicitly identify the need for more words and further work on the segmental relation between the syllable structures. The r>h onset in the stressed disyllabic items is a single onset [r], not a complex Cr cluster; perception of the pitch cue is not tested. This is a possible phonologization analysis, not proof of a completed lexical tone inventory.",
+  "runtime_policy": {
+    "automatic_pitch_tone_assignment": false,
+    "project_ipa_gold": false,
+    "ukrainian_mapping": false,
+    "allowed_use": "Source-scoped acoustic research evidence for PPK/SK comparison, onset × syllable-structure interactions and study design. Do not infer a lexical tone for an arbitrary word, select an /r/ variant, or generalize beyond the tested wordlist and speaker profile."
+  },
+  "license": {
+    "status": "NOT_STATED_IN_PAPER",
+    "audio_redistribution": "NOT_REDISTRIBUTED"
+  }
+}
