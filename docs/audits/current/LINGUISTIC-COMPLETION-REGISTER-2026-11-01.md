@@ -4071,3 +4071,9 @@ This is a status/provenance correction only. It does not resolve vowel-series ×
 - **DONE_VERIFIED (bounded evidence-register engineering after CI):** added `PPH-CTX-014` and two source-located lexical examples from Chem (2020), with CC BY 4.0 attribution, source notation preserved, schema and generated-report parity.
 - **PARTIAL:** these examples document /i/ before /ʔ/ and /ɔ/ before /n/ in selected Phnom Penh forms and support a source-level coda effect on vowel quality/length. They do not fill the full series × vowel × coda × position cross-product; the four-speaker selected sample and formal frame-sentence design limit generalization.
 - `ipa` and Ukrainian adaptation remain null. No runtime vowel/coda rule or accuracy claim is added. Full Khmer contextual phonology remains PARTIAL.
+
+## 2026-12-16 — Chem (2020) Khmer coda evidence merge verification
+
+- **DONE_VERIFIED:** PR #616 merged as `f85ae5d3ccd2a6e4819e4c1558c27d01e8f44c96`; exact-head Quality [49824083669 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49824083669) and browser smoke [49824083695 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49824083695). 602 Python tests + 70 subtests, generated-report parity and Chromium checks passed.
+- **PARTIAL:** the two source-attested examples /i/ before /ʔ/ and /ɔ/ before /n/ do not complete the series × vowel × coda × position matrix. The source's selected four-speaker formal-reading sample and author transcription limitations remain explicit.
+- No project IPA gold, runtime vowel rule or Ukrainian mapping was added.
