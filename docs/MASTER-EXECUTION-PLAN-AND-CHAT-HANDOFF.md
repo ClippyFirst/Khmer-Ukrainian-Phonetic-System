@@ -911,3 +911,10 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - **Mam et al. (2025):** 50 cluster/disyllabic words across PPK/SK, five greater-Phnom-Penh speakers. Lower PPK pitch group includes `r>h` forms and voiced/nasal onsets in disyllables; voiceless disyllables pattern higher. Authors suggest possible phonologization but do not provide perception validation.
 - Both registers preserve source notation and aggregate findings only; no project IPA, lexical tone assignment, Ukrainian mapping or runtime rule is enabled. Neither source states an explicit reuse license; no audio/raw measurements redistributed.
 - Full vowel × series × coda × position remains PARTIAL; independent IPA gold remains DEFERRED.
+
+
+## Hosted verification closeout — 2026-12-16
+
+- Current `main` after documentation PR #622: `39581fcf5c7812037f5571f208e8a3d334fa8a8a`; Quality [49904047848 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49904047848), browser smoke [49904047829 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49904047829), Pages [49904047841 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49904047841).
+- Evidence PR [#624](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/624), head `509f4a6dea741241bf3d7b3a1f63c03051926ad6`: Quality [49905477065 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49905477065), **609 passed + 70 subtests**; browser smoke [49905476975 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49905476975), **52 passed**.
+- Earlier un-reconciled PR #623 was closed as superseded by #624; its branch was preserved. PR #624 is open and mergeable; no merge was performed.
