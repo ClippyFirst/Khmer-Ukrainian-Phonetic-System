@@ -439,7 +439,7 @@ The /r/-loss evidence register now includes all 16 speaker-specific Table 4 coun
 
 ## Mam, Burroni & Maspong (2024) — speaker-variable velar nasal coda palatalization
 
-The full ACL Anthology paper, “Towards a token-by-token whole-spectrum approach to sound change using deep learning: A case study of Khmer coda palatalization,” *Proceedings of PACLIC 37*, pp.1243–1250, is now recorded in `data/khmer/coda-palatalization-evidence.json` and `data/khmer/sources.json` (source ID `mam2024-coda-palatalization`).
+The full ACL Anthology paper, “Towards a token-by-token whole-spectrum approach to sound change using deep learning: A case study of Khmer coda palatalization,” *Proceedings of the 38th Pacific Asia Conference on Language, Information and Computation*, pp.1243–1250, is now recorded in `data/khmer/coda-palatalization-evidence.json` and `data/khmer/sources.json` (source ID `mam2024-coda-palatalization`).
 
 - **Speakers:** five native Khmer speakers, all described as speaking the Phnom Penh variety; two from Phnom Penh and three from Takhmao; two men and three women, ages 20–30 (mean 23.8, SD 3.83); all literate in Standard Khmer.
 - **Design:** per-speaker baseline of 16 words contrasting true velar /N/ and palatal /ñ/ after four non-front vowels, each repeated 20 times (320 tokens per speaker); target set of 10 velar-nasal words after five front vowels, each repeated 10 times (100 tokens per speaker). Read in a carrier sentence; 44.1-kHz recordings; nasal-final segmentation manually corrected by a phonetically trained native Khmer speaker. The palatalized targets were prompted with both pictures and orthography; the authors report no difference between prompt types.
@@ -451,7 +451,7 @@ The full ACL Anthology paper, “Towards a token-by-token whole-spectrum approac
 
 ## Mam, Pittayaporn & Maspong (2025) — PPK/SK pitch by onset and syllable structure
 
-The full ISCA Archive paper, “Phonologization of Pitch in Phnom Penh and Standard Khmer for Cluster and Disyllabic Words,” *Proceedings of the Third International Conference on Tone and Intonation*, pp.139–143, DOI [10.21437/TAI-2025-29](https://doi.org/10.21437/TAI-2025-29), is now registered in `data/khmer/tonogenesis-pitch-evidence.json` and `data/khmer/sources.json` (source ID `mam2025-ppk-tonogenesis`).
+The full ISCA Archive paper, “Phonologization of Pitch in Phnom Penh and Standard Khmer for Cluster and Disyllabic Words,” *Proceedings of the Third International Conference on Tone and Intonation*, pp.139–143, DOI [10.21437/TAI.2025-29](https://doi.org/10.21437/TAI.2025-29), is now registered in `data/khmer/tonogenesis-pitch-evidence.json` and `data/khmer/sources.json` (source ID `mam2025-ppk-tonogenesis`).
 
 - **Design:** 50 target words, four onset categories (`r>h`, voiced, voiceless, nasal), cluster and disyllabic structures; five native Khmer speakers (two men, three women), ages 20–25, born/raised and educated for twelve years in the greater Phnom Penh area, proficient in both PPK and SK. Each target was elicited three times in each variety; all stimuli were shown in Khmer orthography, PPK was recorded before SK.
 - **Acoustic method:** F0 measured only in the final rime of the stressed syllable (vowel plus any sonorant coda), extracted with CREPE at 1-ms intervals. Low-confidence points (<70%) and >3-SD outliers were removed; trajectories were time-warped to 51 points, median-filtered, and z-scored by speaker. FPCA PC1 represents pitch height and explains 81% of variance; PC2 explains an additional 14%.
