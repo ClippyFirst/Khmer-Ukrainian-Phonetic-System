@@ -411,3 +411,12 @@ The full peer-reviewed author manuscript was inspected and its bounded /r/-reali
 - Acoustic/prosodic layer: VOT, F0, spectral balance/voice quality and vowel quality co-vary, but their magnitudes and contours depend on speaker, item and elicitation context. The paper explicitly notes uncertainty about lexical vs post-lexical F0 targets and phrase-context effects.
 
 **Implementation consequence:** the existing `analyze_r_loss_candidate` remains a profile-gated diagnostic returning alternatives and `surface_ipa=null`. The new register is evidence-only; it does not select a surface variant, delete /r/, add aspiration/breathiness/F0, create IPA gold, or map Ukrainian output. The full /r/-loss realization task remains PARTIAL pending token-level audio access, profile-matched speaker/lexeme annotations and specialist adjudication. Source manuscript rights do not authorize redistributing its audio or supplementary recordings.
+
+
+## 2026-12-16 — Kirby Table 4: speaker-specific retained-/r/ realization profile
+
+The /r/ register now also includes the 16-speaker realization-count table from Kirby (2014), Table 4, printed p.28. For each participant it records voiced /r/, voiceless /r/, approximants, voiced fricatives and voiceless fricatives. The row totals reproduce the table's speaker-specific variation rather than pooling all /r/ realizations into a single phonetic category.
+
+A source-internal discrepancy is now explicitly preserved: Table 4 sums to **8** potentially voiceless fricatives across speakers, whereas the prose on p.27 reports **7**. The data stores both values and the discrepancy note; it does not silently choose one. The existing prose total of 65 fricatives and 57 voiced fricatives is also preserved.
+
+This improves the speaker-level realization profile but does not identify the missing /r/ tokens by lexeme and prosodic context. No /r/-deletion rule or surface IPA is enabled.
