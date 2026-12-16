@@ -4,7 +4,7 @@
   "purpose": "Preserve the speaker-specific, model-derived evidence for velar nasal coda palatalization after front vowels in the Phnom Penh variety. This is a source-scoped sound-change observation, not a lexical IPA lexicon or deterministic rule.",
   "source": {
     "source_id": "mam2024-coda-palatalization",
-    "citation": "Sothornin Mam, Francesco Burroni & Sireemas Maspong (2024), “Towards a token-by-token whole-spectrum approach to sound change using deep learning: A case study of Khmer coda palatalization,” Proceedings of PACLIC 37, pp. 1243–1250.",
+    "citation": "Sothornin Mam, Francesco Burroni & Sireemas Maspong (2024), “Towards a token-by-token whole-spectrum approach to sound change using deep learning: A case study of Khmer coda palatalization,” Proceedings of the 38th Pacific Asia Conference on Language, Information and Computation, pp. 1243–1250.",
     "doi": null,
     "url": "https://aclanthology.org/2024.paclic-1.120/",
     "inspected_version": "ACL Anthology full PDF, 8 pages; inspected full text including Tables 1–3 and Figures 4–6.",
