@@ -390,3 +390,11 @@ The first rights review missed the CC BY 4.0 license line in the source-page foo
 - **KHM-PHON-CONTEXT-EVIDENCE-001 — DONE_VERIFIED** for the bounded source-indexed register/schema/report engineering.
 - **KHM-PHON-CONTEXT-001 — PARTIAL:** the full profile × consonant series × vowel × phonological coda × syllable type × measured length × stress/harmony lexical cross-product and runtime rule coverage remain incomplete. No pronunciation accuracy claim.
 - **Remaining:** independent adjudicated IPA gold = 0; accuracy = NOT_ASSESSED; manual accessibility review = DEFERRED under the prior scope instruction. PR #519 remains open and unrelated. PRs #557–#564 are merged. Public beta hosted on GitHub Pages; no formal release tag.
+
+
+## 2026-12-16 — structural ambiguity status propagation (Khmer)
+
+- **DONE_VERIFIED (status-integrity guard):** PR [#611](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/611), merge SHA `197bf0b79202e493307ea708d905d104dc51c6f4`. Component-scanner ambiguity/unsupported status now constrains serialized syllable status, syllable confidence, aggregate status and aggregate confidence. Python and JavaScript parsers and rule-engine outputs remain in parity.
+- Tests: ambiguous-base example `សង្គ្រាម`; Unicode 18 subscript independent-vowel example `ផ្ឯម`; explicit rule-engine status propagation; Python↔JavaScript structural parity.
+- CI: Quality [49810867554 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49810867554); Chromium browser smoke [49810867565 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49810867565); external khPOS [49810867452 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49810867452); pinned Rust comparison [49810867394 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49810867394).
+- **No status promotion:** Khmer vowel-series/coda/context phonology remains PARTIAL; independent IPA gold/profile adjudication remains DEFERRED.
