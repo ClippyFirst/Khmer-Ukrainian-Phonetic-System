@@ -4113,3 +4113,10 @@ This is a status/provenance correction only. It does not resolve vowel-series ×
 - **DONE_VERIFIED:** PR #624 head `509f4a6dea741241bf3d7b3a1f63c03051926ad6` passed Quality (609 tests + 70 subtests) and browser smoke (52 tests), runs 49905477065 and 49905476975.
 - **DONE_VERIFIED:** current main after PR #622 merge (`39581fcf5c7812037f5571f208e8a3d334fa8a8a`) passed Quality, browser smoke and Pages, runs 49904047848, 49904047829 and 49904047841.
 - PR #623 closed as superseded by #624; branch retained. PR #624 remains open for integration review.
+
+
+## 2026-12-16 — Chem (2026) dissertation extraction status
+
+- **DONE_VERIFIED (source discovery):** exact published 46-MB PDF URL recorded for Chem's Central Khmer dissertation; repository marks it Open Access.
+- **BLOCKED / PARTIAL (item-level extraction):** the thesis covers Phnom Penh/Central Khmer laboratory, spontaneous and news corpora, including /r/ lenition/loss, devoicing/breathy phonation, vowel reduction and weak-syllable reduction. Exact speaker/style rates, token counts and lexical locators have not yet been verified in a structured evidence register.
+- **RIGHTS BLOCK:** Open Access metadata is not a license grant for bulk corpus/audio reuse. Keep audio and annotations out of the repository until explicit terms and provenance are confirmed; do not infer item-level IPA.
