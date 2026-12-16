@@ -43,7 +43,7 @@ def test_chem2020_closed_vowel_examples_remain_source_transcriptions_not_ipa():
     assert dimension["source_ids"] == ["chem2020"]
     assert "61 lexical items" in dimension["finding"]
     examples = {x["id"]: x for x in data["lexical_coda_examples"] if x["source_id"] == "chem2020"}
-    assert examples["KHV-LEX-021"]["orthography"] == "កាពិ"
+    assert examples["KHV-LEX-021"]["orthography"] == "កាភី"  # exact source spelling, Chem (2020), printed p.103
     assert examples["KHV-LEX-021"]["source_phonological_transcription"] == "/kaːpiʔ/"
     assert examples["KHV-LEX-022"]["orthography"] == "ជន"
     assert examples["KHV-LEX-022"]["source_phonological_transcription"] == "/cɔn/"
