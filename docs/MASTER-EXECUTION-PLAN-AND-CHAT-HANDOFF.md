@@ -894,3 +894,11 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - Exact-head Quality [49833906592 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49833906592) after rerunning the cancelled setup attempt. Post-merge main Quality [49835910438 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49835910438), browser smoke [49835910425 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49835910425), and Pages deployment [49835910408 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49835910408).
 - The source register preserves 16 speaker-specific realization rows and the source-internal count discrepancy (Table 4 sum 8 vs p.27 prose 7). This is not a speaker × lexeme × style /r/-loss predictor. No runtime rule, IPA gold, aspiration/phonation insertion, F0/vowel-quality rule or Ukrainian mapping was enabled.
 - The broader Khmer vowel-series × coda × positional-context matrix and predictive /r/-loss profile remain PARTIAL/TODO pending source-matched lexical coverage, audio/token adjudication and specialist review.
+
+
+## Khmer coda-palatalization source evidence — 2026-12-16
+
+- Added source `mam2024-coda-palatalization` and bounded evidence register `data/khmer/coda-palatalization-evidence.json`; PR [#623](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/623).
+- Mam, Burroni & Maspong (2024), PACLIC 37, pp.1243–1250, reports five speakers of Phnom Penh variety (two Phnom Penh, three Takhmao). The per-speaker model classifies front-vowel velar nasal coda tokens as palatal at 53%, 53%, 93%, 98%, 67%; two categorical, three gradient.
+- Only velar nasal /N/ is experimentally tested; /k/ is discussed in the introduction but not tested. These are speaker-specific model predictions, not IPA annotations, and no source lexical forms or Ukrainian adaptations are inferred.
+- The paper states no explicit reuse license; audio and model artifacts are not redistributed. Runtime coda palatalization remains disabled; vowel × series × coda × position remains PARTIAL.
