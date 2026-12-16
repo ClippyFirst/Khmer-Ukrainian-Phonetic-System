@@ -72,3 +72,46 @@ def resolve_inherent_vowel(syllable: KhmerSyllable) -> str | None:
     if syllable.vowel_signs or syllable.independent_vowel:
         return None
     return syllable.inherent_vowel
+
+
+
+def analyze_r_loss_candidate(
+    onset_ipa: tuple[str, ...] | list[str],
+    profile: str,
+) -> dict | None:
+    """Describe a Phnom Penh /CrV/ reduction candidate without choosing a surface form.
+
+    Kirby (2014) and Wayland & Guion (2005) document speaker/style-variable
+    colloquial Phnom Penh realizations. The available evidence does not justify
+    deleting /r/, assigning aspiration/breathiness, or changing F0 for an
+    arbitrary lexical item. This helper therefore records only a profile-scoped
+    candidate and deliberately returns no surface IPA.
+    """
+    if profile not in {"careful_standard", "colloquial_phnom_penh"}:
+        raise ValueError(
+            "profile must be 'careful_standard' or 'colloquial_phnom_penh'"
+        )
+    cluster = tuple(onset_ipa)
+    if profile == "careful_standard":
+        return None
+    if len(cluster) < 2 or cluster[-1] != "r":
+        return None
+    return {
+        "status": "PROFILE_SCOPED_VARIANT_CANDIDATE",
+        "profile": "colloquial_phnom_penh",
+        "underlying_onset_ipa": "".join(cluster),
+        "surface_ipa": None,
+        "candidate_variants": ["r_retained", "r_reduced_or_lost"],
+        "co_varying_cues": [
+            "aspiration_or_VOT",
+            "voice_quality",
+            "F0",
+            "vowel_quality",
+        ],
+        "evidence": ["wayland-guion2005", "kirby2014"],
+        "limitations": [
+            "No lexical item, speaker, style, or token-specific variant is selected.",
+            "No automatic /r/ deletion or phonation/F0 insertion is performed.",
+            "Not applicable as a general rule to careful Standard Khmer.",
+        ],
+    }
