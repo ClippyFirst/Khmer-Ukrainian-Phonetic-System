@@ -4077,3 +4077,9 @@ This is a status/provenance correction only. It does not resolve vowel-series ×
 - **DONE_VERIFIED:** PR #616 merged as `f85ae5d3ccd2a6e4819e4c1558c27d01e8f44c96`; exact-head Quality [49824083669 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49824083669) and browser smoke [49824083695 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49824083695). 602 Python tests + 70 subtests, generated-report parity and Chromium checks passed.
 - **PARTIAL:** the two source-attested examples /i/ before /ʔ/ and /ɔ/ before /n/ do not complete the series × vowel × coda × position matrix. The source's selected four-speaker formal-reading sample and author transcription limitations remain explicit.
 - No project IPA gold, runtime vowel rule or Ukrainian mapping was added.
+
+## 2026-12-16 — Kirby Table 4 speaker-level realization counts
+
+- **DONE_VERIFIED after exact-head CI:** all 16 Table 4 speaker rows are represented in `data/khmer/r-loss-evidence.json`; schema and tests verify alignment and totals.
+- **Source discrepancy preserved:** Table 4 yields 8 voiceless fricatives, while the article's p.27 prose reports 7. Both are retained without reconciliation.
+- **PARTIAL:** this is reading-condition realization evidence, not colloquial speaker × lexical item × style rates or a surface /r/-loss model. Runtime, IPA gold and Ukrainian mapping remain withheld.
