@@ -70,4 +70,4 @@ def test_chem2026_dissertation_fulltext_pointer_does_not_imply_reuse_license():
     assert chem["full_text_size_mb"] == 46
     assert chem["full_text_review_status"] == "AVAILABLE_PDF_ITEM_LEVEL_EXTRACTION_INCOMPLETE"
     assert chem["rights_status"] == "OPEN_ACCESS_LABEL_LICENSE_UNVERIFIED"
-    assert "no item-level IPA values are inferred" in chem["limitations"].lower()
+    assert "no item-level ipa values are inferred" in chem["limitations"].lower()
