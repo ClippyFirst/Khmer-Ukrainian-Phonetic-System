@@ -409,11 +409,11 @@ if (!chaktomukCandidates.some((item) => item.source === "ចតុម្មុ�
 
 const unicode18SubscriptVowel = convert("ផ្ឯម", "khmer-pph-careful-citation-v1");
 if (unicode18SubscriptVowel.units.length !== 1
-    || unicode18SubscriptVowel.units[0].status !== "NOT_ESTABLISHED"
+    || unicode18SubscriptVowel.units[0].status !== "EVIDENCE_LIMITED"
     || unicode18SubscriptVowel.units[0].partial_candidate_kind !== "ONSET_ONLY"
     || unicode18SubscriptVowel.units[0].provisional_ipa !== "pʰ"
     || unicode18SubscriptVowel.ipa !== "/pʰ/???") {
-  throw new Error("subscript independent-vowel sequence must expose only its onset and must not receive an inherent-vowel IPA guess");
+  throw new Error("subscript independent-vowel sequence must expose only its onset and retain evidence-limited structural status without an inherent-vowel IPA guess");
 }
 
 

@@ -363,8 +363,15 @@ function parseSyllable(raw) {
     };
   }
   const register = resolveRegister(CONSONANTS[base], raw, subscripts);
+  // Match Python: component-level ambiguity or unsupported structure must
+  // constrain the parser's public status, not remain hidden in a nested field.
+  const effectiveStatus = orthographic_structure.status === "INVALID_OR_UNSUPPORTED"
+    ? "INVALID_OR_UNSUPPORTED"
+    : orthographic_structure.status === "EVIDENCE_LIMITED" || register.status === "EVIDENCE_LIMITED"
+      ? "EVIDENCE_LIMITED"
+      : register.status;
   return {
-    status: register.status,
+    status: effectiveStatus,
     raw,
     base,
     register: register.register,

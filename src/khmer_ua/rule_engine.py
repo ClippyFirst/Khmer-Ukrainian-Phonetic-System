@@ -388,7 +388,7 @@ def _analyze_unit(unit: str) -> dict[str, Any]:
 
     preview = _provisional_preview(structure, unit)
     result = {
-        "source": unit, "ipa": None, "ukrainian": None, "status": "NOT_ESTABLISHED",
+        "source": unit, "ipa": None, "ukrainian": None, "status": "EVIDENCE_LIMITED" if structure.status == "EVIDENCE_LIMITED" and len(structure.syllables) == 1 and structure.syllables[0].get("status") == "EVIDENCE_LIMITED" else "NOT_ESTABLISHED",
         "provisional_ipa": preview["ipa_preview"] if preview else None,
         "provisional_ukrainian": preview["ukrainian_preview"] if preview else None,
         "fallback_status": preview["status"] if preview else "UNKNOWN",

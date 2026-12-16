@@ -333,7 +333,7 @@ assert.equal(supplementaryOffset.offset_unit, "unicode_code_point");
 const subscriptIndependentVowel = parseSyllable("ផ្ឯម");
 assert.deepEqual(subscriptIndependentVowel.subscript_independent_vowels, ["ឯ"]);
 assert.deepEqual(subscriptIndependentVowel.subscripts, []);
-assert.equal(subscriptIndependentVowel.status, "ESTABLISHED_STRUCTURE");
+assert.equal(subscriptIndependentVowel.status, "EVIDENCE_LIMITED");
 assert.equal(subscriptIndependentVowel.syllabification_status, "NOT_ESTABLISHED");
 assert.equal(subscriptIndependentVowel.orthographic_structure.status, "EVIDENCE_LIMITED");
 assert.equal(subscriptIndependentVowel.ipa, undefined, "subscript independent-vowel structure must not manufacture IPA");
