@@ -4083,3 +4083,11 @@ This is a status/provenance correction only. It does not resolve vowel-series ×
 - **DONE_VERIFIED after exact-head CI:** all 16 Table 4 speaker rows are represented in `data/khmer/r-loss-evidence.json`; schema and tests verify alignment and totals.
 - **Source discrepancy preserved:** Table 4 yields 8 voiceless fricatives, while the article's p.27 prose reports 7. Both are retained without reconciliation.
 - **PARTIAL:** this is reading-condition realization evidence, not colloquial speaker × lexical item × style rates or a surface /r/-loss model. Runtime, IPA gold and Ukrainian mapping remain withheld.
+
+
+## 2026-12-16 — Kirby (2014) /r/ realization register merge verification
+
+- PR [#619](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/619) merged as `30add4cb127e32e11029b7e9cfd6fff3b03f3362`.
+- Exact-head Quality [49833906592 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49833906592) after rerunning the cancelled setup attempt. Post-merge main Quality [49835910438 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49835910438), browser smoke [49835910425 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49835910425), and Pages deployment [49835910408 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49835910408).
+- The source register preserves 16 speaker-specific realization rows and the source-internal count discrepancy (Table 4 sum 8 vs p.27 prose 7). This is not a speaker × lexeme × style /r/-loss predictor. No runtime rule, IPA gold, aspiration/phonation insertion, F0/vowel-quality rule or Ukrainian mapping was enabled.
+- The broader Khmer vowel-series × coda × positional-context matrix and predictive /r/-loss profile remain PARTIAL/TODO pending source-matched lexical coverage, audio/token adjudication and specialist review.
