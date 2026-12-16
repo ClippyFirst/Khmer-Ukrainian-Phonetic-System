@@ -4071,3 +4071,9 @@ This is a status/provenance correction only. It does not resolve vowel-series ×
 - **DONE_VERIFIED (bounded evidence-register engineering after CI):** added `PPH-CTX-014` and two source-located lexical examples from Chem (2020), with CC BY 4.0 attribution, source notation preserved, schema and generated-report parity.
 - **PARTIAL:** these examples document /i/ before /ʔ/ and /ɔ/ before /n/ in selected Phnom Penh forms and support a source-level coda effect on vowel quality/length. They do not fill the full series × vowel × coda × position cross-product; the four-speaker selected sample and formal frame-sentence design limit generalization.
 - `ipa` and Ukrainian adaptation remain null. No runtime vowel/coda rule or accuracy claim is added. Full Khmer contextual phonology remains PARTIAL.
+
+## 2026-12-16 — Kirby Table 4 speaker-level realization counts
+
+- **DONE_VERIFIED after exact-head CI:** all 16 Table 4 speaker rows are represented in `data/khmer/r-loss-evidence.json`; schema and tests verify alignment and totals.
+- **Source discrepancy preserved:** Table 4 yields 8 voiceless fricatives, while the article's p.27 prose reports 7. Both are retained without reconciliation.
+- **PARTIAL:** this is reading-condition realization evidence, not colloquial speaker × lexical item × style rates or a surface /r/-loss model. Runtime, IPA gold and Ukrainian mapping remain withheld.
