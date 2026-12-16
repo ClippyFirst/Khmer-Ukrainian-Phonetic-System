@@ -831,3 +831,10 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - Existing 61,980-entry Google pronunciation/frequency Viterbi segmenter is preserved as a dictionary candidate system; its output is not an adjudicated segmentation benchmark (accuracy remains null). The separate evidence-container API continues to require adjudicated boundaries before selecting them.
 - Remaining PARTIAL/TODO: 16 dependent vowel signs × 2 series are not fully source-attested as a surface-IPA matrix; coda × nucleus × syllable-context cells remain incomplete; lexical segmentation convention and independent evaluation require compatible annotated data; /r/-loss needs token/speaker/style-specific evidence before any surface form can be selected; multisubscript and minor-syllable cases remain evidence-limited.
 - No audio/IPA gold or universal Khmer tone system was fabricated. Readiness remains partial research prototype.
+
+## Post-merge verification — 2026-12-16
+
+- PR #608 merged as 14aa7c68714b7fd32cd8fe67d11c302997342df5. Exact PR-head Quality checks, pinned upstream Rust comparison, external khPOS benchmark, shared Khmer IPA engine benchmark and browser smoke all completed SUCCESS.
+- Exact merged-main Quality checks run 49736671348 SUCCESS; pinned upstream Rust comparison 49736671372 SUCCESS; external khPOS benchmark 49736671439 SUCCESS; browser smoke 49736671390 SUCCESS; Pages deployment 49736671416 SUCCESS.
+- Test evidence from the quality job: 597 pytest tests + 70 subtests passed; shared register-shifter/COENG-register browser contract passed. The /r/-loss helper remains a profile-scoped candidate diagnostic, not a surface transcription rule.
+- Final main SHA for this continuation: 14aa7c68714b7fd32cd8fe67d11c302997342df5. No open PRs remain in this repository.

@@ -4034,3 +4034,7 @@ Current canonical registry counts: **14 case records**, **13 context dimensions*
 | Full vowel × register × coda × syllable-context matrix | PARTIAL / evidence-limited | 14 source-indexed lexical examples and structural resolver exist; most 32 dependent-vowel × series cells and coda interactions remain NOT_ESTABLISHED. |
 | Lexical segmentation | PARTIAL | 61,980-entry Google-derived dictionary Viterbi candidate segmenter exists; accuracy remains null. Project word/morpheme convention and independently annotated, rights-compatible evaluation data remain acceptance requirements. |
 | Surface /r/-loss realization | TODO / audio-limited | Acceptance: source-token-specific cluster, speaker/style/profile metadata, independently labeled retained/reduced variants and co-varying acoustic cues; no rule may emit deletion, aspiration, breathiness or F0 until adjudicated. |
+
+## Post-merge verification — 2026-12-16
+
+PR #608 and merged main 14aa7c68714b7fd32cd8fe67d11c302997342df5 passed exact-head and exact-main quality, browser, upstream Rust comparison, khPOS benchmark and Pages deployment checks. Quality tests: 597 passed + 70 subtests; shared browser register/COENG contract passed. This validates the diagnostic/profile guard and repository consistency, not independent Khmer pronunciation accuracy. Full vowel × register × coda × syllable-context coverage and surface /r/-loss realization remain partial/evidence-limited.
