@@ -69,3 +69,19 @@ def test_kirby_table_four_preserves_speaker_specific_r_realization_types_and_sou
     assert summary["narrative_voiceless_fricatives"] == 7
     assert "Table 4" in summary["voiceless_fricative_discrepancy_note"]
     assert "p.27" in summary["voiceless_fricative_discrepancy_note"]
+
+
+def test_kirby_supplementary_dataset_is_license_verified_but_joint_rates_remain_unextracted():
+    data = load_register()
+    supplement = data["supplementary_dataset"]
+    assert supplement["doi"] == "10.7488/ds/319"
+    assert supplement["license"] == "CC BY 4.0"
+    assert len(supplement["file_inventory"]) == 10
+    assert {"dur.csv", "f11.csv", "produc.R"} <= set(supplement["production_file_candidates"])
+    assert supplement["files_downloaded"] is False
+    assert supplement["internal_csv_schema_inspected"] is False
+    assert supplement["joint_rates_status"] == "NOT_EXTRACTED"
+    marginals = {row["table"]: row for row in supplement["published_marginals"]}
+    assert marginals["Table 2"]["grain"] == "item × style"
+    assert marginals["Table 3"]["grain"] == "speaker × style"
+    assert "speaker × item × style" in supplement["acceptance_criteria"]
