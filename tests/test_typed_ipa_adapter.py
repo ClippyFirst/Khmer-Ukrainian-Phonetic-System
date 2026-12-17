@@ -168,3 +168,29 @@ def test_engine_exposes_typed_ipa_result_for_canonical_and_provisional_units():
     assert provisional["typed_ipa"]["phonemic_ipa"] is None
     assert provisional["ukrainian"] == "к???"
     assert provisional["ukrainian_kind"] == "IPA_DERIVED_PROVISIONAL"
+
+
+def test_lexical_fixture_target_mapping_uses_typed_ipa_adapter(monkeypatch):
+    import khmer_ua.rule_engine as rule_engine
+
+    def forbidden_raw_mapping(*args, **kwargs):
+        raise AssertionError("lexical IPA must pass through the typed IPA adapter")
+
+    monkeypatch.setattr(rule_engine, "map_ipa_string", forbidden_raw_mapping)
+    result = RuleBasedKhmerEngine().analyze("ខ្មែរ")
+    unit = result["phonetic_result"]["units"][0]
+    assert unit["typed_ipa"]["phonemic_ipa"] == "kʰmae"
+    assert unit["ukrainian"] == "к'мае"
+
+
+def test_register_series_candidate_target_mapping_uses_typed_ipa_adapter(monkeypatch):
+    import khmer_ua.rule_engine as rule_engine
+
+    def forbidden_raw_mapping(*args, **kwargs):
+        raise AssertionError("register-series IPA must pass through the typed IPA adapter")
+
+    monkeypatch.setattr(rule_engine, "map_ipa_string", forbidden_raw_mapping)
+    result = RuleBasedKhmerEngine().analyze("ក")
+    unit = result["phonetic_result"]["units"][0]
+    assert unit["ipa"] is not None
+    assert unit["ukrainian"] is not None
