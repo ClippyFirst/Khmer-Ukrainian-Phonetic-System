@@ -4233,3 +4233,12 @@ No raw measurements, supplementary files, IPA gold or runtime pronunciation rule
 
 
 | KHM-IANY-VOICE-2026 | PARTIAL | Dataset card reports 5,629 read-speech clips, 79 anonymous per-device speakers, 5.3 h, 16 kHz mono WAV, sentence_id/speaker/gender/age_band/region/duration_ms fields and CC BY-SA 4.0; opt-in contribution flow is documented. No IPA/phonetic/coda labels or controlled style contrast; full audio/metadata not acquired. | Inspect full metadata/audio; audit per-speaker sentence coverage and missing region values; manually annotate balanced /r/ and vowel/coda subsets; preserve anonymous IDs, consent provenance and share-alike terms. |
+
+
+## 2026-12-17 evidence update: additional public Khmer speech releases
+
+- iAny Khmer Voice has a public Hugging Face dataset card and a public bucket inventory: 5,629 train rows versus 5,633 total bucket files; 611 MB, including 1.15 MB metadata.csv. Full metadata/audio contents were not acquired, so row/file reconciliation and per-speaker coverage remain TODO.
+- DDD-Cambodia / Mozilla Data Collective V3 parts 2, 3, 5, 6 and 7 added as separate candidate sources with source-page statistics and CC BY-SA 4.0 obligations. Part 1 remains its own existing source. Part 4 appears in MDC search index (25.05 GB) but direct source identity/details are insufficient for a canonical registry record.
+- Common Voice Scripted Speech 28.0 Khmer added (20.42 MB, CC0-1.0, 2026-12-14). Clip/speaker counts and dialect profile remain unverified; no re-hosting or speaker identification.
+- Registry: 92 unique IDs. Added regression test for source-ID uniqueness, candidate status, unacquired payload and no reported phonetic gold.
+- No research matrix cell was promoted to complete. Khmer vowel × coda and /r/ remain PARTIAL.
