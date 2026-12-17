@@ -1130,3 +1130,13 @@ Direct public Hugging Face Dataset Viewer previews were inspected for pages p=0,
 ## 2026-12-17 iAny orthographic /r/ annotation queue created
 
 Created data/khmer/iany_viewer_r_candidate_preview.csv from eight explicitly inspected Hugging Face Dataset Viewer rows on pages 0, 1 and 56. The rows form four repeated sentence_id prompts × two anonymous speakers each, selected because the visible Khmer sentence contains orthographic រ. The file preserves source speaker IDs, raw region values (including blanks), gender/age-band, viewer duration_ms and page locator. It counts the grapheme រ only; it does not label phonetic /r/, syllable position, coda, IPA, or realization. No audio filename was resolved. A companion README attributes iAny / E-KHMER Technology Co., Ltd. and applies CC BY-SA 4.0 with share-alike and no-reidentification constraints. A regression test verifies the four two-speaker prompt pairs, orthographic-only status, exact character counts, and attribution. This is a concrete annotation queue for read-speech speaker × item work, not completed /r/ evidence; no colloquial style or phonetic rate is inferred.
+
+
+## Final hosted verification and iAny annotation queue — 2026-12-17
+
+- Latest evidence/test head before this handoff append: 01cb8bfce3ad2643e9e665338375c39a29eee86e; PR #624 is mergeable, 155 ahead / 0 behind.
+- Hosted Quality run 50042389974: SUCCESS — 634 Python tests + 70 subtests; web checks, build and parity/benchmark checks passed.
+- Hosted browser smoke run 50042389921: SUCCESS — deterministic web checks, production build and 52 Chromium visible-result tests passed.
+- New bounded iAny sample extract: data/khmer/iany_viewer_r_candidate_preview.csv, eight viewer rows, four repeated sentence IDs × two anonymous speakers. It is orthographic រ search material only; no phonetic /r/ labels, IPA, coda analysis, audio file resolution or colloquial style. Companion README records CC BY-SA 4.0 attribution/share-alike and no-reidentification conditions. Regression test checks row counts, repeated IDs, exact grapheme counts and limits.
+- Khmer source registry contains 92 unique IDs. iAny dataset card plus public bucket inventory and viewer previews establish a practical speaker × item read-speech annotation path, not completed rates. DDD V3 Parts 2, 3, 5, 6, 7 and Common Voice 28.0 remain candidate corpora; Part 4 remains unregistered pending a stable direct record.
+- No raw corpus archive was downloaded; no research matrix cell was promoted to DONE. Khmer vowel × coda and /r/ remain PARTIAL.
