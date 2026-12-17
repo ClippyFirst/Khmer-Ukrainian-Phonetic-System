@@ -92,3 +92,12 @@ def test_kirby2014_segmented_token_counts_preserve_analysis_scope():
     assert design["obstruent_onset_subset_tokens"] == 2099
     assert "excluding /r/- and /sr/-initial pairs" in design["actual_recording_note"]
     assert "speaker denominator" in design["actual_recording_note"]
+
+
+def test_kirby2014_2664_tokens_match_16_speaker_planned_design_with_24_missed_trials():
+    design = load_evidence()["related_kirby2014_wordlist"]["design"]
+    assert design["planned_total_for_analyzed_sample"] == 16 * 168
+    assert design["planned_total_for_analyzed_sample"] == 2688
+    assert design["actual_tokens_segmented"] == 2664
+    assert design["missing_trials_vs_reported_total"] == 24
+    assert "after stating that four consistent /r/-retaining participants were excluded" in design["actual_recording_note"]
