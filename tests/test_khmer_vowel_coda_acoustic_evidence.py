@@ -41,3 +41,28 @@ def test_chem2020_does_not_claim_item_level_or_coda_specific_measurements():
     assert data["data_quality"]["substitution_for_missing_data_reported"] is True
     assert data["runtime_policy"]["coda_specific_vowel_rule"] is False
     assert data["runtime_policy"]["project_ipa_gold"] is False
+
+
+def test_kirby2014_appendix_wordlist_is_preserved_as_uninterpreted_source_notation():
+    data = load_evidence()
+    sources = {row["id"] for row in json.loads(SOURCES.read_text(encoding="utf-8"))}
+    wordlist = data["related_kirby2014_wordlist"]
+    assert wordlist["source_id"] == "kirby2014"
+    assert wordlist["source_id"] in sources
+    assert wordlist["item_count"] == 41
+    assert [row["item_id"] for row in wordlist["items"]] == list(range(1, 42))
+    assert wordlist["phonological_parse_status"] == "UNINTERPRETED_SOURCE_ROMANIZATION"
+    assert all(row["phonological_parse_status"] == "UNINTERPRETED" for row in wordlist["items"])
+    assert wordlist["coda_labels_assigned"] is False
+    assert wordlist["acoustic_measurements_linked_to_items"] is False
+
+
+def test_kirby2014_design_counts_are_planned_not_actual_token_counts():
+    design = load_evidence()["related_kirby2014_wordlist"]["design"]
+    assert design["read_items"] == 41
+    assert design["read_repetitions_per_item"] == 3
+    assert design["colloquial_target_count"] == 15
+    assert design["colloquial_repetitions_per_item"] == 3
+    assert design["planned_items_per_speaker"] == 168
+    assert design["planned_total_across_recruited_speakers"] == 3360
+    assert design["actual_recorded_token_count_reported"] is False
