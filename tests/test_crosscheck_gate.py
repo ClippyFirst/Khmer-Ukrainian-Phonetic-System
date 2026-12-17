@@ -91,7 +91,7 @@ def test_explicit_uncertainty_markers_trigger_crosscheck():
 
 def test_evidence_tier_b_proposed_result_does_not_trigger_redundant_verifier():
     assert not needs_crosscheck({
-        "ipa": "kʰmae", "status": "PROPOSED", "confidence_tier": "B"
+        "ipa": "kʰmae", "status": "PROPOSED", "ipa_status": "NOT_ESTABLISHED", "confidence_tier": "B"
     })
 
 
