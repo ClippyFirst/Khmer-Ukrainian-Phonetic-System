@@ -1080,3 +1080,10 @@ The paper's 2,664 segmented tokens are consistent with the 16-speaker analyzed s
 
 
 **Identifier correction (2026-12-17):** arXiv:2406.10118 / DOI 10.48550/arXiv.2406.10118 identifies the SEACrowd paper linked by the dataset card, not the Digital Divide Data dataset itself. The source registry now stores it as related-paper metadata; no dataset DOI is claimed.
+
+
+### 2026-12-17 — iAny Khmer Voice community corpus candidate
+
+- Registered iAny Khmer Voice as a distinct open candidate: 5,629 clips, 79 anonymous per-device speaker IDs, 5.3 h, 16 kHz mono WAV, 611 MB, CC BY-SA 4.0. Dataset card exposes sentence, sentence_id, speaker, gender, age_band, region and duration_ms; short sentences are read aloud through an opt-in contribution page. The consent page requires parental/guardian permission for under-18 contributors.
+- This is potentially useful for a broader multi-speaker /r/ sample and exploratory vowel/coda coverage, but it has no IPA, phonetic, syllable, coda, F1/F2 or prosodic annotation. No controlled reading-versus-colloquial contrast is documented; region values may be missing and sentence coverage may be unbalanced. Candidate only until full metadata and audio are inspected and a balanced manually annotated subset is created.
+- Preserve anonymous per-device IDs; do not use optional credit names for speaker identification or attempt re-identification. Derived annotations must follow CC BY-SA 4.0 share-alike/attribution.
