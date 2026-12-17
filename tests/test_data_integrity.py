@@ -284,3 +284,25 @@ def test_iany_viewer_evidence_supports_only_a_bounded_speaker_item_read_sample()
     assert "controlled colloquial-style contrast" in source["limitations"]
     assert source["phonetic_annotation_status"] == "NONE_REPORTED"
     assert source["files_downloaded"] is False
+
+
+def test_iany_viewer_r_candidate_preview_is_orthographic_only_and_sharealike_attributed():
+    import csv
+    path = ROOT / "data/khmer/iany_viewer_r_candidate_preview.csv"
+    with path.open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    assert len(rows) == 8
+    assert len({row["sentence_id"] for row in rows}) == 4
+    for row in rows:
+        assert row["phonetic_annotation_status"] == "UNANNOTATED_ORTHOGRAPHIC_CANDIDATE"
+        assert row["audio_file_resolved"] == "false"
+        assert int(row["orthographic_ra_char_count"]) == row["sentence"].count("រ")
+    for sentence_id in {row["sentence_id"] for row in rows}:
+        speakers = {row["speaker_id"] for row in rows if row["sentence_id"] == sentence_id}
+        assert len(speakers) == 2, sentence_id
+    # Keep absent region values distinguishable from strings such as "PP".
+    assert any(row["region_raw"] == "" for row in rows)
+    assert any(row["region_raw"] == "PP" for row in rows)
+    license_note = (ROOT / "data/khmer/README-iany-viewer-sample.md").read_text(encoding="utf-8")
+    assert "CC BY-SA 4.0" in license_note
+    assert "do not attempt re-identification" in license_note
