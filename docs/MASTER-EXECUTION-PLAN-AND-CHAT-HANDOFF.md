@@ -1070,3 +1070,10 @@ The paper's 2,664 segmented tokens are consistent with the 16-speaker analyzed s
 - The 2014 paper analyzes 61 onset-cluster items across 35 cluster types; it also describes eight CəC/CəN comparison monosyllables. It reports 3,640 cluster tokens, while 10 × 61 × 3 × 2 = 3,660 nominal cluster productions, a 20-token discrepancy that must be reconciled from the raw files.
 - This is a related but distinct evidence stream: it studies transitional-vocoid presence/duration and onset-cluster timing by speech rate, not categorical /r/-retention/deletion rates. Slow/careful vs rapid reading in a carrier sentence must not be relabeled as reading vs colloquial style. It may support a separate /r/-cluster acoustic review after exact item/speaker/rate rows are recovered.
 - Registered as kirby2015-cluster-transitions-supplementary in sources.json. CSV/R/audio payloads remain unacquired and uninspected in this environment; no row-level schema, speaker/item/rate join, or /r/ variant frequency is claimed.
+
+
+### 2026-12-17 — DDD Khmer ASR Cultural Dataset candidate
+
+- Registered a distinct Hugging Face dataset candidate: Digital Divide Data, Khmer ASR Cultural Dataset (arXiv:2406.10118; CC BY-SA 4.0). Its current README reports 727.94 h, 12 native Cambodian speakers (5F/7M), 61 topics, 1,749 subtopics, ~8 s per recording and 495.9 GB. The sample schema exposes speaker_id, sentence_id, transcript, audio and duration; the README says speaker metadata includes gender, age band and origin city.
+- This is read speech from manually generated topic prompts, not a balanced vowel × coda experiment. No IPA, syllable, segment, formant or coda annotations are supplied. It is a potential source for later manual sampling, not direct evidence that any coda cell is covered.
+- Kept separate from the already registered Mozilla Data Collective DDD v3 Part 1 record (134.6 h, 8 speakers); their version/lineage relationship has not been established. The full 495.9 GB corpus and full metadata were not downloaded or inspected. Share-alike obligations must be preserved for derived annotations.
