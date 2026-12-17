@@ -4252,3 +4252,8 @@ Viewer pages 0, 1, 2 and 56 reveal row-level speaker IDs, sentence_id, demograph
 ## 2026-12-17 completion register: iAny orthographic candidate queue
 
 Eight viewer rows were extracted under CC BY-SA 4.0 into data/khmer/iany_viewer_r_candidate_preview.csv: four sentence IDs repeated across two anonymous speakers each, selected by orthographic រ. Raw region strings/missingness and row durations are preserved. Character count is orthographic only; audio file paths, phonetic /r/, IPA, syllable/coda position and style are not established. Companion attribution/privacy note and regression test added. Khmer /r/ remains PARTIAL.
+
+
+## iAny source-ID semantics correction
+
+The iAny README describes its anonymous speaker value as a per-device ID. The viewer extract is therefore four sentence IDs repeated across two device IDs each, not confirmed distinct speakers. CSV key renamed source_speaker_id; speaker-level rates remain blocked until one-to-one device-to-person semantics are verified. Privacy/no-reidentification restriction retained; regression test updated.
