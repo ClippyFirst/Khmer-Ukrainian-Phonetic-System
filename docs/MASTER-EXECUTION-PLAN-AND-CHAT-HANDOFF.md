@@ -1036,3 +1036,7 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - Study design reports 41 read items × 3 repetitions and 15 colloquial targets × 3 repetitions; 20 recruited speakers (3,360 planned total tokens), with some missed trials and four /r/-retainers excluded from subsequent analysis.
 - The 41-item list was not balanced for segmental content or syllable shape. The exact 15-item colloquial subset is not explicitly identified in Appendix A. No IPA, Khmer orthography, coda class, or acoustic value was inferred from the romanized forms.
 - This provides a bounded lexical list to match against the DataShare WAV/TextGrid archive, not the full vowel×coda inventory.
+
+
+### 2026-12-17 — Kirby (2014) token-count correction
+The paper explicitly reports 2,664 isolated/segmented tokens and a 2,099-token obstruent-onset analysis subset (excluding /r/- and /sr/-initial pairs); four consistent /r/-retaining speakers were excluded from later analysis. It also describes five segmentation labels and 11 equally spaced nuclear-vowel measurement points. The previous wording that the actual token count was unreported is superseded: the count is reported, but the speaker denominator and archive-to-analysis mapping remain unverified. This makes the CC BY 4.0 DataShare CSV/TextGrid archives the concrete next acquisition target.
