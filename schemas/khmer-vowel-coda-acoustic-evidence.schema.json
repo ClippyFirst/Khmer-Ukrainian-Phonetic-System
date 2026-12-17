@@ -412,7 +412,9 @@
             "actual_recorded_token_count_reported",
             "actual_recording_note",
             "actual_tokens_segmented",
-            "obstruent_onset_subset_tokens"
+            "obstruent_onset_subset_tokens",
+            "planned_total_for_analyzed_sample",
+            "missing_trials_vs_reported_total"
           ],
           "properties": {
             "recruited_speakers": {
@@ -447,6 +449,12 @@
             },
             "obstruent_onset_subset_tokens": {
               "const": 2099
+            },
+            "planned_total_for_analyzed_sample": {
+              "const": 2688
+            },
+            "missing_trials_vs_reported_total": {
+              "const": 24
             }
           }
         },
