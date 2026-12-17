@@ -101,6 +101,6 @@ def test_evidence_tier_b_proposed_result_is_string_comparable():
     })
     result = CrossCheckEngine(
         primary, lambda text: {"ipa": "kʰmae", "provenance": {"revision": "pinned-test"}},
-        language="kh", verifier_language="kh",
+        language="km", verifier_language="km",
     ).analyze("test")
     assert result["crosscheck"]["comparison"]["relation"] == "EXACT_AGREEMENT"
