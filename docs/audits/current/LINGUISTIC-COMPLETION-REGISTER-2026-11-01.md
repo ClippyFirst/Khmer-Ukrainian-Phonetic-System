@@ -4230,3 +4230,6 @@ No raw measurements, supplementary files, IPA gold or runtime pronunciation rule
 
 
 **Identifier correction (2026-12-17):** arXiv:2406.10118 / DOI 10.48550/arXiv.2406.10118 identifies the SEACrowd paper linked by the dataset card, not the Digital Divide Data dataset itself. The source registry now stores it as related-paper metadata; no dataset DOI is claimed.
+
+
+| KHM-IANY-VOICE-2026 | PARTIAL | Dataset card reports 5,629 read-speech clips, 79 anonymous per-device speakers, 5.3 h, 16 kHz mono WAV, sentence_id/speaker/gender/age_band/region/duration_ms fields and CC BY-SA 4.0; opt-in contribution flow is documented. No IPA/phonetic/coda labels or controlled style contrast; full audio/metadata not acquired. | Inspect full metadata/audio; audit per-speaker sentence coverage and missing region values; manually annotate balanced /r/ and vowel/coda subsets; preserve anonymous IDs, consent provenance and share-alike terms. |
