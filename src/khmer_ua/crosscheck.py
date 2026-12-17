@@ -77,7 +77,9 @@ class CrossCheckEngine:
             if not isinstance(ipa, str) or not ipa.strip() or not isinstance(provenance, dict) or not provenance:
                 raise ValueError("verifier candidate requires non-empty IPA and provenance")
             kind = raw.get("kind", "PHONETIC_BROAD")
-            provider_status = str(raw.get("status", "PARTIAL")).upper()\n            if provider_status == "CANDIDATE":\n                provider_status = "PARTIAL"
+            provider_status = str(raw.get("status", "PARTIAL")).upper()
+            if provider_status == "CANDIDATE":
+                provider_status = "PARTIAL"
             if kind not in {"PHONEMIC", "PHONETIC_BROAD", "PHONETIC_NARROW"}:
                 raise ValueError("verifier kind must identify a supported IPA candidate type")
             if provider_status not in {"COMPLETE", "PARTIAL"}:
