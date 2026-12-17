@@ -142,3 +142,18 @@ def test_iany_voice_is_registered_as_multi_speaker_candidate_not_phonetic_gold()
     assert row["coda_coverage_status"] == "NOT_ESTABLISHED"
     assert row["style_coverage_status"] == "NO_CONTROLLED_STYLE_CONTRAST_REPORTED"
     assert "do not use names for speaker identification" in row["provenance"]
+
+
+def test_chem2020_category_duration_aggregates_remain_non_coda_specific():
+    data = load_evidence()
+    duration = data["coda_effect"]["aggregate_duration_summary_ms"]
+    assert duration == {
+        "short_monophthong": 76,
+        "long_monophthong": 204,
+        "long_diphthong": 215,
+        "short_diphthong": 130,
+    }
+    assert duration["long_monophthong"] - duration["short_monophthong"] == 128
+    assert duration["long_diphthong"] - duration["short_diphthong"] == 85
+    assert data["coda_effect"]["per_coda_effect_estimates_published"] is False
+    assert data["measurements"]["per_token_measurements_published"] is False
