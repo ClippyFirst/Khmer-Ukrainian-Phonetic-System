@@ -15,7 +15,8 @@
     "acoustic_findings",
     "runtime_policy",
     "speaker_realization_counts",
-    "supplementary_dataset"
+    "supplementary_dataset",
+    "related_audio_dataset"
   ],
   "properties": {
     "schema": {
@@ -440,6 +441,142 @@
         },
         "joint_rates_status": {
           "const": "NOT_EXTRACTED"
+        },
+        "acceptance_criteria": {
+          "type": "string",
+          "minLength": 1
+        },
+        "acquisition_status": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "related_audio_dataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "doi",
+        "url",
+        "license",
+        "archive_file",
+        "archive_size",
+        "archive_md5",
+        "audio_format",
+        "bit_depth",
+        "sample_rate_hz",
+        "speakers_reported",
+        "variety",
+        "recording_period",
+        "included_assets",
+        "subject_folder_pattern",
+        "paper_design",
+        "folder_mapping_to_analyzed_sample",
+        "files_downloaded",
+        "internal_folder_and_textgrid_schema_inspected",
+        "acceptance_criteria",
+        "acquisition_status"
+      ],
+      "properties": {
+        "doi": {
+          "const": "10.7488/ds/321"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "license": {
+          "const": "CC BY 4.0"
+        },
+        "archive_file": {
+          "const": "items.zip"
+        },
+        "archive_size": {
+          "const": "461.93 MB"
+        },
+        "archive_md5": {
+          "const": "8688e68e76e8269b8bbf5d19020a230b"
+        },
+        "audio_format": {
+          "const": "WAV"
+        },
+        "bit_depth": {
+          "const": 24
+        },
+        "sample_rate_hz": {
+          "const": 44100
+        },
+        "speakers_reported": {
+          "const": 16
+        },
+        "variety": {
+          "const": "Phnom Penh Khmer"
+        },
+        "recording_period": {
+          "const": "July 2011"
+        },
+        "included_assets": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "string"
+          }
+        },
+        "subject_folder_pattern": {
+          "type": "string"
+        },
+        "paper_design": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "recruited_speakers",
+            "analyzed_speakers",
+            "read_items",
+            "colloquial_items",
+            "repetitions_per_item",
+            "read_style",
+            "colloquial_style",
+            "excluded_speakers",
+            "exclusion_reason"
+          ],
+          "properties": {
+            "recruited_speakers": {
+              "const": 20
+            },
+            "analyzed_speakers": {
+              "const": 16
+            },
+            "read_items": {
+              "const": 41
+            },
+            "colloquial_items": {
+              "const": 15
+            },
+            "repetitions_per_item": {
+              "const": 3
+            },
+            "read_style": {
+              "type": "string"
+            },
+            "colloquial_style": {
+              "type": "string"
+            },
+            "excluded_speakers": {
+              "const": 4
+            },
+            "exclusion_reason": {
+              "type": "string"
+            }
+          }
+        },
+        "folder_mapping_to_analyzed_sample": {
+          "const": "UNVERIFIED"
+        },
+        "files_downloaded": {
+          "const": false
+        },
+        "internal_folder_and_textgrid_schema_inspected": {
+          "const": false
         },
         "acceptance_criteria": {
           "type": "string",
