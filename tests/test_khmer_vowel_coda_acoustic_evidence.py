@@ -128,3 +128,16 @@ def test_ddd_cultural_khmer_corpus_is_registered_as_candidate_not_phonetic_gold(
     assert row["phonetic_annotation_status"] == "NONE_REPORTED"
     assert row["coda_coverage_status"] == "NOT_ESTABLISHED"
     assert "not a balanced vowel × coda elicitation set" in row["limitations"]
+
+
+def test_iany_voice_is_registered_as_multi_speaker_candidate_not_phonetic_gold():
+    sources = json.loads((ROOT / "data" / "khmer" / "sources.json").read_text(encoding="utf-8"))
+    row = next(x for x in sources if x["id"] == "iany-khmer-voice-2026")
+    assert row["license"].endswith("CC BY-SA 4.0)")
+    assert "5,629 clips" in row["scope"] and "79 anonymous per-device speaker IDs" in row["scope"]
+    assert all(x in row["scope"] for x in ("speaker", "sentence_id", "gender", "age_band", "region", "duration_ms"))
+    assert row["files_downloaded"] is False
+    assert row["phonetic_annotation_status"] == "NONE_REPORTED"
+    assert row["coda_coverage_status"] == "NOT_ESTABLISHED"
+    assert row["style_coverage_status"] == "NO_CONTROLLED_STYLE_CONTRAST_REPORTED"
+    assert "do not use names for speaker identification" in row["provenance"]
