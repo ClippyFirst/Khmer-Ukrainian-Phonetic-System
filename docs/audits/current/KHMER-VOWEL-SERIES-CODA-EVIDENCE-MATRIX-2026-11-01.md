@@ -582,3 +582,11 @@ The paper does report actual segmentation totals: **2,664 tokens** were isolated
 ### Token-count denominator clarification — Kirby (2014)
 
 The 2,664 segmented tokens follow the paper's exclusion of four consistent /r/-retaining participants from subsequent analysis. The analyzed sample is therefore 16 speakers; at 168 planned items each, the planned total is 2,688, making the 2,664 observed tokens 24 short. This matches the paper's explanation that some participants missed self-paced trials. The 2,099-token obstruent-onset subset excludes /r/- and /sr/-initial pairs. The 16 folders in DataShare match the analyzed speaker count, but exact subject-ID correspondence remains unverified until the archive is inspected.
+
+
+### Final exact-head verification — 2026-12-17
+
+- Tested evidence/data head: `69263d427b180506aac5e66594c49bef6107394c`.
+- Quality [50016786596 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50016786596): 628 tests + 70 subtests passed. This includes the Chem (2020) bounded vowel/coda evidence, Chem (2026) repository inventory, Kirby (2014) 41-item wordlist, 2,664/2,099 token-count reconciliation, supplementary CSV schema, audio archive metadata and cross-table consistency tests.
+- Browser [50016786607 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50016786607): 52 passed.
+- Earlier test attempts exposed only stale assertion wording while the source-scope records were refined; those assertions were corrected and the exact tested head passed. No runtime pronunciation code, generated data, IPA gold, Ukrainian mapping or raw audio changed. A documentation-only closeout commit follows this tested code/data head.
