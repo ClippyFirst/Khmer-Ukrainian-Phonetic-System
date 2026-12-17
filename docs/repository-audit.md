@@ -3634,3 +3634,8 @@ The neural teacher independently produced the same four source-token sequences f
 ## 2026-12-17 source registry expansion
 
 The Khmer registry now contains 92 unique records. Newly added: DDD V3 Parts 2, 3, 5, 6 and 7; Common Voice 28.0 Khmer. iAny now records the public Hugging Face bucket inventory separately from the 5,629-row dataset card. Part 4 appears in MDC search listings but remains unregistered pending its direct record and stable ID. No raw payload has been downloaded; all additions remain candidate resources, not phonetic evidence or gold annotations. New regression test enforces this distinction.
+
+
+## 2026-12-17 iAny public viewer refinement
+
+Hugging Face viewer pages p=0, 1, 2 and 56 expose row-level speaker, sentence_id, gender, age_band, region and duration_ms. Sample pages show repeated sentence_id values across speakers, at least six anonymous IDs, and raw region strings PP / Phnom Penh / Phnom penh / Takeo plus null. This provides a concrete possible speaker × item join key for read-speech /r/ annotation, but does not establish complete metadata coverage, pronunciation labels or colloquial style. Preserve raw region labels and missingness. Added a targeted regression test; source remains unacquired and candidate-only.
