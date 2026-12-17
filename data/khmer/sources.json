@@ -1328,19 +1328,20 @@
     "title": "Khmer ASR Cultural Dataset",
     "author": "Digital Divide Data (DDD-Cambodia)",
     "year": 2024,
-    "doi": "10.48550/arXiv.2406.10118",
     "url": "https://huggingface.co/datasets/Digital-Divide-Data/khmer-speech-dataset",
     "scope": "Dataset card reports 727.94 hours of manually curated Khmer speech-text pairs from 12 Cambodia-based native speakers (5 female, 7 male), 61 cultural topics and 1,749 subtopics, approximately 8 seconds per recording, and 495.9 GB of data. Audio is represented at 16 kHz in the sample record. The example schema includes speaker_id, topic, subtopic, paragraph_id, sentence_id, transcript, audio and duration; README says speaker metadata includes gender, age group and origin city. The utterances were manually generated from topics/subtopics and recorded by native speakers.",
     "status": "CANDIDATE_AUDIO_RESOURCE_NOT_PHONETIC_GOLD",
     "license": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "provenance": "Hugging Face dataset card/README for Digital-Divide-Data/khmer-speech-dataset; card links arXiv:2406.10118. The repository's dataset metadata declares cc-by-sa-4.0.",
+    "provenance": "The Hugging Face dataset card for Digital-Divide-Data/khmer-speech-dataset links arXiv:2406.10118 as associated work. That arXiv identifier/DOI belongs to the SEACrowd paper, not to this dataset; no separate dataset DOI is stated in the card. Dataset statistics, schema and license in this record are transcribed from the dataset card/README.",
     "limitations": "No IPA, phoneme, syllable, vowel/coda, or acoustic formant annotations are supplied. The read-speech sentences are topic-generated and are not a balanced vowel × coda elicitation set. The card does not establish the phonological variety or city profile of each speaker beyond reporting origin-city metadata. Do not merge with the separately registered Mozilla Data Collective DDD v3 Part 1 record (134.6 h, 8 speakers) until dataset lineage/version identity is verified. Any redistributed derived annotations must respect CC BY-SA 4.0 share-alike and attribution terms.",
     "access_status": "PUBLIC_HUGGINGFACE_DATASET_CARD_AND_CC_BY_SA_4_0_METADATA_VERIFIED; AUDIO_PARQUET_NOT_ACQUIRED",
     "files_downloaded": false,
     "metadata_schema_status": "README_SAMPLE_SCHEMA_ONLY; FULL_METADATA_NOT_INSPECTED",
     "phonetic_annotation_status": "NONE_REPORTED",
     "coda_coverage_status": "NOT_ESTABLISHED",
-    "acceptance_criteria": "Inspect the dataset configuration and full metadata; verify exact speaker IDs, origin cities, age/gender fields, sample counts and license notices; obtain an auditable sample of audio/transcript rows; quantify orthographic coda contexts by speaker and topic; manually annotate a balanced subset for segment boundaries and vowel/coda context; do not treat orthographic coda counts as acoustic evidence."
+    "acceptance_criteria": "Inspect the dataset configuration and full metadata; verify exact speaker IDs, origin cities, age/gender fields, sample counts and license notices; obtain an auditable sample of audio/transcript rows; quantify orthographic coda contexts by speaker and topic; manually annotate a balanced subset for segment boundaries and vowel/coda context; do not treat orthographic coda counts as acoustic evidence.",
+    "related_paper": "Lovenia et al. (2024), SEACrowd: A Multilingual Multimodal Data Hub and Benchmark Suite for Southeast Asian Languages",
+    "related_paper_url": "https://arxiv.org/abs/2406.10118"
   }
 ]
