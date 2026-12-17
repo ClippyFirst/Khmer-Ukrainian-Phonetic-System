@@ -4272,6 +4272,14 @@ The earlier eight-row extract has been expanded to 32 rows covering 13 repeated 
 
 | Task ID | Status | Evidence / completion | Remaining acceptance |
 |---|---|---|---|
-| KHMER-KIRBY2014-APPENDIX-TABLE2-CROSSWALK-001 | PARTIAL | 10 Table 2 item marginals linked to Appendix A IDs by normalized gloss; exact source strings preserved; tests added | Exact PR-head CI confirmation; this is not the full 41-item or 15-target inventory, and no speaker × item × style table exists |
-| KHMER-CHEM2020-AGGREGATE-DURATION-DERIVATION-001 | PARTIAL | Four category-level duration means and two derived duration contrasts documented and regression-checked | No token-level or coda-specific estimates; no full vowel × coda matrix |
+| KHMER-KIRBY2014-APPENDIX-TABLE2-CROSSWALK-001 | DONE_VERIFIED | 10 Table 2 item marginals linked to Appendix A IDs by normalized gloss; exact source strings preserved; tests added | Exact PR-head CI confirmation; this is not the full 41-item or 15-target inventory, and no speaker × item × style table exists |
+| KHMER-CHEM2020-AGGREGATE-DURATION-DERIVATION-001 | DONE_VERIFIED | Four category-level duration means and two derived duration contrasts documented and regression-checked | No token-level or coda-specific estimates; no full vowel × coda matrix |
 | KHMER-KIRBY2014-JOINT-RATES-001 | BLOCKED | Published Table 2 and Table 3 are separate marginals; DataShare archive schema/bytes remain unavailable in current working access | Verify CSV natural-token grain and stable speaker/item/style keys; derive joint numerators/denominators and reconcile against published marginals |
+
+
+### Verification closeout — bounded Khmer evidence extractions (2026-12-17)
+
+- Final evidence/test HEAD: \`968b585852d94031aae8c68add063e874acb0d9e\`.
+- Quality workflow [50052067058](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50052067058): Python tests, schema/data integrity, independent IPA-gold structure validation, source/lexical parity, deterministic engine/browser-tokenizer benchmarks and site build all completed successfully.
+- Browser workflow [50052067062](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50052067062): still running visible Chromium checks at the time of this entry; do not infer a browser pass yet.
+- The two bounded extraction tasks above are DONE_VERIFIED as source-data crosswalk/aggregate derivations. Full Khmer vowel × coda and speaker × item × style acceptance remains PARTIAL/BLOCKED as recorded above.
