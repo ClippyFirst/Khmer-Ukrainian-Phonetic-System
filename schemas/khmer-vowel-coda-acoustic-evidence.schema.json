@@ -352,7 +352,8 @@
         "phonological_parse_status",
         "acoustic_measurements_linked_to_items",
         "coda_labels_assigned",
-        "acceptance_criteria"
+        "acceptance_criteria",
+        "supplementary_data"
       ],
       "properties": {
         "source_id": {
@@ -475,6 +476,83 @@
         },
         "acceptance_criteria": {
           "type": "string"
+        },
+        "supplementary_data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "doi",
+            "handle",
+            "item_url",
+            "rights",
+            "license_url",
+            "license_status",
+            "full_manifest_file_count",
+            "production_files",
+            "data_description",
+            "binary_acquisition_status",
+            "file_schema_inspection_status"
+          ],
+          "properties": {
+            "doi": {
+              "const": "10.7488/ds/319"
+            },
+            "handle": {
+              "const": "https://hdl.handle.net/10283/878"
+            },
+            "item_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "rights": {
+              "const": "Creative Commons Attribution 4.0 International"
+            },
+            "license_url": {
+              "const": "https://creativecommons.org/licenses/by/4.0/legalcode"
+            },
+            "license_status": {
+              "const": "VERIFIED_FROM_LINKED_END_USER_LICENSE_AND_ITEM_METADATA"
+            },
+            "full_manifest_file_count": {
+              "const": 10
+            },
+            "production_files": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "size"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "enum": [
+                      "dur.csv",
+                      "f11.csv",
+                      "produc.R"
+                    ]
+                  },
+                  "size": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "data_description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "binary_acquisition_status": {
+              "const": "NOT_ACQUIRED"
+            },
+            "file_schema_inspection_status": {
+              "const": "NOT_INSPECTED"
+            }
+          }
         }
       }
     }
