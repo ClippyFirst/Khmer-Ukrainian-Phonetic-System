@@ -526,3 +526,18 @@ Structured record: `data/khmer/kirby2018-onset-f0-evidence.json`. No raw data, p
 - Evidence commit `8bea10e726b173fee5db963246f20d3907d3379f): Quality [50009054301 — SUCCESS, attempt 2](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50009054301), 615 tests + 70 subtests; Browser smoke [50009066091 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50009066091), 52 tests.
 - The new PDF-specific schema and regression checks passed. The exact PDF access/structure evidence is now source-linked and schema-validated.
 - The ZIP manifest, Khmer-specific CSV fields, raw measurements and dataset rights remain unverified. No numeric values were committed from the CF0 tables because the extracted statistic label remains ambiguous.
+
+
+## 2026-12-17 — Token-level availability audit
+
+### Chem (2020): bounded acoustic sample, not a recoverable lexical × coda table
+
+The full article confirms 21 speakers (12 women) in the initial 168-item screening, then four selected Phnom Penh speakers (two women, ages 20–50) for the acoustic task. The four read 61 lexical items three times in a formal-reading procedure (732 planned target productions; the paper does not report the actual analyzed token count). Praat 6.0.36 segmentation and automatic alignment are reported; F1, F2 and vowel duration are measured. However, the article does not publish the 61-word list, a word-to-vowel/series/coda/position mapping, per-speaker/per-item measurements, or a token-level exclusion/substitution list. It reports general coda effects and shorter closed syllables; short diphthongs are said to occur in /-h, -k, -ʔ/ contexts, but no coda-specific effect estimates are given. Unfamiliar words caused unnatural stress/duration or refusals, and some gaps were filled using the same vowel from other words/sentences. Accordingly this source is a bounded acoustic observation, not a complete lexical/acoustic cross-product. See printed pp.104–112, especially methods pp.104–107 and coda/duration pp.108–112.
+
+### Chem (2026): high-value open-access thesis lead, not yet extracted
+
+The University of Cologne repository abstract describes laboratory recordings, a spontaneous-speech corpus and a news-broadcast corpus, including /r/ lenition/loss, vowel reduction, breathy phonation, and style/prosodic conditioning. The thesis record offers a 46 MB open-access PDF, but only the abstract and metadata were inspected in this pass. No exact speaker/item/style rates, coda-conditioned formant/duration table, corpus file manifest, or recording-data license was verified. The thesis is now explicitly marked as an abstract-level source lead; no measurements are inferred from its abstract.
+
+### Kirby (2014): supplementary production data located
+
+Edinburgh DataShare DOI 10.7488/ds/319 confirms CC BY 4.0 and ten files, including anonymised production/perception CSV data and R analysis code. The named files include `dur.csv`, `f11.csv`, and `produc.R`, but their internal schemas have not yet been inspected. The published tables remain separate marginals: Table 2 is item × style and Table 3 is speaker × style. The requested speaker × item × style rates remain **NOT_EXTRACTED** until the production CSVs and script are acquired, parsed, and their computed marginals reconcile with the paper. No data rows have been fabricated or reconstructed from the marginal tables.
