@@ -16,7 +16,7 @@ def needs_crosscheck(result: dict[str, Any]) -> bool:
     tier = str(result.get("confidence_tier", "")).upper()
     if tier in {"C", "D"}:
         return True
-    for key in ("status", "ipa_status", "phonology_status", "prosody_status",
+    for key in ("ipa_status", "phonology_status", "prosody_status",
                 "profile_status", "ukrainian_status"):
         value = result.get(key)
         if value is None:
@@ -109,7 +109,7 @@ class CrossCheckEngine:
             comparable = (
                 isinstance(primary_ipa, str) and bool(primary_ipa.strip())
                 and not any(marker in primary_ipa for marker in ("⟦", "???", "?"))
-                and primary_status in _ESTABLISHED
+                and (primary_status in _ESTABLISHED or str(result.get("confidence_tier", "")).upper() in {"A", "B"})
             )
             if comparable:
                 left = unicodedata.normalize("NFC", primary_ipa).strip().strip("/[]").strip()
