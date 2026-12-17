@@ -626,3 +626,20 @@ The Hugging Face dataset card reports 5,629 clips from 79 anonymous per-device s
 ### 11.1. Viewer-level repeated-item candidate queue — 2026-12-17
 
 The public Dataset Viewer pages p=0, p=1 and p=56 support a manually transcribed 32-row candidate extract covering 13 repeated `sentence_id` prompts. Every selected sentence contains orthographic រ, and each prompt is represented by at least two anonymous per-device IDs in the inspected pages. The sample preserves raw region strings/missingness and viewer durations. It does **not** resolve audio filenames, identify human speakers, label phonetic /r/, or supply vowel/coda measurements or style contrasts. It supports device × item queue construction only; Khmer /r/ rates and vowel × coda remain PARTIAL.
+
+
+## 2026-12-17 — Descriptive extraction from existing evidence (no new access)
+
+### Kirby (2014) Appendix A × Table 2 crosswalk
+
+The ten item-rate rows in Table 2 have been joined to ten of the 41 Appendix A reading items by normalized source gloss. The crosswalk is \`data/khmer/kirby2014-appendix-item-rate-crosswalk.csv\`; both source transcription strings remain verbatim, with no conversion to Khmer orthography, project IPA or coda labels.
+
+The ten item marginals have unweighted means of 90.3% reading and 29.9% colloquial /r/ realization (60.4 percentage-point difference). Across the 16 speaker marginals, the unweighted means are 91.3125% and 31.0625% (60.25 pp); colloquial speaker values range from 0% to 97%. These are means of proportions, not pooled token rates. Joint speaker × item × style remains NOT_EXTRACTED.
+
+See \`docs/research/KIRBY2014-EXISTING-MARGINALS-CROSSWALK-2026-12-17.md\`. The 41-item list remains an unparsed, bounded /CrV/ sample, not a full vowel × coda inventory.
+
+### Chem (2020) aggregate durations
+
+Source-reported category means: short monophthong 76 ms, long monophthong 204 ms, short diphthong 130 ms, long diphthong 215 ms. Derived category differences: 128 ms for long vs short monophthongs and 85 ms for long vs short diphthongs. These are aggregate category comparisons only; no per-coda estimates or per-token rows are published. See \`docs/research/CHEM2020-AVAILABLE-ACOUSTIC-AGGREGATES-2026-12-17.md\`.
+
+No new contextual vowel × coda cell is promoted to gold or runtime behavior. The full lexical, profile, coda, stress/harmony and acoustic cross-product remains PARTIAL.
