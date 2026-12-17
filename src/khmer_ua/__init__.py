@@ -67,7 +67,7 @@ from .word_boundaries import BoundaryEvidence, BoundaryCandidate, WordBoundaryAn
 from .orthographic_structure import KhmerOrthographicComponent, KhmerOrthographicScan, scan_orthographic_components
 from .orthographic_syllables import KhmerOrthographicSyllable, KhmerOrthographicSyllableParse, parse_orthographic_syllables
 from .rule_engine import RuleBasedKhmerEngine
-from .hybrid import HybridKhmerEngine, create_hybrid_engine, make_khmerphonemizer_backend, make_mekongphon_backend, make_command_backend
+from .hybrid import HybridKhmerEngine, create_hybrid_engine, make_khmerphonemizer_backend, make_mekongphon_backend, make_command_backend\nfrom .crosscheck import CrossCheckEngine, needs_crosscheck
 
 __all__ = [
     "analyze",
@@ -152,5 +152,5 @@ __all__ = [
     "create_hybrid_engine",
     "make_khmerphonemizer_backend",
     "make_mekongphon_backend",
-    "make_command_backend",
+    "make_command_backend",\n    "CrossCheckEngine",\n    "needs_crosscheck",
 ]
