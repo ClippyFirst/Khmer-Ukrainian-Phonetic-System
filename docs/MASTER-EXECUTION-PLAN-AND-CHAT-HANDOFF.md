@@ -3,7 +3,7 @@
 - Added `src/khmer_ua/crosscheck.py`: primary-first confidence gate; invokes a language-matched verifier only for explicit uncertainty, missing/placeholder IPA, partial/unestablished layers or C/D evidence tiers. Candidate is provenance-bearing and always provisional; primary IPA/Ukrainian fields remain unchanged.
 - Added regression coverage for skip-on-confident, invoke-on-uncertain, verifier failure isolation, language mismatch and uncertainty markers.
 - Reused the existing pinned Khmer MekongPhon backend (`byumatrixlab/khmer-ipa`, revision `20e069d384b240da76320e1569958568c12a54bc`); did not duplicate model assets or claim model accuracy. Existing browser inference remains user-triggered.
-- Branch `feat/mekongphon-crosscheck-confidence-gate-2026-12-17`, based on main `c72c5c4cd5115b9a01a9b24ed14463e073727989`. Exact-head CI pending. This is Python integration infrastructure; production browser behavior unchanged.
+- Branch `feat/mekongphon-crosscheck-confidence-gate-2026-12-17`, based on main `c72c5c4cd5115b9a01a9b24ed14463e073727989`. Exact-head CI PASS on `2d1207da7f8a47baf669bf7587560f42de315dda`: Quality checks #50100136035, browser smoke #50100136142, shared Khmer IPA benchmark #50100136216, khPOS #50100136068 and upstream Rust comparison #50100136246 all SUCCESS. This is Python integration infrastructure; production browser behavior unchanged.
 - Acceptance still requires independent, profile-matched Phnom Penh IPA adjudication; no gold or accuracy claims are added.
 
 ## Current continuation: deterministic neural-distilled Khmer IPA engine — 2026-11-25
