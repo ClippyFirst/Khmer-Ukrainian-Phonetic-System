@@ -995,3 +995,9 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - The initial Quality workflow attempt was cancelled during job setup; rerunning that job completed successfully. The successful result is attempt 2 on the same evidence commit.
 - No runtime, generated pronunciation output, IPA gold, Ukrainian mapping, audio or raw supplementary dataset files changed.
 - The ZIP and its license remain blocked; the PDF inspection is a bounded evidence improvement, not completion of the full Khmer vowel-series × coda × position matrix.
+
+
+### 2026-12-17 — Khmer acoustic and /r/ data-access update
+- Chem (2020) was re-audited from full text: four retained Phnom Penh speakers, 61 lexical items, three planned formal-reading repetitions; F1/F2/duration, but only aggregate results and no published word list or speaker×item×coda measurement rows. Closed-syllable and coda effects are qualitative/aggregate only. Status remains PARTIAL.
+- Chem (2026) thesis is a high-value open-access lead for /r/ lenition/loss, vowel reduction and style/prosodic conditioning across laboratory, spontaneous and broadcast corpora. Only repository abstract/metadata were inspected; 46 MB full text and corpus rights/assets remain unverified. Do not infer measurements from the abstract.
+- Kirby (2014) supplement DOI 10.7488/ds/319: DataShare confirms CC BY 4.0 and 10 files including `dur.csv`, `f11.csv`, `produc.R`. Published Table 2 and Table 3 are separate marginals; joint speaker×item×style rates remain NOT_EXTRACTED pending file acquisition and schema inspection.
