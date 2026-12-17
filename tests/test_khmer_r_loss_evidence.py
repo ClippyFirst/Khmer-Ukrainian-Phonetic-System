@@ -100,3 +100,13 @@ def test_kirby_audio_archive_is_licensed_but_not_yet_inspected():
     assert audio["files_downloaded"] is False
     assert audio["folder_mapping_to_analyzed_sample"] == "UNVERIFIED"
     assert "speaker × item × style" in audio["acceptance_criteria"]
+
+
+def test_kirby_paper_token_counts_and_segmentation_scope_are_recorded():
+    audio = load_register()["related_audio_dataset"]
+    design = audio["paper_design"]
+    assert design["recorded_tokens_segmented"] == 2664
+    assert design["obstruent_onset_subset_tokens"] == 2099
+    assert design["nuclear_vowel_measurement_timepoints"] == 11
+    assert {"onset", "excrescent vocalism", "rime nucleus", "coda"} <= set(design["segment_labels_reported"])
+    assert "four consistent /r/-retaining speakers" in design["token_count_scope_note"]
