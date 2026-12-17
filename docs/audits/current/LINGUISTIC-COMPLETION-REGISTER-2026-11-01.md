@@ -4242,3 +4242,8 @@ No raw measurements, supplementary files, IPA gold or runtime pronunciation rule
 - Common Voice Scripted Speech 28.0 Khmer added (20.42 MB, CC0-1.0, 2026-12-14). Clip/speaker counts and dialect profile remain unverified; no re-hosting or speaker identification.
 - Registry: 92 unique IDs. Added regression test for source-ID uniqueness, candidate status, unacquired payload and no reported phonetic gold.
 - No research matrix cell was promoted to complete. Khmer vowel × coda and /r/ remain PARTIAL.
+
+
+## 2026-12-17 completion register: iAny viewer-level speaker-item evidence
+
+Viewer pages 0, 1, 2 and 56 reveal row-level speaker IDs, sentence_id, demographic fields, region and duration_ms. Repeated sentence IDs across anonymous speakers provide a plausible speaker × item key for a read-speech annotation subset. Raw region labels vary (PP, Phnom Penh, Phnom penh, Takeo) and some are null; normalize only after preserving original values. No controlled colloquial style or phonetic labels are reported. Added registry observations and regression test; Khmer /r/ remains PARTIAL.
