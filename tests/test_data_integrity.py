@@ -322,7 +322,7 @@ def test_common_voice_28_khmer_candidate_records_validated_and_unresolved_covera
     assert stats["pending_sentences"] == 4588
     assert stats["gender_declared_speakers"] == 0
     assert source["license"] == "CC0-1.0"
-    assert "no-rehosting" in source["limitations"]
-    assert "no-speaker-identification" in source["limitations"]
+    assert "re-hosting/redistribution" in source["limitations"]
+    assert "speaker identification/re-identification" in source["limitations"]
     assert source["phonetic_annotation_status"] == "NONE_REPORTED"
     assert source["files_downloaded"] is False
