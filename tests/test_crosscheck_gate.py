@@ -47,6 +47,16 @@ def test_comparable_candidates_report_exact_agreement_without_promotion():
     assert result["ipa"] == "kʰmae"
 
 
+def test_candidate_status_is_normalized_to_partial_provisional():
+    primary = Engine({"ipa": None, "ipa_status": "NOT_ESTABLISHED"})
+    result = CrossCheckEngine(
+        primary, lambda text: {"ipa": "kʰa", "status": "candidate", "provenance": {"engine": "existing-km-provider"}},
+        language="km", verifier_language="km",
+    ).analyze("test")
+    assert result["crosscheck"]["status"] == "CANDIDATE_AVAILABLE"
+    assert result["crosscheck"]["candidate"]["provider_status"] == "PARTIAL"
+
+
 def test_verifier_rejects_unsupported_candidate_kind():
     primary = Engine({"ipa": None, "ipa_status": "NOT_ESTABLISHED"})
     result = CrossCheckEngine(
