@@ -24,7 +24,7 @@ def test_kirby2018_onset_f0_evidence_is_source_linked_and_bounded():
     assert data["study_scope"]["participants"] == 14
     assert data["study_scope"]["female_speakers"] == 5
     assert len(data["study_scope"]["target_syllables"]) == 10
-    assert data["study_scope"]["target_utterances"] == 60
+    assert data["study_scope"]["target_utterances_per_speaker"] == 60
     assert data["study_scope"]["conditions"] == ["isolation", "controlled alternative-question carrier phrase"]
 
 

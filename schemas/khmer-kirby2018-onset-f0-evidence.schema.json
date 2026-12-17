@@ -71,7 +71,7 @@
         "vowel_sets",
         "repetitions_per_item_per_condition",
         "conditions",
-        "target_utterances",
+        "target_utterances_per_speaker",
         "carrier_context",
         "recording"
       ],
@@ -118,14 +118,14 @@
             "controlled alternative-question carrier phrase"
           ]
         },
-        "target_utterances": {
-          "const": 60
-        },
         "carrier_context": {
           "type": "string"
         },
         "recording": {
           "type": "string"
+        },
+        "target_utterances_per_speaker": {
+          "const": 60
         }
       }
     },

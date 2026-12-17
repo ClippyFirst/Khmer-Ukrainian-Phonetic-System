@@ -52,9 +52,9 @@
       "isolation",
       "controlled alternative-question carrier phrase"
     ],
-    "target_utterances": 60,
     "carrier_context": "Target follows ថា /tha:/ ‘say, speak’; alternative question of the form ‘Do I/you/s/he say/read/write X or Y?’; controlled read speech, not spontaneous conversation.",
-    "recording": "Beyerdynamic Opus 55.18 Mk II headset microphone and SpeechRecorder."
+    "recording": "Beyerdynamic Opus 55.18 Mk II headset microphone and SpeechRecorder.",
+    "target_utterances_per_speaker": 60
   },
   "measurements": {
     "vot_definition": "Interval from stop release to onset of periodic voicing.",
