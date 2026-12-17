@@ -3639,3 +3639,8 @@ The Khmer registry now contains 92 unique records. Newly added: DDD V3 Parts 2, 
 ## 2026-12-17 iAny public viewer refinement
 
 Hugging Face viewer pages p=0, 1, 2 and 56 expose row-level speaker, sentence_id, gender, age_band, region and duration_ms. Sample pages show repeated sentence_id values across speakers, at least six anonymous IDs, and raw region strings PP / Phnom Penh / Phnom penh / Takeo plus null. This provides a concrete possible speaker × item join key for read-speech /r/ annotation, but does not establish complete metadata coverage, pronunciation labels or colloquial style. Preserve raw region labels and missingness. Added a targeted regression test; source remains unacquired and candidate-only.
+
+
+## 2026-12-17 iAny annotation queue artifact
+
+Added data/khmer/iany_viewer_r_candidate_preview.csv: eight viewer-observed metadata rows, four repeated sentence IDs × two anonymous speakers, selected for orthographic រ. Preserves raw region and missing values, row duration and viewer page. No audio filename or phonetic /r/ realization is asserted. Companion README records CC BY-SA 4.0 attribution/share-alike and no-reidentification terms; regression test checks all boundaries. This gives a bounded read-speech annotation queue for speaker × item analysis only.
