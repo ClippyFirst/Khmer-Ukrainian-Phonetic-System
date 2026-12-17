@@ -1140,3 +1140,8 @@ Created data/khmer/iany_viewer_r_candidate_preview.csv from eight explicitly ins
 - New bounded iAny sample extract: data/khmer/iany_viewer_r_candidate_preview.csv, eight viewer rows, four repeated sentence IDs × two anonymous speakers. It is orthographic រ search material only; no phonetic /r/ labels, IPA, coda analysis, audio file resolution or colloquial style. Companion README records CC BY-SA 4.0 attribution/share-alike and no-reidentification conditions. Regression test checks row counts, repeated IDs, exact grapheme counts and limits.
 - Khmer source registry contains 92 unique IDs. iAny dataset card plus public bucket inventory and viewer previews establish a practical speaker × item read-speech annotation path, not completed rates. DDD V3 Parts 2, 3, 5, 6, 7 and Common Voice 28.0 remain candidate corpora; Part 4 remains unregistered pending a stable direct record.
 - No raw corpus archive was downloaded; no research matrix cell was promoted to DONE. Khmer vowel × coda and /r/ remain PARTIAL.
+
+
+## Verification correction after iAny preview regression test
+
+The latest handoff head tested was 3e1ee698a72c8b1867cb2c5d4f3c5519aeb81c14. Quality run 50043124904 passed 635 Python tests + 70 subtests, including the new eight-row iAny preview extract checks. Browser run 50043124958 passed 52 Chromium tests. Both workflows concluded SUCCESS. PR #624 remains mergeable, 156 commits ahead / 0 behind. The earlier 634-test count above belongs to the immediately preceding head and is superseded by this verification.
