@@ -613,3 +613,12 @@ The Hugging Face README for Digital-Divide-Data/khmer-speech-dataset (arXiv:2406
 
 
 **Identifier correction (2026-12-17):** arXiv:2406.10118 / DOI 10.48550/arXiv.2406.10118 identifies the SEACrowd paper linked by the dataset card, not the Digital Divide Data dataset itself. The source registry now stores it as related-paper metadata; no dataset DOI is claimed.
+
+
+## 11. iAny Khmer Voice — multi-speaker candidate, not phonetic gold
+
+The Hugging Face dataset card reports 5,629 clips from 79 anonymous per-device speaker IDs, 5.3 hours, 16 kHz mono WAV, 611 MB and CC BY-SA 4.0. Fields include audio, sentence, speaker, sentence_id, gender, age_band, region and duration_ms. The iAny contribution page says speakers read short Khmer sentences and explicitly opt in to public release; parent/guardian permission is required for contributors under 18.
+
+**Evidence status:** CANDIDATE_AUDIO_RESOURCE_NOT_PHONETIC_GOLD. No IPA, phoneme, syllable, vowel/coda, formant, tone/phonation or prosodic annotation is supplied. No controlled reading-versus-colloquial contrast is documented; sentence coverage may be unbalanced and region metadata may be null. This corpus can support a manually annotated multi-speaker sample but does not itself fill a vowel × coda cell or style-conditioned /r/ rate.
+
+**Acceptance gate:** inspect full metadata and audio; verify per-speaker sentence coverage and region/gender/age missingness; stratify without re-identifying contributors; manually annotate balanced /r/ and vowel/coda samples; preserve missingness, consent provenance and CC BY-SA 4.0 share-alike/attribution.
