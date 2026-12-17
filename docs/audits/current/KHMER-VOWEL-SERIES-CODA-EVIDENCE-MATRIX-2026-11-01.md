@@ -590,3 +590,14 @@ The 2,664 segmented tokens follow the paper's exclusion of four consistent /r/-r
 - Quality [50016786596 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50016786596): 628 tests + 70 subtests passed. This includes the Chem (2020) bounded vowel/coda evidence, Chem (2026) repository inventory, Kirby (2014) 41-item wordlist, 2,664/2,099 token-count reconciliation, supplementary CSV schema, audio archive metadata and cross-table consistency tests.
 - Browser [50016786607 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50016786607): 52 passed.
 - Earlier test attempts exposed only stale assertion wording while the source-scope records were refined; those assertions were corrected and the exact tested head passed. No runtime pronunciation code, generated data, IPA gold, Ukrainian mapping or raw audio changed. A documentation-only closeout commit follows this tested code/data head.
+
+
+## 9. Kirby (2014) production/audio archive — manifest verified, payload not inspected
+
+The official Edinburgh DataShare production supplement [DOI 10.7488/ds/319](https://datashare.ed.ac.uk/items/9a9fa51d-ce4f-4685-9e39-af3fd0a436d3) lists ten files. Relevant production materials are dur.csv (277.05 KB), f11.csv (8.43 MB), and produc.R (40.09 KB); the record describes anonymised production/perception CSVs and R analysis code. The linked End-user Licence was opened and identifies CC BY 4.0.
+
+The separate [audio archive, DOI 10.7488/ds/321](https://datashare.ed.ac.uk/items/fe218489-ad49-4986-b175-721cb9959500/full), lists items.zip (461.93 MB; MD5 8688e68e76e8269b8bbf5d19020a230b). Its full metadata states CC BY 4.0 and describes 16 subject directories containing WAV recordings and Praat TextGrid, Pitch, Formant and PointProcess files.
+
+**Evidence status:** MANIFEST_AND_LICENSE_VERIFIED; BINARY_PAYLOAD_NOT_ACQUIRED; CSV_SCHEMA_NOT_INSPECTED; TEXTGRID_TIERS_NOT_INSPECTED; SPEAKER_ID_MAPPING_NOT_VERIFIED. The current execution environment could not retrieve binary bitstreams (outbound DNS/network unavailable; web reader rejects the binary endpoints; Firecrawl request refused for insufficient credits). This does not indicate that the DataShare items are access-restricted.
+
+**Acceptance gate:** acquire the two archives; inspect dur.csv, f11.csv, produc.R; verify subject IDs, item/style keys, repetitions and failed trials; reconcile observed rows with 2,664 segmented tokens and 2,099 obstruent-onset tokens; then compute joint speaker × item × style rates. No rates are inferred from published marginal tables.
