@@ -45,11 +45,13 @@
     "year": 2020,
     "doi": "10.61945/cjbar.2020.2.2.3",
     "url": "https://www.cjbar.rupp.edu.kh/index.php/cjbar/article/view/36",
-    "scope": "Phnom Penh acoustic vowel system; 21 source-reported monophthongs and 13 diphthongs; class/register and coda effects",
+    "scope": "Phnom Penh acoustic vowel system; 21 source-reported monophthongs and 13 diphthongs; class/register and coda effects Full-text audit: 61 items × 3 planned formal-reading repetitions from four retained speakers (732 planned target productions, actual analyzed token count unreported); F1/F2 and duration are reported in aggregate, with no published 61-item list or word-to-vowel/coda/register map. Closed-syllable shortening and general coda effects are reported, but not quantified by coda identity.",
     "status": "PRIMARY_PHONETIC_SOURCE",
     "full_text_url": "https://www.cjbar.rupp.edu.kh/index.php/cjbar/article/download/36/32",
     "method": "21 speakers screened with 168 items; four speakers (two female) selected for acoustic analysis; 61 lexical items, three formal-reading repetitions",
-    "limitations": "No exhaustive consonant-series × vowel × coda cross-table; /i/ omitted from acoustic sample; Standard Khmer and Phnom Penh contrasts differ; source transcription is not project gold"
+    "limitations": "No exhaustive consonant-series × vowel × coda cross-table; /i/ omitted from acoustic sample; Standard Khmer and Phnom Penh contrasts differ; source transcription is not project gold",
+    "coda_data_status": "AGGREGATE_ONLY",
+    "item_level_acoustic_data": "NOT_PUBLISHED"
   },
   {
     "id": "henderson1952",
@@ -215,12 +217,56 @@
     "year": 2015,
     "doi": "10.7488/ds/319",
     "url": "https://datashare.ed.ac.uk/items/9a9fa51d-ce4f-4685-9e39-af3fd0a436d3",
-    "scope": "DataShare metadata describes KlattGrid files used to generate perceptual stimuli, anonymised perception and production CSV data, plots and R analysis code. The record lists 10 original files. Verified listed examples: kuu.zip (21.39 KB; MD5 7fd0cfa9c7c595009781c15e5a109bcd), kaa.zip (35.86 KB; MD5 e4e3d795ffaee20ab6f97bad0d3b4fc4), kuu.csv (207.89 KB; MD5 1dde9f31baeea0856dcc8144a14a6b1d), kaa.csv (274.57 KB; MD5 2fcbd576ddb055ad74e94e4a290b4703), kruuRespBySubject.pdf (517.92 KB; MD5 ba794f0c1894ed58d683c5eed6d6d419).",
+    "scope": "DataShare metadata describes KlattGrid files used to generate perceptual stimuli, anonymised perception and production CSV data, plots and R analysis code. The record lists 10 original files. Verified listed examples: kuu.zip (21.39 KB; MD5 7fd0cfa9c7c595009781c15e5a109bcd), kaa.zip (35.86 KB; MD5 e4e3d795ffaee20ab6f97bad0d3b4fc4), kuu.csv (207.89 KB; MD5 1dde9f31baeea0856dcc8144a14a6b1d), kaa.csv (274.57 KB; MD5 2fcbd576ddb055ad74e94e4a290b4703), kruuRespBySubject.pdf (517.92 KB; MD5 ba794f0c1894ed58d683c5eed6d6d419). Full DataShare record confirms CC BY 4.0 and 10 files: kuu.zip, kaa.zip, kuu.csv, kaa.csv, kruuRespBySubject.pdf, kraaRespBySubject.pdf, dur.csv, f11.csv, percep.R, produc.R. Published Table 2 and Table 3 are separate item×style and speaker×style marginals; joint speaker×item×style rates remain unextracted until the production CSVs and R script are inspected.",
     "status": "SUPPORTING_RESEARCH_DATA",
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "limitations": "Supporting research data only, not a standalone pronunciation lexicon or independently adjudicated IPA gold. Perceptual CSVs and synthetic KlattGrid stimuli must not be mistaken for natural speech recordings or natural-production measurements. The complete 10-file bundle has not been downloaded or inspected; variable schemas and row-level provenance remain unreviewed. Do not derive a universal tone convention from a bounded /r/-loss experiment.",
-    "provenance": "Edinburgh DataShare full item metadata identifies James Kirby, Phnom Penh coverage and July–August 2011 temporal coverage, links the files to Kirby (2014), and states CC BY 4.0. The dataset contains anonymised production/perception data, KlattGrid stimulus material, plots and R code. It is separate from the natural audio/TextGrid archive at DOI 10.7488/ds/321."
+    "provenance": "Edinburgh DataShare full item metadata identifies James Kirby, Phnom Penh coverage and July–August 2011 temporal coverage, links the files to Kirby (2014), and states CC BY 4.0. The dataset contains anonymised production/perception data, KlattGrid stimulus material, plots and R code. It is separate from the natural audio/TextGrid archive at DOI 10.7488/ds/321.",
+    "file_inventory": [
+      {
+        "name": "kuu.zip",
+        "size": "21.39 KB"
+      },
+      {
+        "name": "kaa.zip",
+        "size": "35.86 KB"
+      },
+      {
+        "name": "kuu.csv",
+        "size": "207.89 KB"
+      },
+      {
+        "name": "kaa.csv",
+        "size": "274.57 KB"
+      },
+      {
+        "name": "kruuRespBySubject.pdf",
+        "size": "517.92 KB"
+      },
+      {
+        "name": "kraaRespBySubject.pdf",
+        "size": "524.07 KB"
+      },
+      {
+        "name": "dur.csv",
+        "size": "277.05 KB"
+      },
+      {
+        "name": "f11.csv",
+        "size": "8.43 MB"
+      },
+      {
+        "name": "percep.R",
+        "size": "20.39 KB"
+      },
+      {
+        "name": "produc.R",
+        "size": "40.09 KB"
+      }
+    ],
+    "access_status": "PUBLIC_DATASET_METADATA_AND_CC_BY_4_0_VERIFIED; FILES_NOT_DOWNLOADED",
+    "joint_rates_status": "NOT_EXTRACTED; production CSV internal schema not inspected"
   },
   {
     "id": "cucchiarini1996-agreement",
@@ -1087,14 +1133,16 @@
     "author": "Vatho Chem",
     "year": 2026,
     "url": "https://kups.ub.uni-koeln.de/81756/",
-    "scope": "PhD thesis, University of Cologne; Central Khmer / Phnom Penh and surrounding provinces. Segmental, syllabic and word-level reduction across laboratory recordings, spontaneous speech and news broadcast corpus; /r/ lenition/loss, devoicing, breathy phonation, vowel reduction, weak first-syllable compression/deletion, and frequency-sensitive word-duration reduction.",
+    "scope": "PhD thesis, University of Cologne; Central Khmer / Phnom Penh and surrounding provinces. Segmental, syllabic and word-level reduction across laboratory recordings, spontaneous speech and news broadcast corpus; /r/ lenition/loss, devoicing, breathy phonation, vowel reduction, weak first-syllable compression/deletion, and frequency-sensitive word-duration reduction. Public KUPS abstract only: identifies /r/ lenition/loss, vowel reduction, breathy phonation and style/prosody conditioning across three newly collected corpora. Exact speaker × item × style rates, coda-conditioned F1/F2/duration tables, lexical lists, raw audio access and corpus rights remain unverified pending full-text/data inspection.",
     "status": "PRIMARY_PHONETIC_SOURCE_PROFILE_SPECIFIC",
     "method": "Corpus-based acoustic and computational phonetic study; source page describes laboratory, spontaneous-speech and news-broadcast corpora, forced alignment, generalized additive models and classifiers.",
     "limitations": "Full PDF is available at the recorded URL, but item-level extraction of speaker/style-specific /r/ rates, token counts and lexical locators remains incomplete. The abstract confirms Central Khmer/Phnom Penh and surrounding provinces, laboratory, spontaneous-speech and news-broadcast corpora, /r/ lenition/loss, devoicing, breathy phonation, vowel reduction and weak-syllable reduction. Open-access availability is not a licence grant for bulk data reuse; no item-level IPA values are inferred, and no corpus annotations or audio are redistributed.",
     "full_text_url": "http://kups.ub.uni-koeln.de/81756/1/Vatho_Chem_Phonetic_reduction_in_Central_Khmer_Dissertation_KUPS.pdf",
     "full_text_size_mb": 46,
     "full_text_review_status": "AVAILABLE_PDF_ITEM_LEVEL_EXTRACTION_INCOMPLETE",
-    "rights_status": "OPEN_ACCESS_LABEL_LICENSE_UNVERIFIED"
+    "rights_status": "THESIS_OPEN_ACCESS; RIGHTS_FOR_LABORATORY/SPONTANEOUS/NEWS_RECORDINGS_NOT_ESTABLISHED",
+    "access_status": "OPEN_ACCESS_THESIS_METADATA_AND_ABSTRACT_REVIEWED; 46 MB full text not inspected",
+    "data_status": "Abstract describes laboratory, spontaneous-speech and news-broadcast corpora plus pronunciation dictionary; no speaker/item tables, raw corpus assets, or token-level /r/ and vowel-coda measurements verified."
   },
   {
     "id": "cldr-rbnf-km",
