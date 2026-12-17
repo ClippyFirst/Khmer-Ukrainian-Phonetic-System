@@ -622,3 +622,7 @@ The Hugging Face dataset card reports 5,629 clips from 79 anonymous per-device s
 **Evidence status:** CANDIDATE_AUDIO_RESOURCE_NOT_PHONETIC_GOLD. No IPA, phoneme, syllable, vowel/coda, formant, tone/phonation or prosodic annotation is supplied. No controlled reading-versus-colloquial contrast is documented; sentence coverage may be unbalanced and region metadata may be null. This corpus can support a manually annotated multi-speaker sample but does not itself fill a vowel × coda cell or style-conditioned /r/ rate.
 
 **Acceptance gate:** inspect full metadata and audio; verify per-speaker sentence coverage and region/gender/age missingness; stratify without re-identifying contributors; manually annotate balanced /r/ and vowel/coda samples; preserve missingness, consent provenance and CC BY-SA 4.0 share-alike/attribution.
+
+### 11.1. Viewer-level repeated-item candidate queue — 2026-12-17
+
+The public Dataset Viewer pages p=0, p=1 and p=56 support a manually transcribed 32-row candidate extract covering 13 repeated `sentence_id` prompts. Every selected sentence contains orthographic រ, and each prompt is represented by at least two anonymous per-device IDs in the inspected pages. The sample preserves raw region strings/missingness and viewer durations. It does **not** resolve audio filenames, identify human speakers, label phonetic /r/, or supply vowel/coda measurements or style contrasts. It supports device × item queue construction only; Khmer /r/ rates and vowel × coda remain PARTIAL.
