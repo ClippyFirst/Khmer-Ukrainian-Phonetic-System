@@ -119,3 +119,18 @@ def test_kirby_analyzed_sample_count_matches_archive_speaker_count_as_a_planned_
     assert design["recorded_tokens_segmented"] == 2664
     assert design["missing_trials_vs_reported_total"] == 24
     assert "archive-folder mapping is not verified" in load_register()["related_audio_dataset"]["acceptance_criteria"]
+
+
+def test_kirby_cluster_transition_supplement_is_registered_as_separate_non_r_loss_evidence():
+    sources = json.loads((ROOT / "data" / "khmer" / "sources.json").read_text(encoding="utf-8"))
+    row = next(x for x in sources if x["id"] == "kirby2015-cluster-transitions-supplementary")
+    assert row["doi"] == "10.7488/ds/320"
+    assert row["related_audio_source_id"] == "kirby2018-cluster-audio"
+    assert row["license"].endswith("CC BY 4.0)")
+    assert {x["format"] for x in row["file_inventory"]} == {"CSV", "TXT"}
+    assert row["audio_archive"]["speakers"] == 10
+    assert row["audio_archive"]["lexical_items_in_archive"] == 79
+    assert row["audio_archive"]["speech_rates"] == ["slow", "fast"]
+    assert "not a direct categorical /r/-retention" in row["acoustic_scope"]
+    assert row["files_downloaded"] is False
+    assert row["internal_csv_schema_inspected"] is False
