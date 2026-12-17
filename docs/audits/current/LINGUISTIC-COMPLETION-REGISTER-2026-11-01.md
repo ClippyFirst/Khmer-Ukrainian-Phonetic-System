@@ -2,7 +2,7 @@
 
 - Implemented confidence-gated primary-first verifier wrapper in `src/khmer_ua/crosscheck.py`; uses the existing pinned Khmer MekongPhon backend when configured.
 - Regression tests cover gating, language matching, failure isolation and non-promotion.
-- Remains PARTIAL until exact-head CI passes and independent profile-matched Khmer IPA adjudication evaluates model disagreements. Model output remains provisional.
+- Engineering gate: DONE_VERIFIED — exact-head CI on `2d1207da7f8a47baf669bf7587560f42de315dda` passed (Quality #50100136035; browser #50100136142; IPA benchmark #50100136216; khPOS #50100136068; Rust comparison #50100136246). Linguistic validation: PARTIAL — independent profile-matched Khmer IPA adjudication has not evaluated model disagreements. Model output remains provisional.
 
 ## Browser-local model merge/deployment closeout — 2026-11-25
 
