@@ -1,3 +1,7 @@
+## 2026-12-17 — Cross-check CLI completion
+
+The Khmer cross-check is now callable through `khmer-ua crosscheck TEXT` and lazily loads the pinned MekongPhon provider only when the primary engine exposes C/D or explicit unresolved layer states. A/B tier alone does not trigger. Optional dependencies are isolated in `.[mekongphon]`. Quality checks #50125182262 passed (617 tests +70 subtests) on `95211b2d62038158ff7470983f90a5fe8837a8b8`. This remains diagnostic-only; browser inference and canonical result promotion are unchanged.
+
 ## 2026-12-17 — MekongPhon Cross-Check gate
 
 A primary-first confidence-gated wrapper and tests have been added on branch `feat/mekongphon-crosscheck-confidence-gate-2026-12-17`. The existing Khmer checkpoint is reused, not retrained or relabelled. Provider output is provisional only; production browser flow and canonical output are unchanged. Exact-head CI passed on `2d1207da7f8a47baf669bf7587560f42de315dda`: #50100136035, #50100136142, #50100136216, #50100136068 and #50100136246 all SUCCESS. Independent IPA gold remains absent; production browser behavior is unchanged.
