@@ -66,7 +66,9 @@ def test_kirby2014_design_counts_are_planned_not_actual_token_counts():
     assert design["colloquial_repetitions_per_item"] == 3
     assert design["planned_items_per_speaker"] == 168
     assert design["planned_total_across_recruited_speakers"] == 3360
-    assert design["actual_recorded_token_count_reported"] is False
+    assert design["actual_recorded_token_count_reported"] is True
+    assert design["actual_tokens_segmented"] == 2664
+    assert design["obstruent_onset_subset_tokens"] == 2099
 
 
 def test_kirby2014_table2_item_glosses_are_present_in_appendix_a_wordlist():
@@ -82,3 +84,11 @@ def test_kirby2014_table2_item_glosses_are_present_in_appendix_a_wordlist():
     }
     assert len(r_loss["item_rates"]) == 10
     assert table2_glosses <= wordlist_glosses
+
+
+def test_kirby2014_segmented_token_counts_preserve_analysis_scope():
+    design = load_evidence()["related_kirby2014_wordlist"]["design"]
+    assert design["actual_tokens_segmented"] == 2664
+    assert design["obstruent_onset_subset_tokens"] == 2099
+    assert "excluding /r/- and /sr/-initial pairs" in design["actual_recording_note"]
+    assert "speaker denominator" in design["actual_recording_note"]
