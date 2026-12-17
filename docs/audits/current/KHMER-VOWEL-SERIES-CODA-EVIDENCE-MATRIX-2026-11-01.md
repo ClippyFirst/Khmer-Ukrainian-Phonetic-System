@@ -601,3 +601,12 @@ The separate [audio archive, DOI 10.7488/ds/321](https://datashare.ed.ac.uk/item
 **Evidence status:** MANIFEST_AND_LICENSE_VERIFIED; BINARY_PAYLOAD_NOT_ACQUIRED; CSV_SCHEMA_NOT_INSPECTED; TEXTGRID_TIERS_NOT_INSPECTED; SPEAKER_ID_MAPPING_NOT_VERIFIED. The current execution environment could not retrieve binary bitstreams (outbound DNS/network unavailable; web reader rejects the binary endpoints; Firecrawl request refused for insufficient credits). This does not indicate that the DataShare items are access-restricted.
 
 **Acceptance gate:** acquire the two archives; inspect dur.csv, f11.csv, produc.R; verify subject IDs, item/style keys, repetitions and failed trials; reconcile observed rows with 2,664 segmented tokens and 2,099 obstruent-onset tokens; then compute joint speaker × item × style rates. No rates are inferred from published marginal tables.
+
+
+## 10. Digital Divide Data Khmer ASR Cultural Dataset — candidate only
+
+The Hugging Face README for Digital-Divide-Data/khmer-speech-dataset (arXiv:2406.10118) reports 727.94 hours of manually curated speech-text data from 12 Cambodia-based native speakers (5 female, 7 male), 61 topics, 1,749 subtopics, approximately 8 seconds per recording, and 495.9 GB total. Its sample schema exposes speaker_id, sentence_id, transcript, audio and duration; the README says gender, age group and origin city are available. Dataset metadata declares CC BY-SA 4.0.
+
+**Evidence status:** CANDIDATE_AUDIO_RESOURCE_NOT_PHONETIC_GOLD. The data are read recordings of topic-generated sentences; no IPA, phoneme, syllable, vowel/coda or F1/F2 annotation is supplied. This is not a balanced vowel × coda elicitation set, and the README does not establish each speaker's phonological variety beyond origin-city metadata. The full audio/Parquet data and full metadata have not been acquired. The separately registered Mozilla Data Collective DDD v3 Part 1 item (134.6 h, 8 speakers) is not assumed to be the same release/version until lineage is verified.
+
+**Acceptance gate:** inspect the full metadata and license notices; verify speaker/region fields; obtain a traceable audio/transcript sample; compute orthographic coda coverage by speaker/topic; then manually annotate a balanced sample for vowel/coda context and acoustic measures. Orthographic coda counts alone do not fill the acoustic matrix. Derived annotations must respect CC BY-SA 4.0 attribution/share-alike terms.
