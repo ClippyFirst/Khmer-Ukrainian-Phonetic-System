@@ -352,8 +352,10 @@
       "colloquial_repetitions_per_item": 3,
       "planned_items_per_speaker": 168,
       "planned_total_across_recruited_speakers": 3360,
-      "actual_recorded_token_count_reported": false,
-      "actual_recording_note": "The paper says the realized total was slightly smaller than planned for some participants because of missed self-paced trials; four participants who consistently retained /r/ in both conditions were excluded from subsequent analysis."
+      "actual_recorded_token_count_reported": true,
+      "actual_recording_note": "The article reports 2,664 tokens isolated and segmented; the subsequent discussion focuses on 2,099 tokens with obstruent onsets, excluding /r/- and /sr/-initial pairs. Four speakers who consistently retained /r/ in both conditions were excluded from subsequent analysis. The exact speaker denominator for the 2,664 total and the 2,099 subset is not independently reconstructed from the published marginals.",
+      "actual_tokens_segmented": 2664,
+      "obstruent_onset_subset_tokens": 2099
     },
     "lexical_balance_note": "The authors state that the list was constrained by the desire to include minimal triplets and gaps in the Khmer lexicon; it was not perfectly balanced for segmental content or syllable shape.",
     "colloquial_subset_identity": "NOT_EXPLICITLY_MAPPED_IN_APPENDIX",
