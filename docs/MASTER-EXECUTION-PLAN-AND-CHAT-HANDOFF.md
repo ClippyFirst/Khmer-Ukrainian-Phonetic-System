@@ -1008,3 +1008,10 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - Quality [50012665510 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50012665510): 618 tests + 70 subtests passed. An earlier attempt failed only because an existing test expected the previous Chem (2026) rights-status literal; corrected without removing the established thesis-rights gate.
 - Browser [50012665731 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50012665731): 52 passed, one Pages-specific case skipped by workflow condition.
 - Remaining blockers: Kirby 2014 production CSV acquisition/schema inspection for joint speaker×item×style rates; Chem 2020 missing lexical list/token rows and coda-specific acoustic estimates; Chem 2026 46 MB full text/corpus rights and token tables not inspected. No runtime changes or data redistribution.
+
+
+### 2026-12-17 — audit of Chem et al. (2026) associated acoustic-model repository
+- README claims: 137.01 hours, 149,566 audio files, 1,353,799 word tokens, 17,996 unique words and 29,204 IPA dictionary entries.
+- Actual public repository tree: six-entry sample dictionary only; two sample WAVs; three TextGrids (one manual); models directory contains only README. No full corpus, full dictionary or model archive was present in the inspected tree.
+- README says dictionary CC BY-SA 4.0 and code MIT, but the full dictionary is absent and corpus recording rights are not stated. The README flags vowel reduction/diphthong, glottal-stop, coda-alignment and fast-speech weaknesses.
+- Classification: metadata-only repository lead, not an acquired or inspectable corpus. It does not supply the requested lexical × vowel × coda acoustic matrix or speaker × item × style /r/ rates.
