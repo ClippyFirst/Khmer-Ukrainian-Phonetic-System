@@ -1,3 +1,7 @@
+## Cross-engine verification note — 2026-12-17
+
+The MekongPhon Cross-Check wrapper is an engineering verification path, not a new source of vowel-series or coda evidence. It preserves raw IPA, provider provenance and uncertainty; no model output is promoted to a lexical matrix cell. Independent acoustic/lexical validation remains PARTIAL.
+
 # Khmer vowel × consonant-series × coda evidence matrix — 2026-11-01
 
 **Profiles:** modern Standard Khmer is not treated as a single self-evident spoken variety. Phnom Penh acoustic evidence and specialist orthographic mapping are separate evidence layers. This is not an adjudicated lexical corpus.
