@@ -967,3 +967,12 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - Added a separate source record and a schema-backed supplementary_data metadata object. This does not yet mean the CSV or R code has been inspected.
 - **BLOCKED / EVIDENCE-LIMITED:** DataShare item page and archive bytes could not be retrieved in this session; the index does not expose the internal file layout, Khmer-specific data fields or a dataset-specific license. No raw data or derived measurements are added. The article manuscript's CC BY-NC-ND notice is not treated as a license for the separate dataset.
 - Next acceptance: inspect the DataShare item metadata and archive manifest; identify Khmer-specific files/columns; verify rights; then extract only reproducible aggregate/speaker/timepoint statistics with exact CSV row/column provenance.
+
+
+## Kirby (2018) supplementary-data discovery verification closeout — 2026-12-17
+
+- Evidence/test head: 76155b60cb05e2515c7a0040651519060cec6421.
+- Quality [49998773273 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49998773273): 614 Python tests + 70 subtests; JSON Schema/source-registry validation; Python↔JavaScript lexical parity (40 fixtures), consonant/rule parity (46 cases), segmentation parity (6 fixtures), and production build.
+- Browser smoke [49998773155 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49998773155): deterministic web checks, production build and visible Chromium checks.
+- This verifies the metadata-only supplementary dataset record and explicit archive/license gates. It does not verify the ZIP contents, Khmer-specific CSV columns, raw measurements or rights to reuse the dataset.
+- PR #624 remains open and unmerged. No raw data or audio was redistributed; no runtime code or pronunciation output changed.

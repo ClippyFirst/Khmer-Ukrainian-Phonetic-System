@@ -498,3 +498,12 @@ A source-scoped record now captures James P. Kirby's controlled acoustic compari
 The article's supplementary-data reference resolves to Edinburgh DataShare DOI 10.7488/ds/2418. The DataShare record lists cf0_jphon_data.zip (7.73 MB; CSV data and R analysis code) and cf0_jphon_supplement.pdf (1.54 MB; plots and post-hoc comparisons), available 2018-08-17.
 
 **Current evidence gate:** the DataShare item metadata is identified, but the archive contents have not been acquired or inspected. Its description refers to supplementary materials for the multi-language Khmer/Central Thai/Northern Vietnamese study; Khmer-specific file names, columns, speaker-level rows and exact timepoint values remain unverified. The dataset-specific license was not present in the indexed metadata. Do not infer that the article manuscript's CC BY-NC-ND notice licenses the dataset. No archive bytes or measurements are redistributed.
+
+
+## Kirby (2018) supplementary-data discovery verification closeout — 2026-12-17
+
+- Evidence/test head: 76155b60cb05e2515c7a0040651519060cec6421.
+- Quality [49998773273 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49998773273): 614 Python tests + 70 subtests; JSON Schema/source-registry validation; Python↔JavaScript lexical parity (40 fixtures), consonant/rule parity (46 cases), segmentation parity (6 fixtures), and production build.
+- Browser smoke [49998773155 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49998773155): deterministic web checks, production build and visible Chromium checks.
+- This verifies the metadata-only supplementary dataset record and explicit archive/license gates. It does not verify the ZIP contents, Khmer-specific CSV columns, raw measurements or rights to reuse the dataset.
+- PR #624 remains open and unmerged. No raw data or audio was redistributed; no runtime code or pronunciation output changed.

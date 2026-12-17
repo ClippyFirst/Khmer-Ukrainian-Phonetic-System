@@ -4169,3 +4169,12 @@ No Khmer pitch-to-tone or Ukrainian runtime rule is authorized.
 | KHM-KIRBY18-SUPPLEMENTARY-EXTRACTION-001 | BLOCKED / EVIDENCE-LIMITED | Acceptance requires archive bytes and manifest, identification of Khmer-specific files/columns, dataset-specific rights review, and reproducible source-row/column locators for any numeric values. The indexed record alone does not establish file-level coverage or reuse permission. |
 
 No raw data, speaker-level values, IPA gold or runtime rule is added by this discovery.
+
+
+## Kirby (2018) supplementary-data discovery verification closeout — 2026-12-17
+
+- Evidence/test head: 76155b60cb05e2515c7a0040651519060cec6421.
+- Quality [49998773273 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49998773273): 614 Python tests + 70 subtests; JSON Schema/source-registry validation; Python↔JavaScript lexical parity (40 fixtures), consonant/rule parity (46 cases), segmentation parity (6 fixtures), and production build.
+- Browser smoke [49998773155 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49998773155): deterministic web checks, production build and visible Chromium checks.
+- This verifies the metadata-only supplementary dataset record and explicit archive/license gates. It does not verify the ZIP contents, Khmer-specific CSV columns, raw measurements or rights to reuse the dataset.
+- PR #624 remains open and unmerged. No raw data or audio was redistributed; no runtime code or pronunciation output changed.
