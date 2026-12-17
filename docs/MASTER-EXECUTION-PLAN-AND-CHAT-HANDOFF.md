@@ -1,3 +1,11 @@
+## Cross-check CLI integration — 2026-12-17
+
+- Added `khmer-ua crosscheck TEXT` as an executable primary-first path; it uses the existing pinned `byumatrixlab/khmer-ipa` provider and keeps its IPA diagnostic provisional.
+- Added optional `.[mekongphon]` dependencies (`torch`/`transformers`); ordinary package install and normal CLI commands remain model-free.
+- Corrected trigger semantics: A/B evidence tier by itself does not trigger a second pass; C/D or explicit unresolved IPA/phonology/prosody/profile/target states do. Tier-B IPA can still be compared by exact normalized string when a separate uncertainty field causes the second pass.
+- Latest code SHA at this checkpoint: `95211b2d62038158ff7470983f90a5fe8837a8b8`. Quality checks #50125182262 passed: 617 tests +70 subtests. Browser, Khmer IPA benchmark and Rust comparison workflows were still running at the time of this note; khPOS #50125182024 and optional phonemizer diagnostic #50125182040 passed.
+- This is a Python CLI path, not browser auto-inference. No independent profile-matched Khmer adjudication or accuracy claim is added.
+
 ## MekongPhon Cross-Check implementation checkpoint — 2026-12-17
 
 - Added `src/khmer_ua/crosscheck.py`: primary-first confidence gate; invokes a language-matched verifier only for explicit uncertainty, missing/placeholder IPA, partial/unestablished layers or C/D evidence tiers. Candidate is provenance-bearing and always provisional; primary IPA/Ukrainian fields remain unchanged.
