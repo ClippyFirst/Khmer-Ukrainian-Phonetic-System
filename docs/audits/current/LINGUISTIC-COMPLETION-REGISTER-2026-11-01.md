@@ -4150,3 +4150,12 @@ No runtime rule or pronunciation accuracy claim is promoted by this verification
 | KHM-KIRBY18-ONSET-F0-LEXICAL-GENERALIZATION-001 | PARTIAL / EVIDENCE-LIMITED | The study does not test medials or codas and has only two vowel sets; exact speaker/timepoint F0 requires supplementary data/code. Acceptance requires lexical word forms, balanced series × vowel × coda cells, raw/annotated audio and profile-matched adjudication. |
 
 No Khmer pitch-to-tone or Ukrainian runtime rule is authorized.
+
+
+## Kirby (2018) onset/F0 evidence verification closeout — 2026-12-17
+
+- Evidence/test head: afd214bbd593a994aa3e07d351f05636a28c3f89.
+- Quality [49997453776 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49997453776): 614 Python tests + 70 subtests, JSON Schema/source-registry validation and build/parity checks.
+- Browser smoke [49997453740 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49997453740): deterministic web checks, production build and visible Chromium checks.
+- These checks verify the source record, bounded acoustic evidence, schema and tests. They do not complete the vowel-series × coda × position matrix or authorize a pitch-to-tone rule.
+- PR #624 remains open and unmerged. No deployment was performed.

@@ -482,3 +482,12 @@ A source-scoped record now captures James P. Kirby's controlled acoustic compari
 - **F0:** /t/ and /tʰ/ raise F0 relative to /d/ and sonorants; /tʰ/ is the strongest and most consistent raiser, roughly 1–2 semitones above comparison categories. /t/ is weaker and speaker-variable. The paper reports no general attenuation in the controlled carrier condition.
 - **Boundary:** this is controlled read speech, not spontaneous conversation; the target set has only two vowel/orthographic-register sets and no coda, medial or complete vowel-series × coda coverage. The authors qualify the status of /tʰ/ relative to analyses treating it as /t/+ /h/. No explicit reuse license is stated.
 - **Implementation:** evidence-only; no pitch-to-tone rule, IPA gold, Ukrainian mapping or runtime rule is enabled. See data/khmer/kirby2018-onset-f0-evidence.json.
+
+
+## Kirby (2018) onset/F0 evidence verification closeout — 2026-12-17
+
+- Evidence/test head: afd214bbd593a994aa3e07d351f05636a28c3f89.
+- Quality [49997453776 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49997453776): 614 Python tests + 70 subtests, JSON Schema/source-registry validation and build/parity checks.
+- Browser smoke [49997453740 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49997453740): deterministic web checks, production build and visible Chromium checks.
+- These checks verify the source record, bounded acoustic evidence, schema and tests. They do not complete the vowel-series × coda × position matrix or authorize a pitch-to-tone rule.
+- PR #624 remains open and unmerged. No deployment was performed.

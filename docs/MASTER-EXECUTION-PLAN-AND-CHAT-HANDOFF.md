@@ -950,3 +950,12 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - The study covers 14 Phnom Penh-recruited Standard Khmer speakers, ten syllable-name stimuli, five onset categories, two vowel/orthographic-register sets, isolation and controlled carrier conditions, VOT and onset-F0 trajectories.
 - The main article reports aggregate VOT means/SDs and qualitative/approximate F0 effects; it does not supply a complete numeric Khmer onset-by-time F0 table in the main text. Supplementary data/code would be needed for exact speaker/timepoint values.
 - No audio or supplementary data is redistributed; the paper does not state a reuse license. Runtime pitch assignment, project IPA gold and Ukrainian mapping remain false.
+
+
+## Kirby (2018) onset/F0 evidence verification closeout — 2026-12-17
+
+- Evidence/test head: afd214bbd593a994aa3e07d351f05636a28c3f89.
+- Quality [49997453776 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49997453776): 614 Python tests + 70 subtests, JSON Schema/source-registry validation and build/parity checks.
+- Browser smoke [49997453740 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49997453740): deterministic web checks, production build and visible Chromium checks.
+- These checks verify the source record, bounded acoustic evidence, schema and tests. They do not complete the vowel-series × coda × position matrix or authorize a pitch-to-tone rule.
+- PR #624 remains open and unmerged. No deployment was performed.
