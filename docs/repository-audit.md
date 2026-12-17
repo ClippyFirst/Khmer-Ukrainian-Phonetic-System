@@ -3649,3 +3649,8 @@ Added data/khmer/iany_viewer_r_candidate_preview.csv: eight viewer-observed meta
 ## iAny device-ID interpretation correction
 
 The iAny README describes the anonymous speaker field as a random per-device ID. The eight-row extract therefore supports device × item repetition only; it does not prove two distinct human speakers per prompt or establish speaker-level rates. Renamed the extract key to source_speaker_id and revised source metadata, README and regression tests. Promote to speaker × item only after one-to-one ID semantics are verified; never attempt re-identification.
+
+
+## Common Voice 28 Khmer scope refinement
+
+Official card detail: 744 clips, 0.99 h total, 0.25 h validated; 192 validated, 33 invalidated, 519 unresolved/other; 16 reported speakers; 4,971 text sentences with only 364 validated, 4,588 pending and 19 rejected. Age metadata is present for 7/16; gender is unspecified for all. TSV exposes hashed client_id and sentence_id, but no phonetic/coda labels. Added structured stats and test; candidate only, no vowel × coda matrix promotion. No speaker identification, voice cloning or re-hosting.
