@@ -298,8 +298,8 @@ def test_iany_viewer_r_candidate_preview_is_orthographic_only_and_sharealike_att
         assert row["audio_file_resolved"] == "false"
         assert int(row["orthographic_ra_char_count"]) == row["sentence"].count("រ")
     for sentence_id in {row["sentence_id"] for row in rows}:
-        speakers = {row["speaker_id"] for row in rows if row["sentence_id"] == sentence_id}
-        assert len(speakers) == 2, sentence_id
+        speakers = {row["source_speaker_id"] for row in rows if row["sentence_id"] == sentence_id}
+        assert len(speakers) == 2, sentence_id  # per-device IDs, not verified person identities
     # Keep absent region values distinguishable from strings such as "PP".
     assert any(row["region_raw"] == "" for row in rows)
     assert any(row["region_raw"] == "PP" for row in rows)
