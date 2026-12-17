@@ -53,3 +53,26 @@ def test_kirby_appendix_crosswalk_does_not_invent_phonological_or_token_level_da
     assert "token_count" not in fields
     assert all(row["token_level_measurements"] == "NOT_PUBLISHED_IN_REGISTER" for row in rows)
     assert all(row["speaker_item_style_joint_rate"] == "NOT_EXTRACTED" for row in rows)
+
+
+def test_kirby_item_and_speaker_marginal_means_remain_unweighted_descriptive_summaries():
+    import json
+
+    crosswalk_rows = list(csv.DictReader(CROSSWALK.open(encoding="utf-8", newline="")))
+    item_read = sum(float(row["reading_r_realization"]) for row in crosswalk_rows) / len(crosswalk_rows)
+    item_colloquial = sum(float(row["colloquial_r_realization"]) for row in crosswalk_rows) / len(crosswalk_rows)
+    assert round(item_read, 3) == 0.903
+    assert round(item_colloquial, 3) == 0.299
+    assert round(item_read - item_colloquial, 3) == 0.604
+
+    evidence = json.loads((ROOT / "data" / "khmer" / "r-loss-evidence.json").read_text(encoding="utf-8"))
+    speaker_rows = evidence["speaker_rates"]
+    speaker_read = sum(row["reading_r_realization"] for row in speaker_rows) / len(speaker_rows)
+    speaker_colloquial = sum(row["colloquial_r_realization"] for row in speaker_rows) / len(speaker_rows)
+    assert round(speaker_read, 6) == 0.913125
+    assert round(speaker_colloquial, 6) == 0.310625
+    assert min(row["colloquial_r_realization"] for row in speaker_rows) == 0
+    assert max(row["colloquial_r_realization"] for row in speaker_rows) == 0.97
+
+    # These are means of published marginal proportions, not pooled token rates.
+    assert evidence["supplementary_dataset"]["joint_rates_status"] == "NOT_EXTRACTED"
