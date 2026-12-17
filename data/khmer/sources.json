@@ -1162,5 +1162,18 @@
     "scope": "Preliminary style comparison of canonical forms elicited in a laboratory setting and reading task from 20 informants against casual speech from two social-media influencers; 3,995 words. The abstract reports function-word consonant reduction, including trills in first and second syllable-onset positions, and reduction of unstressed syllables in infixed/prefixed words. Abstract-only evidence; no item-level or speaker-specific /r/ rates, token table, complete wordlist, audio or acoustic measurements are reported.",
     "status": "PRELIMINARY_CONFERENCE_ABSTRACT",
     "license_status": "NOT_STATED_IN_INSPECTED_ABSTRACT"
+  },
+  {
+    "id": "kirby2018-onset-pitch-perturbation",
+    "type": "primary_acoustic_phonetic_study",
+    "title": "James P. Kirby (2018), Onset pitch perturbations and the cross-linguistic implementation of voicing: Evidence from tonal and non-tonal languages",
+    "author": "James P. Kirby",
+    "year": 2018,
+    "doi": "10.1016/j.wocn.2018.09.009",
+    "url": "https://doi.org/10.1016/j.wocn.2018.09.009",
+    "scope": "Standard Khmer sample recruited in Phnom Penh: 14 native speakers (five women), ages 28–38; ten syllable-name stimuli /dA:, tA:, thA:, lA:, nA:, dO:, tO:, thO:, lO:, nO:/; five onset categories × two vowel/orthographic-register sets; three repetitions in isolation and three in a controlled alternative-question carrier. Reports VOT and onset-F0 perturbation, not a complete vowel-series × coda matrix or spontaneous speech.",
+    "status": "PRIMARY_PHONETIC_SOURCE",
+    "license_status": "NOT_STATED_IN_PAPER",
+    "license_review_notes": "The inspected paper does not state an explicit reuse license. Repository stores only source-scoped factual summaries and reported aggregate statistics; no audio, raw measurements, plots or supplementary data are redistributed."
   }
 ]

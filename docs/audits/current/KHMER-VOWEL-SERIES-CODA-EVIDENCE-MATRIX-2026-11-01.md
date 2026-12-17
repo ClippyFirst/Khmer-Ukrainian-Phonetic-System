@@ -470,3 +470,15 @@ The SEALS 32 abstract book (printed p. 81, PDF page 82) reports a preliminary co
 
 
 **Engineering verification:** the Chem SEALS 32 abstract evidence record, source link, JSON Schema and regression tests passed exact-head Quality [49926303720](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49926303720); browser smoke [49926303774](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49926303774) also passed on the same evidence/test head `efbd73e4976eff6896817c995d353a1900bdd16d`. This is engineering verification only; the full vowel-series-coda and /r/ speaker/style matrices remain PARTIAL.
+
+
+## Kirby (2018) — Standard Khmer onset VOT and F0 perturbation — 2026-12-17
+
+A source-scoped record now captures James P. Kirby's controlled acoustic comparison of Khmer onset categories.
+
+- **Speakers/profile:** 14 native Standard Khmer speakers recruited in Phnom Penh; five women; ages 28–38. Recording was at the Buddhist Institute in Phnom Penh.
+- **Materials:** ten syllable-name stimuli /dA:, tA:, thA:, lA:, nA:, dO:, tO:, thO:, lO:, nO:/, crossing five onsets (/d, t, tʰ, l, n/) with two vowel/orthographic-register sets. Each item was produced three times in isolation and three times in a controlled alternative-question carrier; 60 target utterances.
+- **VOT:** pooled means (isolation / carrier) were /d/ −69 / −79 ms, /t/ 12 / 11 ms, and /tʰ/ 87 / 88 ms. The paper reports /d/ closure duration rather than VOT in carrier contexts where voicing continued from the preceding sonorant.
+- **F0:** /t/ and /tʰ/ raise F0 relative to /d/ and sonorants; /tʰ/ is the strongest and most consistent raiser, roughly 1–2 semitones above comparison categories. /t/ is weaker and speaker-variable. The paper reports no general attenuation in the controlled carrier condition.
+- **Boundary:** this is controlled read speech, not spontaneous conversation; the target set has only two vowel/orthographic-register sets and no coda, medial or complete vowel-series × coda coverage. The authors qualify the status of /tʰ/ relative to analyses treating it as /t/+ /h/. No explicit reuse license is stated.
+- **Implementation:** evidence-only; no pitch-to-tone rule, IPA gold, Ukrainian mapping or runtime rule is enabled. See data/khmer/kirby2018-onset-f0-evidence.json.

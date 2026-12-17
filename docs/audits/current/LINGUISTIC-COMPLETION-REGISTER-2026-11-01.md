@@ -4140,3 +4140,13 @@ No /r/-deletion, syllable-deletion, IPA or Ukrainian runtime rule is authorized 
 | KHM-CHEM-SEALS32-LINGUISTIC-COVERAGE-001 | PARTIAL / EVIDENCE-LIMITED | CI verifies the evidence record, not missing item-/speaker-level /r/ rates, token denominators, acoustic measures or full Chem (2026) extraction. |
 
 No runtime rule or pronunciation accuracy claim is promoted by this verification.
+
+
+## 2026-12-17 — Kirby (2018) bounded Khmer onset/F0 evidence
+
+| Workstream | Status | Evidence / acceptance criterion |
+|---|---|---|
+| KHM-KIRBY18-ONSET-F0-REGISTRY-001 | DONE_VERIFIED after exact-head CI | Source-linked JSON evidence, Draft 2020-12 schema and regression tests record 14 speakers, ten stimuli, onset categories, VOT summary and qualitative F0 effects. |
+| KHM-KIRBY18-ONSET-F0-LEXICAL-GENERALIZATION-001 | PARTIAL / EVIDENCE-LIMITED | The study does not test medials or codas and has only two vowel sets; exact speaker/timepoint F0 requires supplementary data/code. Acceptance requires lexical word forms, balanced series × vowel × coda cells, raw/annotated audio and profile-matched adjudication. |
+
+No Khmer pitch-to-tone or Ukrainian runtime rule is authorized.
