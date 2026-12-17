@@ -1140,9 +1140,10 @@
     "full_text_url": "http://kups.ub.uni-koeln.de/81756/1/Vatho_Chem_Phonetic_reduction_in_Central_Khmer_Dissertation_KUPS.pdf",
     "full_text_size_mb": 46,
     "full_text_review_status": "AVAILABLE_PDF_ITEM_LEVEL_EXTRACTION_INCOMPLETE",
-    "rights_status": "THESIS_OPEN_ACCESS; RIGHTS_FOR_LABORATORY/SPONTANEOUS/NEWS_RECORDINGS_NOT_ESTABLISHED",
+    "rights_status": "OPEN_ACCESS_LABEL_LICENSE_UNVERIFIED",
     "access_status": "OPEN_ACCESS_THESIS_METADATA_AND_ABSTRACT_REVIEWED; 46 MB full text not inspected",
-    "data_status": "Abstract describes laboratory, spontaneous-speech and news-broadcast corpora plus pronunciation dictionary; no speaker/item tables, raw corpus assets, or token-level /r/ and vowel-coda measurements verified."
+    "data_status": "Abstract describes laboratory, spontaneous-speech and news-broadcast corpora plus pronunciation dictionary; no speaker/item tables, raw corpus assets, or token-level /r/ and vowel-coda measurements verified.",
+    "recording_data_rights_status": "RIGHTS_FOR_LABORATORY/SPONTANEOUS/NEWS_RECORDINGS_NOT_ESTABLISHED"
   },
   {
     "id": "cldr-rbnf-km",
