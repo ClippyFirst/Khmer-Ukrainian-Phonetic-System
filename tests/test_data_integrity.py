@@ -306,3 +306,23 @@ def test_iany_viewer_r_candidate_preview_is_orthographic_only_and_sharealike_att
     license_note = (ROOT / "data/khmer/README-iany-viewer-sample.md").read_text(encoding="utf-8")
     assert "CC BY-SA 4.0" in license_note
     assert "do not attempt re-identification" in license_note
+
+
+def test_common_voice_28_khmer_candidate_records_validated_and_unresolved_coverage():
+    sources = json.loads((ROOT / "data/khmer/sources.json").read_text(encoding="utf-8"))
+    source = next(row for row in sources if row["id"] == "common-voice-28-khmer-2026")
+    stats = source["dataset_stats"]
+    assert stats["clips"] == 744
+    assert stats["speakers_reported"] == 16
+    assert stats["validated_clips"] == 192
+    assert stats["invalidated_clips"] == 33
+    assert stats["other_unresolved_clips"] == 519
+    assert stats["validated_hours"] == 0.25
+    assert stats["validated_sentences"] == 364
+    assert stats["pending_sentences"] == 4588
+    assert stats["gender_declared_speakers"] == 0
+    assert source["license"] == "CC0-1.0"
+    assert "no-rehosting" in source["limitations"]
+    assert "no-speaker-identification" in source["limitations"]
+    assert source["phonetic_annotation_status"] == "NONE_REPORTED"
+    assert source["files_downloaded"] is False
