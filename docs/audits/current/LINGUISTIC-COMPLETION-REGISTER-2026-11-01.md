@@ -4247,3 +4247,8 @@ No raw measurements, supplementary files, IPA gold or runtime pronunciation rule
 ## 2026-12-17 completion register: iAny viewer-level speaker-item evidence
 
 Viewer pages 0, 1, 2 and 56 reveal row-level speaker IDs, sentence_id, demographic fields, region and duration_ms. Repeated sentence IDs across anonymous speakers provide a plausible speaker × item key for a read-speech annotation subset. Raw region labels vary (PP, Phnom Penh, Phnom penh, Takeo) and some are null; normalize only after preserving original values. No controlled colloquial style or phonetic labels are reported. Added registry observations and regression test; Khmer /r/ remains PARTIAL.
+
+
+## 2026-12-17 completion register: iAny orthographic candidate queue
+
+Eight viewer rows were extracted under CC BY-SA 4.0 into data/khmer/iany_viewer_r_candidate_preview.csv: four sentence IDs repeated across two anonymous speakers each, selected by orthographic រ. Raw region strings/missingness and row durations are preserved. Character count is orthographic only; audio file paths, phonetic /r/, IPA, syllable/coda position and style are not established. Companion attribution/privacy note and regression test added. Khmer /r/ remains PARTIAL.
