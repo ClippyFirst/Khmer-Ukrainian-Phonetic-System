@@ -1,6 +1,6 @@
 ## Cross-engine verification note — 2026-12-17
 
-The MekongPhon Cross-Check wrapper is an engineering verification path, not a new source of vowel-series or coda evidence. It preserves raw IPA, provider provenance and uncertainty; no model output is promoted to a lexical matrix cell. Independent acoustic/lexical validation remains PARTIAL.
+The MekongPhon Cross-Check wrapper is an engineering verification path, not a new source of vowel-series or coda evidence. It preserves raw IPA, provider provenance and uncertainty; no model output is promoted to a lexical matrix cell. Exact-head engineering CI passed on `2d1207da7f8a47baf669bf7587560f42de315dda` (Quality #50100136035; IPA benchmark #50100136216). This does not add acoustic/lexical evidence; independent validation remains PARTIAL.
 
 # Khmer vowel × consonant-series × coda evidence matrix — 2026-11-01
 
