@@ -3612,3 +3612,6 @@ The neural teacher independently produced the same four source-token sequences f
 - Registered Digital Divide Data's Hugging Face Khmer ASR Cultural Dataset (arXiv:2406.10118; CC BY-SA 4.0) as a separate candidate. README reports 727.94 hours, 12 speakers (5 female/7 male), 61 topics, 1,749 subtopics, ~8-second recordings and 495.9 GB. Sample schema includes speaker_id, sentence_id, transcript, audio and duration; speaker metadata reportedly includes gender, age group and origin city.
 - It is read speech from manually generated topic prompts. No IPA/phoneme/syllable/vowel/coda/acoustic annotations are supplied; not a balanced vowel × coda experiment. No full metadata or audio Parquet was acquired. Candidate only, not evidence of a completed matrix cell.
 - Kept separate from Mozilla Data Collective DDD v3 Part 1 (134.6 h, 8 speakers); no version/lineage equivalence is assumed. Derived annotations must respect CC BY-SA 4.0 share-alike and attribution.
+
+
+**Identifier correction (2026-12-17):** arXiv:2406.10118 / DOI 10.48550/arXiv.2406.10118 identifies the SEACrowd paper linked by the dataset card, not the Digital Divide Data dataset itself. The source registry now stores it as related-paper metadata; no dataset DOI is claimed.
