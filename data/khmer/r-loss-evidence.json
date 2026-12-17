@@ -344,5 +344,77 @@
       "voiced_fricative": 5,
       "voiceless_fricative": 1
     }
-  ]
+  ],
+  "supplementary_dataset": {
+    "doi": "10.7488/ds/319",
+    "url": "https://datashare.ed.ac.uk/items/9a9fa51d-ce4f-4685-9e39-af3fd0a436d3/full",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "description": "Edinburgh DataShare describes anonymised perception and production CSV data, KlattGrid stimulus files, plots and R analysis code for Kirby (2014).",
+    "file_inventory": [
+      {
+        "name": "kuu.zip",
+        "size": "21.39 KB"
+      },
+      {
+        "name": "kaa.zip",
+        "size": "35.86 KB"
+      },
+      {
+        "name": "kuu.csv",
+        "size": "207.89 KB"
+      },
+      {
+        "name": "kaa.csv",
+        "size": "274.57 KB"
+      },
+      {
+        "name": "kruuRespBySubject.pdf",
+        "size": "517.92 KB"
+      },
+      {
+        "name": "kraaRespBySubject.pdf",
+        "size": "524.07 KB"
+      },
+      {
+        "name": "dur.csv",
+        "size": "277.05 KB"
+      },
+      {
+        "name": "f11.csv",
+        "size": "8.43 MB"
+      },
+      {
+        "name": "percep.R",
+        "size": "20.39 KB"
+      },
+      {
+        "name": "produc.R",
+        "size": "40.09 KB"
+      }
+    ],
+    "production_file_candidates": [
+      "dur.csv",
+      "f11.csv",
+      "produc.R"
+    ],
+    "file_roles_note": "The repository metadata describes anonymised production/perception CSVs and analysis code, but the exact per-file column schemas and row-level grain have not been inspected; candidate filenames do not prove that they contain speaker × item × style keys.",
+    "files_downloaded": false,
+    "internal_csv_schema_inspected": false,
+    "published_marginals": [
+      {
+        "table": "Table 2",
+        "grain": "item × style",
+        "speaker_dimension_present": false
+      },
+      {
+        "table": "Table 3",
+        "grain": "speaker × style",
+        "item_dimension_present": false
+      }
+    ],
+    "joint_rates_status": "NOT_EXTRACTED",
+    "acceptance_criteria": "Download and checksum the CC BY 4.0 archive; inspect produc.R and every production CSV; establish column semantics and stable speaker/item/condition IDs; verify that each row is a natural production token; derive speaker × item × style numerators and denominators; reconcile computed marginals against Tables 2 and 3 before adding joint rates.",
+    "acquisition_status": "Public DataShare metadata and license verified; archive bytes were not obtained in this environment. Earlier direct download attempt failed at DNS resolution and Firecrawl extraction was unavailable due exhausted credits."
+  }
 }
