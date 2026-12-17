@@ -101,3 +101,15 @@ def test_kirby2014_2664_tokens_match_16_speaker_planned_design_with_24_missed_tr
     assert design["actual_tokens_segmented"] == 2664
     assert design["missing_trials_vs_reported_total"] == 24
     assert "after stating that four consistent /r/-retaining participants were excluded" in design["actual_recording_note"]
+
+
+def test_kirby2014_supplement_manifest_and_license_are_verified_without_claiming_payload_inspection():
+    supplement = load_evidence()["related_kirby2014_wordlist"]["supplementary_data"]
+    assert supplement["doi"] == "10.7488/ds/319"
+    assert supplement["handle"] == "https://hdl.handle.net/10283/878"
+    assert supplement["rights"] == "Creative Commons Attribution 4.0 International"
+    assert supplement["license_status"] == "VERIFIED_FROM_LINKED_END_USER_LICENSE_AND_ITEM_METADATA"
+    assert supplement["full_manifest_file_count"] == 10
+    assert {row["name"] for row in supplement["production_files"]} == {"dur.csv", "f11.csv", "produc.R"}
+    assert supplement["binary_acquisition_status"] == "NOT_ACQUIRED"
+    assert supplement["file_schema_inspection_status"] == "NOT_INSPECTED"
