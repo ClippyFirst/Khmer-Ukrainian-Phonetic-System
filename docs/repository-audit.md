@@ -1,6 +1,6 @@
 ## 2026-12-17 — MekongPhon Cross-Check gate
 
-A primary-first confidence-gated wrapper and tests have been added on branch `feat/mekongphon-crosscheck-confidence-gate-2026-12-17`. The existing Khmer checkpoint is reused, not retrained or relabelled. Provider output is provisional only; production browser flow and canonical output are unchanged. Exact-head CI is pending; independent IPA gold remains absent.
+A primary-first confidence-gated wrapper and tests have been added on branch `feat/mekongphon-crosscheck-confidence-gate-2026-12-17`. The existing Khmer checkpoint is reused, not retrained or relabelled. Provider output is provisional only; production browser flow and canonical output are unchanged. Exact-head CI passed on `2d1207da7f8a47baf669bf7587560f42de315dda`: #50100136035, #50100136142, #50100136216, #50100136068 and #50100136246 all SUCCESS. Independent IPA gold remains absent; production browser behavior is unchanged.
 
 # Current implementation audit — 2026-11-25
 
