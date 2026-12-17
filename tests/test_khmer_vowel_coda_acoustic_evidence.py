@@ -134,7 +134,8 @@ def test_iany_voice_is_registered_as_multi_speaker_candidate_not_phonetic_gold()
     sources = json.loads((ROOT / "data" / "khmer" / "sources.json").read_text(encoding="utf-8"))
     row = next(x for x in sources if x["id"] == "iany-khmer-voice-2026")
     assert row["license"].endswith("CC BY-SA 4.0)")
-    assert "5,629 clips" in row["scope"] and "79 anonymous per-device speaker IDs" in row["scope"]
+    assert "5,629 clips" in row["scope"] and "79 reported anonymous per-device IDs" in row["scope"]
+    assert "human speaker one-to-one mapping unverified" in row["scope"]
     assert all(x in row["scope"] for x in ("speaker", "sentence_id", "gender", "age_band", "region", "duration_ms"))
     assert row["files_downloaded"] is False
     assert row["phonetic_annotation_status"] == "NONE_REPORTED"
