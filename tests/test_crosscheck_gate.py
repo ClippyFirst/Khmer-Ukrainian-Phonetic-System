@@ -78,7 +78,7 @@ def test_verifier_failure_does_not_erase_primary_result():
 
 def test_language_mismatch_is_rejected():
     import pytest
-    with pytest.raises(ValueError, match="exactly match"):
+    with pytest.raises(ValueError, match="Khmer.*km"):
         CrossCheckEngine(Engine({}), lambda _: {}, language="my", verifier_language="km")
 
 
