@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Chem et al. (2026) Khmer acoustic-model repository inventory audit",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "status",
+    "source",
+    "readme_claims",
+    "actual_repository_inventory",
+    "acoustic_evidence",
+    "known_alignment_limitations_from_readme",
+    "reuse_boundary",
+    "runtime_policy"
+  ],
+  "properties": {
+    "schema": {
+      "const": "chem-vatho-2026-repo-inventory/v1"
+    },
+    "status": {
+      "const": "METADATA_ONLY_NOT_A_DATASET_RELEASE"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "repository_url",
+        "readme_url",
+        "inventory_ref",
+        "repository_code_license",
+        "readme_dictionary_license_claim",
+        "full_dictionary_license_independently_verified",
+        "corpus_recording_rights"
+      ],
+      "properties": {
+        "source_id": {
+          "const": "chem-vatho-2026-khmer-acoustic-model-repo"
+        },
+        "repository_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "readme_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "inventory_ref": {
+          "const": "main"
+        },
+        "repository_code_license": {
+          "const": "MIT"
+        },
+        "readme_dictionary_license_claim": {
+          "const": "CC BY-SA 4.0"
+        },
+        "full_dictionary_license_independently_verified": {
+          "const": false
+        },
+        "corpus_recording_rights": {
+          "const": "NOT_STATED"
+        }
+      }
+    },
+    "readme_claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "audio_files",
+        "total_duration_hours",
+        "average_utterance_seconds",
+        "total_word_tokens",
+        "unique_word_tokens",
+        "dictionary_entries",
+        "claim_status"
+      ],
+      "properties": {
+        "audio_files": {
+          "const": 149566
+        },
+        "total_duration_hours": {
+          "const": 137.01
+        },
+        "average_utterance_seconds": {
+          "const": 3.3
+        },
+        "total_word_tokens": {
+          "const": 1353799
+        },
+        "unique_word_tokens": {
+          "const": 17996
+        },
+        "dictionary_entries": {
+          "const": 29204
+        },
+        "claim_status": {
+          "const": "README_CLAIMS_NOT_VERIFIED_AS_AVAILABLE_ASSETS"
+        }
+      }
+    },
+    "actual_repository_inventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dictionary_files",
+        "sample_dictionary_entries",
+        "full_dictionary_present",
+        "models_directory_files",
+        "pretrained_model_archive_present",
+        "example_wav_files",
+        "example_textgrid_files",
+        "manual_textgrid_files",
+        "full_corpus_audio_present",
+        "inventory_note"
+      ],
+      "properties": {
+        "dictionary_files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "const": [
+            "khmer_ipa_sample.dict"
+          ]
+        },
+        "sample_dictionary_entries": {
+          "const": 6
+        },
+        "full_dictionary_present": {
+          "const": false
+        },
+        "models_directory_files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "const": [
+            "README.md"
+          ]
+        },
+        "pretrained_model_archive_present": {
+          "const": false
+        },
+        "example_wav_files": {
+          "const": 2
+        },
+        "example_textgrid_files": {
+          "const": 3
+        },
+        "manual_textgrid_files": {
+          "const": 1
+        },
+        "full_corpus_audio_present": {
+          "const": false
+        },
+        "inventory_note": {
+          "type": "string"
+        }
+      }
+    },
+    "acoustic_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "speaker_linked_token_measurements_present",
+        "token_level_f1_f2_duration_present",
+        "vowel_series_by_coda_matrix_present",
+        "speaker_item_style_rhotic_rates_present",
+        "source_audio_for_full_corpus_present"
+      ],
+      "properties": {
+        "speaker_linked_token_measurements_present": {
+          "const": false
+        },
+        "token_level_f1_f2_duration_present": {
+          "const": false
+        },
+        "vowel_series_by_coda_matrix_present": {
+          "const": false
+        },
+        "speaker_item_style_rhotic_rates_present": {
+          "const": false
+        },
+        "source_audio_for_full_corpus_present": {
+          "const": false
+        }
+      }
+    },
+    "known_alignment_limitations_from_readme": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "reuse_boundary": {
+      "type": "string"
+    },
+    "runtime_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_ipa_gold",
+        "coda_specific_rule",
+        "rhotic_rate_rule",
+        "ukrainian_mapping"
+      ],
+      "properties": {
+        "project_ipa_gold": {
+          "const": false
+        },
+        "coda_specific_rule": {
+          "const": false
+        },
+        "rhotic_rate_rule": {
+          "const": false
+        },
+        "ukrainian_mapping": {
+          "const": false
+        }
+      }
+    }
+  }
+}

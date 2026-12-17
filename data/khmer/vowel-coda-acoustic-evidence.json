@@ -1,0 +1,395 @@
+{
+  "schema": "khmer-vowel-coda-acoustic-evidence/v1",
+  "status": "SOURCE_SCOPED_BOUNDED_ACOUSTIC_SAMPLE",
+  "purpose": "Record the actual acoustic scope and limits of Chem (2020) without treating aggregate plots as a complete lexical or coda-conditioned dataset.",
+  "source": {
+    "source_id": "chem2020",
+    "citation": "Chem, V. (2020). The Standard Khmer Vowel System: An acoustic study. Insight: Cambodia Journal of Basic and Applied Research, 2(2), 93–121.",
+    "doi": "10.61945/cjbar.2020.2.2.3",
+    "url": "https://www.cjbar.rupp.edu.kh/index.php/cjbar/article/download/36/32",
+    "locators": {
+      "screening_and_sample": "Methods, printed pp.104–105; PDF pp.12–13",
+      "segmentation": "Methods, printed pp.106–107; PDF pp.14–15",
+      "coda_effect": "Results, printed pp.108–112; PDF pp.16–20",
+      "duration": "Results, printed pp.111–113; PDF pp.19–21"
+    }
+  },
+  "design": {
+    "dialect": "Phnom Penh / stated Standard Khmer speaking-clearly profile",
+    "initial_screening_speakers": 21,
+    "initial_screening_women": 12,
+    "initial_screening_items": 168,
+    "initial_screening_repetitions": 2,
+    "acoustic_speakers": 4,
+    "acoustic_women": 2,
+    "age_range_years": [
+      20,
+      50
+    ],
+    "lexical_items": 61,
+    "planned_repetitions_per_item": 3,
+    "planned_target_productions": 732,
+    "actual_analyzed_token_count_reported": false,
+    "style": "formal reading",
+    "task_description": "Target words elicited after a carrier sentence; the paper also calls them isolated words, so exact task framing is not fully reconciled.",
+    "carrier_sentence_procedure_ambiguity": true
+  },
+  "measurements": {
+    "measures": [
+      "F1",
+      "F2",
+      "vowel duration"
+    ],
+    "sampling_rate_hz": 44100,
+    "bit_depth": 32,
+    "segmentation_software": "Praat 6.0.36",
+    "alignment": "automatic alignment",
+    "statistical_model_description": "Linear regression with subject and item intercepts; main slopes where models converged.",
+    "per_token_measurements_published": false,
+    "per_speaker_per_item_measurements_published": false
+  },
+  "vowel_inventory": {
+    "reported_monophthongs": 21,
+    "reported_diphthongs": 13,
+    "word_to_vowel_mapping_published": false,
+    "series_or_register_by_item_published": false,
+    "internal_consistency_note": "The article says /i/ was omitted because reliable sample words were difficult to find (printed p.100), but /i/ appears in the Methods inventory (printed p.105). Treat the inventory counts as source-reported, not as a verified 61-item stimulus mapping."
+  },
+  "coda_effect": {
+    "general_effect_reported": true,
+    "reported_effect": "The article states that final consonants can modify vowel-nucleus quality and length and that closed syllables are usually shorter than open syllables.",
+    "specific_coda_contexts": [
+      "/h/",
+      "/k/",
+      "/ʔ/"
+    ],
+    "specific_context_scope": "These codas are mentioned for short-diphthong distribution in closed syllables; no complete coda × vowel × series table is provided.",
+    "per_coda_effect_estimates_published": false,
+    "word_to_vowel_coda_mapping_published": false,
+    "speaker_item_formant_rows_published": false,
+    "speaker_item_duration_rows_published": false,
+    "aggregate_duration_summary_ms": {
+      "short_monophthong": 76,
+      "long_monophthong": 204,
+      "long_diphthong": 215,
+      "short_diphthong": 130
+    },
+    "aggregate_duration_note": "Category-level summary only; not coda-specific or item-specific."
+  },
+  "data_quality": {
+    "complete_lexical_list_published": false,
+    "speaker_item_token_counts_published": false,
+    "unfamiliar_word_effects_reported": true,
+    "substitution_for_missing_data_reported": true,
+    "substitution_count_reported": false,
+    "exclusion_list_published": false,
+    "notes": "The paper reports unnatural stress/duration or refusal for unfamiliar words; where possible, gaps were filled with the same vowel from other words/sentences. The number and identity of substitutions are not reported."
+  },
+  "runtime_policy": {
+    "coda_specific_vowel_rule": false,
+    "project_ipa_gold": false,
+    "ukrainian_mapping": false,
+    "pronunciation_accuracy_claim": false
+  },
+  "related_kirby2014_wordlist": {
+    "source_id": "kirby2014",
+    "locator": "Appendix A: Wordlist, printed p.48",
+    "source_notation": "Romanized forms exactly as printed in Kirby (2014) Appendix A; not converted to Khmer orthography or IPA.",
+    "item_count": 41,
+    "items": [
+      {
+        "item_id": 1,
+        "raw_source_form": "pap",
+        "source_gloss": "crack (of whip)",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 2,
+        "raw_source_form": "phap",
+        "source_gloss": "bolt of cloth",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 3,
+        "raw_source_form": "prap",
+        "source_gloss": "to inform",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 4,
+        "raw_source_form": "piej",
+        "source_gloss": "extinct",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 5,
+        "raw_source_form": "phiej",
+        "source_gloss": "to spread out",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 6,
+        "raw_source_form": "priej",
+        "source_gloss": "spirit",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 7,
+        "raw_source_form": "pu@j",
+        "source_gloss": "to swoop",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 8,
+        "raw_source_form": "phu@j",
+        "source_gloss": "blanket",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 9,
+        "raw_source_form": "pru@j",
+        "source_gloss": "sad",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 10,
+        "raw_source_form": "tap",
+        "source_gloss": "hurridly",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 11,
+        "raw_source_form": "thap",
+        "source_gloss": "wallpaper",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 12,
+        "raw_source_form": "trap",
+        "source_gloss": "to imitate",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 13,
+        "raw_source_form": "tae",
+        "source_gloss": "only, just",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 14,
+        "raw_source_form": "thae",
+        "source_gloss": "to take care of",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 15,
+        "raw_source_form": "trae",
+        "source_gloss": "trumpet",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 16,
+        "raw_source_form": "ta:",
+        "source_gloss": "grandfather",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 17,
+        "raw_source_form": "tha:",
+        "source_gloss": "to say, tell",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 18,
+        "raw_source_form": "tra:",
+        "source_gloss": "seal, stamp",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 19,
+        "raw_source_form": "ca:p",
+        "source_gloss": "sparrow",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 20,
+        "raw_source_form": "cha:p",
+        "source_gloss": "to set on fire",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 21,
+        "raw_source_form": "cra:p",
+        "source_gloss": "to shudder",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 22,
+        "raw_source_form": "ceh",
+        "source_gloss": "to know",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 23,
+        "raw_source_form": "cheh",
+        "source_gloss": "burning",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 24,
+        "raw_source_form": "creh",
+        "source_gloss": "rust",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 25,
+        "raw_source_form": "cieN",
+        "source_gloss": "more than",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 26,
+        "raw_source_form": "chieN",
+        "source_gloss": "learning",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 27,
+        "raw_source_form": "crieN",
+        "source_gloss": "to sing",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 28,
+        "raw_source_form": "ku:",
+        "source_gloss": "pair",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 29,
+        "raw_source_form": "khu:",
+        "source_gloss": "old",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 30,
+        "raw_source_form": "kru:",
+        "source_gloss": "teacher",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 31,
+        "raw_source_form": "kA:",
+        "source_gloss": "neck",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 32,
+        "raw_source_form": "khA:",
+        "source_gloss": "kind of soup",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 33,
+        "raw_source_form": "krA:",
+        "source_gloss": "poor",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 34,
+        "raw_source_form": "hien",
+        "source_gloss": "to dare",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 35,
+        "raw_source_form": "rien",
+        "source_gloss": "to learn",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 36,
+        "raw_source_form": "h1N",
+        "source_gloss": "altar",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 37,
+        "raw_source_form": "r1N",
+        "source_gloss": "hard, solid",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 38,
+        "raw_source_form": "sok",
+        "source_gloss": "health",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 39,
+        "raw_source_form": "srok",
+        "source_gloss": "district",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 40,
+        "raw_source_form": "sa:",
+        "source_gloss": "to gather",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 41,
+        "raw_source_form": "sra:",
+        "source_gloss": "alcohol",
+        "phonological_parse_status": "UNINTERPRETED"
+      }
+    ],
+    "design": {
+      "recruited_speakers": 20,
+      "read_items": 41,
+      "read_repetitions_per_item": 3,
+      "colloquial_target_count": 15,
+      "colloquial_repetitions_per_item": 3,
+      "planned_items_per_speaker": 168,
+      "planned_total_across_recruited_speakers": 3360,
+      "actual_recorded_token_count_reported": true,
+      "actual_recording_note": "The paper reports 2,664 tokens isolated and segmented after stating that four consistent /r/-retaining participants were excluded from subsequent analysis. The remaining 16 analyzed participants × 168 planned items = 2,688; 2,664 is 24 fewer, consistent with the paper's note that some participants missed self-paced trials. The 2,099 obstruent-onset subset excludes /r/- and /sr/-initial pairs. Exact participant IDs and archive-folder mapping remain unverified.",
+      "actual_tokens_segmented": 2664,
+      "obstruent_onset_subset_tokens": 2099,
+      "planned_total_for_analyzed_sample": 2688,
+      "missing_trials_vs_reported_total": 24
+    },
+    "lexical_balance_note": "The authors state that the list was constrained by the desire to include minimal triplets and gaps in the Khmer lexicon; it was not perfectly balanced for segmental content or syllable shape.",
+    "colloquial_subset_identity": "NOT_EXPLICITLY_MAPPED_IN_APPENDIX",
+    "phonological_parse_status": "UNINTERPRETED_SOURCE_ROMANIZATION",
+    "acoustic_measurements_linked_to_items": false,
+    "coda_labels_assigned": false,
+    "acceptance_criteria": "Recover the original Khmer spellings and the paper's transcription key; map each item to onset/medial/rime/coda and syllable position; inspect the 15 colloquial target mapping in the audio/TextGrid archive; then link speaker×item×style token measurements and F1/F2/duration without treating the romanized source forms as IPA.",
+    "supplementary_data": {
+      "doi": "10.7488/ds/319",
+      "handle": "https://hdl.handle.net/10283/878",
+      "item_url": "https://datashare.ed.ac.uk/items/9a9fa51d-ce4f-4685-9e39-af3fd0a436d3/full",
+      "rights": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "license_status": "VERIFIED_FROM_LINKED_END_USER_LICENSE_AND_ITEM_METADATA",
+      "full_manifest_file_count": 10,
+      "production_files": [
+        {
+          "name": "dur.csv",
+          "size": "277.05 KB"
+        },
+        {
+          "name": "f11.csv",
+          "size": "8.43 MB"
+        },
+        {
+          "name": "produc.R",
+          "size": "40.09 KB"
+        }
+      ],
+      "data_description": "The item record describes anonymised production/perception CSV data and R analysis code.",
+      "binary_acquisition_status": "NOT_ACQUIRED",
+      "file_schema_inspection_status": "NOT_INSPECTED"
+    }
+  }
+}

@@ -45,11 +45,13 @@
     "year": 2020,
     "doi": "10.61945/cjbar.2020.2.2.3",
     "url": "https://www.cjbar.rupp.edu.kh/index.php/cjbar/article/view/36",
-    "scope": "Phnom Penh acoustic vowel system; 21 source-reported monophthongs and 13 diphthongs; class/register and coda effects",
+    "scope": "Phnom Penh acoustic vowel system; 21 source-reported monophthongs and 13 diphthongs; class/register and coda effects Full-text audit: 61 items × 3 planned formal-reading repetitions from four retained speakers (732 planned target productions, actual analyzed token count unreported); F1/F2 and duration are reported in aggregate, with no published 61-item list or word-to-vowel/coda/register map. Closed-syllable shortening and general coda effects are reported, but not quantified by coda identity.",
     "status": "PRIMARY_PHONETIC_SOURCE",
     "full_text_url": "https://www.cjbar.rupp.edu.kh/index.php/cjbar/article/download/36/32",
     "method": "21 speakers screened with 168 items; four speakers (two female) selected for acoustic analysis; 61 lexical items, three formal-reading repetitions",
-    "limitations": "No exhaustive consonant-series × vowel × coda cross-table; /i/ omitted from acoustic sample; Standard Khmer and Phnom Penh contrasts differ; source transcription is not project gold"
+    "limitations": "No exhaustive consonant-series × vowel × coda cross-table; /i/ omitted from acoustic sample; Standard Khmer and Phnom Penh contrasts differ; source transcription is not project gold",
+    "coda_data_status": "AGGREGATE_ONLY",
+    "item_level_acoustic_data": "NOT_PUBLISHED"
   },
   {
     "id": "henderson1952",
@@ -196,7 +198,7 @@
     "year": 2015,
     "doi": "10.7488/ds/321",
     "url": "https://datashare.ed.ac.uk/items/fe218489-ad49-4986-b175-721cb9959500",
-    "scope": "DataShare metadata describes 24-bit/44.1 kHz audio of 16 Phnom Penh Khmer speakers recorded in July 2011, with WAV, segmented Praat TextGrids and Praat Pitch/Formant/PointProcess files. Archive items.zip is 461.93 MB (provider-listed MD5 8688e68e76e8269b8bbf5d19020a230b). Kirby (2014) §§3.1–3.2 reports 20 recruited native Phnom Penh participants (13 female, ages 21–60), a 41-item careful/read task in a carrier sentence (3 randomized repetitions), a separate 15-item colloquial repetition task (3 randomized repetitions), and four participants excluded from subsequent analysis for retaining /r/ in both conditions, leaving 16 analyzed participants. This plausibly explains DataShare's 16-speaker description, but archive folder membership remains unverified.",
+    "scope": "DataShare metadata describes 24-bit/44.1 kHz audio of 16 Phnom Penh Khmer speakers recorded in July 2011, with WAV, segmented Praat TextGrids and Praat Pitch/Formant/PointProcess files. Archive items.zip is 461.93 MB (provider-listed MD5 8688e68e76e8269b8bbf5d19020a230b). Kirby (2014) §§3.1–3.2 reports 20 recruited native Phnom Penh participants (13 female, ages 21–60), a 41-item careful/read task in a carrier sentence (3 randomized repetitions), a separate 15-item colloquial repetition task (3 randomized repetitions), and four participants excluded from subsequent analysis for retaining /r/ in both conditions, leaving 16 analyzed participants. This plausibly explains DataShare's 16-speaker description, but archive folder membership remains unverified. DataShare item page confirms items.zip (461.93 MB, MD5 8688e68e76e8269b8bbf5d19020a230b), CC BY 4.0, 16 subject directories named s1, s2... with WAV, segmented Praat TextGrids and Pitch/Formant/PointProcess files. Kirby (2014) reports 20 recruited participants and 16 analyzed after excluding four /r/-retainers; archive subject-to-analysis mapping remains unverified.",
     "status": "SUPPORTING_AUDIO_SOURCE_SAMPLE_FLOW_RECONCILED_PENDING_ARCHIVE_CHECK",
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
@@ -205,7 +207,11 @@
     "archive_file": "items.zip",
     "archive_size": "461.93 MB",
     "archive_md5": "8688e68e76e8269b8bbf5d19020a230b",
-    "contents": "WAV audio, segmented Praat TextGrids and Praat Pitch, Formant and PointProcess analysis files."
+    "contents": "WAV audio, segmented Praat TextGrids and Praat Pitch, Formant and PointProcess analysis files.",
+    "access_status": "PUBLIC_DATASET_METADATA_AND_CC_BY_4_0_VERIFIED; ARCHIVE_NOT_DOWNLOADED",
+    "files_downloaded": false,
+    "internal_folder_and_textgrid_schema_inspected": false,
+    "folder_mapping_to_analyzed_sample": "UNVERIFIED"
   },
   {
     "id": "kirby2015-supplementary",
@@ -215,12 +221,56 @@
     "year": 2015,
     "doi": "10.7488/ds/319",
     "url": "https://datashare.ed.ac.uk/items/9a9fa51d-ce4f-4685-9e39-af3fd0a436d3",
-    "scope": "DataShare metadata describes KlattGrid files used to generate perceptual stimuli, anonymised perception and production CSV data, plots and R analysis code. The record lists 10 original files. Verified listed examples: kuu.zip (21.39 KB; MD5 7fd0cfa9c7c595009781c15e5a109bcd), kaa.zip (35.86 KB; MD5 e4e3d795ffaee20ab6f97bad0d3b4fc4), kuu.csv (207.89 KB; MD5 1dde9f31baeea0856dcc8144a14a6b1d), kaa.csv (274.57 KB; MD5 2fcbd576ddb055ad74e94e4a290b4703), kruuRespBySubject.pdf (517.92 KB; MD5 ba794f0c1894ed58d683c5eed6d6d419).",
+    "scope": "DataShare metadata describes KlattGrid files used to generate perceptual stimuli, anonymised perception and production CSV data, plots and R analysis code. The record lists 10 original files. Verified listed examples: kuu.zip (21.39 KB; MD5 7fd0cfa9c7c595009781c15e5a109bcd), kaa.zip (35.86 KB; MD5 e4e3d795ffaee20ab6f97bad0d3b4fc4), kuu.csv (207.89 KB; MD5 1dde9f31baeea0856dcc8144a14a6b1d), kaa.csv (274.57 KB; MD5 2fcbd576ddb055ad74e94e4a290b4703), kruuRespBySubject.pdf (517.92 KB; MD5 ba794f0c1894ed58d683c5eed6d6d419). Full DataShare record confirms CC BY 4.0 and 10 files: kuu.zip, kaa.zip, kuu.csv, kaa.csv, kruuRespBySubject.pdf, kraaRespBySubject.pdf, dur.csv, f11.csv, percep.R, produc.R. Published Table 2 and Table 3 are separate item×style and speaker×style marginals; joint speaker×item×style rates remain unextracted until the production CSVs and R script are inspected.",
     "status": "SUPPORTING_RESEARCH_DATA",
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "limitations": "Supporting research data only, not a standalone pronunciation lexicon or independently adjudicated IPA gold. Perceptual CSVs and synthetic KlattGrid stimuli must not be mistaken for natural speech recordings or natural-production measurements. The complete 10-file bundle has not been downloaded or inspected; variable schemas and row-level provenance remain unreviewed. Do not derive a universal tone convention from a bounded /r/-loss experiment.",
-    "provenance": "Edinburgh DataShare full item metadata identifies James Kirby, Phnom Penh coverage and July–August 2011 temporal coverage, links the files to Kirby (2014), and states CC BY 4.0. The dataset contains anonymised production/perception data, KlattGrid stimulus material, plots and R code. It is separate from the natural audio/TextGrid archive at DOI 10.7488/ds/321."
+    "provenance": "Edinburgh DataShare full item metadata identifies James Kirby, Phnom Penh coverage and July–August 2011 temporal coverage, links the files to Kirby (2014), and states CC BY 4.0. The dataset contains anonymised production/perception data, KlattGrid stimulus material, plots and R code. It is separate from the natural audio/TextGrid archive at DOI 10.7488/ds/321.",
+    "file_inventory": [
+      {
+        "name": "kuu.zip",
+        "size": "21.39 KB"
+      },
+      {
+        "name": "kaa.zip",
+        "size": "35.86 KB"
+      },
+      {
+        "name": "kuu.csv",
+        "size": "207.89 KB"
+      },
+      {
+        "name": "kaa.csv",
+        "size": "274.57 KB"
+      },
+      {
+        "name": "kruuRespBySubject.pdf",
+        "size": "517.92 KB"
+      },
+      {
+        "name": "kraaRespBySubject.pdf",
+        "size": "524.07 KB"
+      },
+      {
+        "name": "dur.csv",
+        "size": "277.05 KB"
+      },
+      {
+        "name": "f11.csv",
+        "size": "8.43 MB"
+      },
+      {
+        "name": "percep.R",
+        "size": "20.39 KB"
+      },
+      {
+        "name": "produc.R",
+        "size": "40.09 KB"
+      }
+    ],
+    "access_status": "PUBLIC_DATASET_METADATA_AND_CC_BY_4_0_VERIFIED; FILES_NOT_DOWNLOADED",
+    "joint_rates_status": "NOT_EXTRACTED; production CSV internal schema not inspected"
   },
   {
     "id": "cucchiarini1996-agreement",
@@ -1087,10 +1137,17 @@
     "author": "Vatho Chem",
     "year": 2026,
     "url": "https://kups.ub.uni-koeln.de/81756/",
-    "scope": "PhD thesis, University of Cologne; Central Khmer / Phnom Penh and surrounding provinces. Segmental, syllabic and word-level reduction across laboratory recordings, spontaneous speech and news broadcast corpus; /r/ lenition/loss, devoicing, breathy phonation, vowel reduction, weak first-syllable compression/deletion, and frequency-sensitive word-duration reduction.",
+    "scope": "PhD thesis, University of Cologne; Central Khmer / Phnom Penh and surrounding provinces. Segmental, syllabic and word-level reduction across laboratory recordings, spontaneous speech and news broadcast corpus; /r/ lenition/loss, devoicing, breathy phonation, vowel reduction, weak first-syllable compression/deletion, and frequency-sensitive word-duration reduction. Public KUPS abstract only: identifies /r/ lenition/loss, vowel reduction, breathy phonation and style/prosody conditioning across three newly collected corpora. Exact speaker × item × style rates, coda-conditioned F1/F2/duration tables, lexical lists, raw audio access and corpus rights remain unverified pending full-text/data inspection.",
     "status": "PRIMARY_PHONETIC_SOURCE_PROFILE_SPECIFIC",
     "method": "Corpus-based acoustic and computational phonetic study; source page describes laboratory, spontaneous-speech and news-broadcast corpora, forced alignment, generalized additive models and classifiers.",
-    "limitations": "Page-level review of methods/results and item-level IPA locators remains required. Open-access availability is not a licence grant for bulk data reuse. Do not infer Standard Khmer universal rules from Central Khmer results or copy corpus annotations before rights review."
+    "limitations": "Full PDF is available at the recorded URL, but item-level extraction of speaker/style-specific /r/ rates, token counts and lexical locators remains incomplete. The abstract confirms Central Khmer/Phnom Penh and surrounding provinces, laboratory, spontaneous-speech and news-broadcast corpora, /r/ lenition/loss, devoicing, breathy phonation, vowel reduction and weak-syllable reduction. Open-access availability is not a licence grant for bulk data reuse; no item-level IPA values are inferred, and no corpus annotations or audio are redistributed.",
+    "full_text_url": "http://kups.ub.uni-koeln.de/81756/1/Vatho_Chem_Phonetic_reduction_in_Central_Khmer_Dissertation_KUPS.pdf",
+    "full_text_size_mb": 46,
+    "full_text_review_status": "AVAILABLE_PDF_ITEM_LEVEL_EXTRACTION_INCOMPLETE",
+    "rights_status": "OPEN_ACCESS_LABEL_LICENSE_UNVERIFIED",
+    "access_status": "OPEN_ACCESS_THESIS_METADATA_AND_ABSTRACT_REVIEWED; 46 MB full text not inspected",
+    "data_status": "Abstract describes laboratory, spontaneous-speech and news-broadcast corpora plus pronunciation dictionary; no speaker/item tables, raw corpus assets, or token-level /r/ and vowel-coda measurements verified.",
+    "recording_data_rights_status": "RIGHTS_FOR_LABORATORY/SPONTANEOUS/NEWS_RECORDINGS_NOT_ESTABLISHED"
   },
   {
     "id": "cldr-rbnf-km",
@@ -1106,5 +1163,402 @@
     "license": "Unicode License v3",
     "license_spdx": "Unicode-3.0",
     "attribution_required": true
+  },
+  {
+    "id": "mam2024-coda-palatalization",
+    "type": "primary_phonetic_source",
+    "title": "Towards a token-by-token whole-spectrum approach to sound change using deep learning: A case study of Khmer coda palatalization",
+    "authors": [
+      "Sothornin Mam",
+      "Francesco Burroni",
+      "Sireemas Maspong"
+    ],
+    "year": 2024,
+    "venue": "Proceedings of the 38th Pacific Asia Conference on Language, Information and Computation, pp.1243–1250",
+    "url": "https://aclanthology.org/2024.paclic-1.120/",
+    "scope": "Experimental study of velar nasal coda /N/ palatalization after five front vowels in five speakers of the Phnom Penh variety (two Phnom Penh, three Takhmao). Sixteen non-front-vowel baseline words and ten front-vowel target words; per-speaker CNN classification reports categorical outcomes for two speakers and gradient outcomes for three. Does not test velar stop /k/, onset series, vowel duration/formants, or connected speech. Model classifications are not IPA annotations.",
+    "status": "PRIMARY_PHONETIC_SOURCE_PROFILE_SPECIFIC",
+    "license_status": "NOT_STATED_IN_INSPECTED_PAPER",
+    "redistribution_status": "NO_AUDIO_OR_MODEL_REDISTRIBUTION"
+  },
+  {
+    "id": "mam2025-ppk-tonogenesis",
+    "type": "primary_phonetic_source",
+    "title": "Phonologization of Pitch in Phnom Penh and Standard Khmer for Cluster and Disyllabic Words",
+    "authors": [
+      "Sothornin Mam",
+      "Pittayawat Pittayaporn",
+      "Sireemas Maspong"
+    ],
+    "year": 2025,
+    "venue": "Proceedings of the Third International Conference on Tone and Intonation, pp.139–143",
+    "doi": "10.21437/TAI.2025-29",
+    "url": "https://www.isca-archive.org/tai_2025/mam25_tai.html",
+    "scope": "F0 comparison in 50 cluster/disyllabic words across PPK and SK, five native speakers from the greater Phnom Penh area. Reports onset × syllable-structure pitch interactions and possible PPK pitch phonologization. Source wordlist examples and aggregate statistics only; no independent project IPA, perceptual validation, or token-level public corpus.",
+    "status": "PRIMARY_PHONETIC_SOURCE_PROFILE_SPECIFIC",
+    "license_status": "NOT_STATED_IN_INSPECTED_PAPER",
+    "redistribution_status": "NO_AUDIO_OR_RAW_DATA_REDISTRIBUTION"
+  },
+  {
+    "id": "chem-vatho-seals32-reduction-2023",
+    "type": "conference_abstract",
+    "title": "Phonetic reduction in Central Khmer",
+    "authors": [
+      "Vatho Chem",
+      "Martine Grice",
+      "T. Mark Ellison",
+      "Francesco Cangemi"
+    ],
+    "year": 2023,
+    "venue": "32nd Annual Meeting of the Southeast Asian Linguistics Society (SEALS 32), Chiang Mai University, 16–18 May 2023, Abstracts Book, printed p. 81 (PDF page 82)",
+    "url": "https://ah.lib.nccu.edu.tw/retrieve/262990/0516.pdf#page=82",
+    "scope": "Preliminary style comparison of canonical forms elicited in a laboratory setting and reading task from 20 informants against casual speech from two social-media influencers; 3,995 words. The abstract reports function-word consonant reduction, including trills in first and second syllable-onset positions, and reduction of unstressed syllables in infixed/prefixed words. Abstract-only evidence; no item-level or speaker-specific /r/ rates, token table, complete wordlist, audio or acoustic measurements are reported.",
+    "status": "PRELIMINARY_CONFERENCE_ABSTRACT",
+    "license_status": "NOT_STATED_IN_INSPECTED_ABSTRACT"
+  },
+  {
+    "id": "kirby2018-onset-pitch-perturbation",
+    "type": "primary_acoustic_phonetic_study",
+    "title": "James P. Kirby (2018), Onset pitch perturbations and the cross-linguistic implementation of voicing: Evidence from tonal and non-tonal languages",
+    "author": "James P. Kirby",
+    "year": 2018,
+    "doi": "10.1016/j.wocn.2018.09.009",
+    "url": "https://doi.org/10.1016/j.wocn.2018.09.009",
+    "scope": "Standard Khmer sample recruited in Phnom Penh: 14 native speakers (five women), ages 28–38; ten syllable-name stimuli /dA:, tA:, thA:, lA:, nA:, dO:, tO:, thO:, lO:, nO:/; five onset categories × two vowel/orthographic-register sets; three repetitions in isolation and three in a controlled alternative-question carrier. Reports VOT and onset-F0 perturbation, not a complete vowel-series × coda matrix or spontaneous speech.",
+    "status": "PRIMARY_PHONETIC_SOURCE",
+    "license_status": "NOT_STATED_IN_PAPER",
+    "license_review_notes": "The inspected paper does not state an explicit reuse license. Repository stores only source-scoped factual summaries and reported aggregate statistics; no audio, raw measurements, plots or supplementary data are redistributed."
+  },
+  {
+    "id": "kirby2018-onset-pitch-supplementary-dataset",
+    "type": "supplementary_research_dataset",
+    "title": "James Kirby (2018), Onset pitch perturbations and the cross-linguistic implementation of voicing: supplementary materials",
+    "author": "James Kirby",
+    "year": 2018,
+    "doi": "10.7488/ds/2418",
+    "url": "https://doi.org/10.7488/ds/2418",
+    "date_available": "2018-08-17",
+    "scope": "Edinburgh DataShare describes a 7.73 MB ZIP containing CSV data files and R code to reproduce the paper's analyses, plus a 1.54 MB supplementary PDF with plots and post-hoc comparisons. The item is supplementary to the multi-language Khmer/Central Thai/Northern Vietnamese study; the archive's internal file layout and Khmer-specific fields have not yet been inspected. The separately linked 1.54 MB supplementary PDF was inspected through its public DataShare bitstream: it contains Khmer-specific 14-speaker VOT histograms (PDF p.1), CF0-section tables organized by onset × two vowel sets × context × three timepoints (PDF pp.4–6; extracted statistic label remains ambiguous), and H1*-H2* speaker trajectories for 14 speakers in isolation and carrier contexts (PDF pp.13–15). The 7.73 MB ZIP and its CSV/R internal layout remain uninspected.",
+    "status": "SUPPLEMENTARY_PDF_INSPECTED_ZIP_UNINSPECTED",
+    "license_status": "NOT_STATED_IN_SEARCH_METADATA",
+    "license_review_notes": "The DataShare search-index metadata surfaced the file inventory and description but no dataset-specific reuse license. The separate article manuscript's CC BY-NC-ND notice must not be assumed to license the dataset. No archive files are copied or redistributed. The public supplementary PDF bitstream was inspected, but public accessibility does not establish a reuse license. The dataset-level license remains unknown; the manuscript's CC BY-NC-ND license is not transferred to the dataset. No PDF, CSV, R code, audio or plots are redistributed.",
+    "pdf_inspection": {
+      "file": "cf0_jphon_supplement.pdf",
+      "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/9544ed07-9b6f-4454-859b-a9a5cd1ae555/content",
+      "pages": 29,
+      "inspected_sections": [
+        "Khmer VOT histograms, Figure 1, p.1",
+        "CF0 section tables, Tables 1–3, pp.4–6",
+        "Khmer H1*-H2* trajectories, Figures 4–6, pp.13–15"
+      ],
+      "zip_status": "NOT_ACQUIRED",
+      "dataset_license": "NOT_ESTABLISHED"
+    }
+  },
+  {
+    "id": "chem-vatho-2026-khmer-acoustic-model-repo",
+    "citation": "Chem, Vatho et al. (2026). Khmer Acoustic Model for Montreal Forced Aligner (MFA). GitHub repository.",
+    "year": 2026,
+    "type": "research_software_repository",
+    "url": "https://github.com/chemvatho/Khmer-acoustic-model",
+    "license": "Repository code: MIT. README states pronunciation dictionary CC BY-SA 4.0, but the full dictionary file is absent from the inspected repository; corpus recording rights are not stated.",
+    "scope": "README claims a 137.01-hour corpus, 149,566 audio files, 1,353,799 word tokens, 17,996 unique word tokens and 29,204 dictionary entries. Actual public repository inventory contains only a six-entry sample dictionary, two sample WAVs, three TextGrids (one manual), and a models directory with README only; no full corpus, full dictionary or model archive was present in the inspected tree.",
+    "status": "METADATA_ONLY_NOT_A_DATASET_RELEASE",
+    "notes": "This is an associated repository, not the dissertation's raw corpus release. The README itself lists reduced accuracy for vowel reductions/diphthongs, glottal stops, syllable coda alignments and fast speech. Do not use README-level aggregate claims as acquired lexical or acoustic evidence."
+  },
+  {
+    "id": "kirby2015-cluster-transitions-supplementary",
+    "type": "phonetic_study_supplementary_data",
+    "title": "Acoustic transitions in Khmer word-initial clusters: supplementary materials",
+    "author": "James Kirby",
+    "year": 2015,
+    "doi": "10.7488/ds/320",
+    "url": "https://doi.org/10.7488/ds/320",
+    "related_study": "Kirby, James. 2014. Acoustic transitions in Khmer word-initial clusters. Proceedings of the 10th International Seminar on Speech Production, pp. 230–233.",
+    "related_audio_source_id": "kirby2018-cluster-audio",
+    "scope": "Edinburgh DataShare supplementary dataset containing production CSV data and R code for the 2014 acoustic-transitions study. DataGov Scotland lists segment-duration CSV (785 KB), spectral-measurement CSV (320 KB), and a 17 KB license_text file. The related audio archive DOI 10.7488/ds/2454 contains 10 Phnom Penh speakers, 79 lexical items, three repetitions at two speech rates, and segmented Praat TextGrids. The paper analyzes 61 onset-cluster items spanning 35 cluster types; eight CəC/CəN monosyllables are described as comparison materials. The paper reports 3,640 cluster tokens; the nominal 10 × 61 × 3 × 2 design gives 3,660, leaving 20 unaccounted planned productions. The supplementary CSVs' row-level keys and columns have not been inspected.",
+    "status": "SUPPORTING_RESEARCH_DATA_CANDIDATE",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "file_inventory": [
+      {
+        "name": "Production data: segment durations",
+        "format": "CSV",
+        "size": "785 KB"
+      },
+      {
+        "name": "Production data: spectral measurements",
+        "format": "CSV",
+        "size": "320 KB"
+      },
+      {
+        "name": "license_text",
+        "format": "TXT",
+        "size": "17 KB"
+      }
+    ],
+    "audio_archive": {
+      "doi": "10.7488/ds/2454",
+      "file": "ISSP2014WavGrid.zip",
+      "size": "477.8 MB",
+      "md5": "a8efcd0cda1cc44fa400fd118d59c396",
+      "speakers": 10,
+      "women": 3,
+      "lexical_items_in_archive": 79,
+      "repetitions_per_item": 3,
+      "speech_rates": [
+        "slow",
+        "fast"
+      ],
+      "audio": "24-bit/44.1 kHz WAV",
+      "annotations": "Praat TextGrid"
+    },
+    "acoustic_scope": "Presence and duration of transitional vocoids in onset clusters, C1 release/cluster duration and formant transitions, with speech-rate effects; not a direct categorical /r/-retention or /r/-deletion dataset.",
+    "limitations": "Do not equate transitional-vocoid presence with /r/ retention/deletion. Slow-and-careful vs rapid reading in a carrier sentence is not the same contrast as reading vs colloquial style in Kirby (2014) tonogenesis. The 61 analyzed cluster items and 79 archive lexical items are not yet reconciled item-by-item. CSV column names, speaker/item/rate keys, R joins and exact token rows remain uninspected; 3,640 reported cluster tokens are 20 fewer than the 3,660 nominal planned cluster productions.",
+    "access_status": "PUBLIC_METADATA_AND_CC_BY_4_0_VERIFIED; CSV_AND_AUDIO_PAYLOADS_NOT_ACQUIRED",
+    "files_downloaded": false,
+    "internal_csv_schema_inspected": false,
+    "r_code_inspected": false,
+    "audio_textgrids_inspected": false,
+    "joint_speaker_item_rate_table_status": "NOT_EXTRACTED"
+  },
+  {
+    "id": "ddd-khmer-cultural-asr-dataset-2024",
+    "type": "speech_corpus",
+    "title": "Khmer ASR Cultural Dataset",
+    "author": "Digital Divide Data (DDD-Cambodia)",
+    "year": 2024,
+    "url": "https://huggingface.co/datasets/Digital-Divide-Data/khmer-speech-dataset",
+    "scope": "Dataset card reports 727.94 hours of manually curated Khmer speech-text pairs from 12 Cambodia-based native speakers (5 female, 7 male), 61 cultural topics and 1,749 subtopics, approximately 8 seconds per recording, and 495.9 GB of data. Audio is represented at 16 kHz in the sample record. The example schema includes speaker_id, topic, subtopic, paragraph_id, sentence_id, transcript, audio and duration; README says speaker metadata includes gender, age group and origin city. The utterances were manually generated from topics/subtopics and recorded by native speakers.",
+    "status": "CANDIDATE_AUDIO_RESOURCE_NOT_PHONETIC_GOLD",
+    "license": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provenance": "The Hugging Face dataset card for Digital-Divide-Data/khmer-speech-dataset links arXiv:2406.10118 as associated work. That arXiv identifier/DOI belongs to the SEACrowd paper, not to this dataset; no separate dataset DOI is stated in the card. Dataset statistics, schema and license in this record are transcribed from the dataset card/README.",
+    "limitations": "No IPA, phoneme, syllable, vowel/coda, or acoustic formant annotations are supplied. The read-speech sentences are topic-generated and are not a balanced vowel × coda elicitation set. The card does not establish the phonological variety or city profile of each speaker beyond reporting origin-city metadata. Do not merge with the separately registered Mozilla Data Collective DDD v3 Part 1 record (134.6 h, 8 speakers) until dataset lineage/version identity is verified. Any redistributed derived annotations must respect CC BY-SA 4.0 share-alike and attribution terms.",
+    "access_status": "PUBLIC_HUGGINGFACE_DATASET_CARD_AND_CC_BY_SA_4_0_METADATA_VERIFIED; AUDIO_PARQUET_NOT_ACQUIRED",
+    "files_downloaded": false,
+    "metadata_schema_status": "README_SAMPLE_SCHEMA_ONLY; FULL_METADATA_NOT_INSPECTED",
+    "phonetic_annotation_status": "NONE_REPORTED",
+    "coda_coverage_status": "NOT_ESTABLISHED",
+    "acceptance_criteria": "Inspect the dataset configuration and full metadata; verify exact speaker IDs, origin cities, age/gender fields, sample counts and license notices; obtain an auditable sample of audio/transcript rows; quantify orthographic coda contexts by speaker and topic; manually annotate a balanced subset for segment boundaries and vowel/coda context; do not treat orthographic coda counts as acoustic evidence.",
+    "related_paper": "Lovenia et al. (2024), SEACrowd: A Multilingual Multimodal Data Hub and Benchmark Suite for Southeast Asian Languages",
+    "related_paper_url": "https://arxiv.org/abs/2406.10118"
+  },
+  {
+    "id": "iany-khmer-voice-2026",
+    "type": "community_speech_corpus",
+    "title": "iAny Khmer Voice",
+    "author": "E-KHMER Technology Co., Ltd. and community contributors",
+    "year": 2026,
+    "url": "https://huggingface.co/datasets/sengtha/iany-khmer-voice",
+    "scope": "Public community-contributed Khmer read-speech dataset: 5,629 clips, 79 reported anonymous per-device IDs (human speaker one-to-one mapping unverified), 5.3 hours, 16 kHz mono WAV, one train split. Dataset card fields: audio, sentence, speaker, sentence_id, gender, age_band, region and duration_ms. Short sentences are read aloud through iAny's Contribute your voice page. The dataset card reports 611 MB total and CC BY-SA 4.0.",
+    "status": "CANDIDATE_AUDIO_RESOURCE_NOT_PHONETIC_GOLD",
+    "license": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provenance": "Hugging Face dataset card/README and iAny voice contribution page. The contribution page asks contributors to opt in to public release; for contributors under 18 it requires parent/guardian permission. Speaker IDs are random anonymous per-device IDs. A contributor may optionally add a credit name; do not use names for speaker identification or attempt re-identification.",
+    "limitations": "No IPA, phoneme, syllable, coda, F1/F2, VOT, tone, phonation or prosodic-boundary annotations are supplied. No controlled reading-versus-colloquial style contrast is documented. The presence of region metadata does not imply it is populated for all rows; sample viewer rows show null region values. Sentence coverage may be unbalanced across speakers. This corpus is a candidate for manually annotated multi-speaker /r/ and vowel/coda samples, not a balanced phonological matrix or gold transcription set. Preserve CC BY-SA 4.0 attribution/share-alike obligations. A second public Hugging Face storage bucket exposes the complete file inventory (5,633 files, 611 MB; metadata.csv 1.15 MB) and documents the same iAny dataset. This confirms a public payload location exists, but the CSV contents and audio bytes have not yet been downloaded or inspected. The dataset card shows one train split with 5,629 rows; this is not yet reconciled against the 5,633 bucket files (likely metadata/support files plus clips, but do not assume exact correspondence). Additional direct inspection of Hugging Face Dataset Viewer sample pages p=0, 1, 2 and 56 confirms repeated sentence_id prompts across multiple anonymous speaker IDs, row-level duration_ms, and visible region values including PP, Phnom Penh, Phnom penh, Takeo and null. These sample rows suggest device × item aggregation is feasible for repeated prompts after full metadata inspection and manual acoustic /r/ labeling; speaker × item aggregation requires verification that each per-device ID maps one-to-one to a person. Preserve raw region strings and missingness before any normalization; do not infer the distribution from the preview pages. This remains a read-speech/community-recording corpus and provides no controlled colloquial-style contrast. A bounded 32-row preview extract is now committed at data/khmer/iany_viewer_r_candidate_preview.csv with CC BY-SA 4.0 attribution/share-alike notice. It contains 13 repeated sentence_id prompts across at least two anonymous per-device IDs each, selected by presence of orthographic រ; the 32 rows are manually transcribed from viewer pages 0, 1 and 56, not a full metadata export. Character counts are orthographic search cues only. No audio filename is resolved and no pronunciation/IPA or /r/ realization is asserted. The iAny README explicitly describes the anonymous speaker field as a random per-device ID. Therefore the viewer extract's grouping key is device-level, not a verified one-person speaker identity. Do not report per-speaker rates from it until the contributor/device-to-speaker semantics are established; the current eight-row sample supports only device × item repetition.",
+    "access_status": "PUBLIC_HUGGINGFACE_DATASET_CARD_AND_BUCKET_INVENTORY_VERIFIED; RAW_AUDIO_AND_METADATA_BYTES_NOT_ACQUIRED",
+    "files_downloaded": false,
+    "metadata_schema_status": "DATASET_CARD_SCHEMA_AND_SAMPLE_ROWS_ONLY",
+    "phonetic_annotation_status": "NONE_REPORTED",
+    "coda_coverage_status": "NOT_ESTABLISHED",
+    "style_coverage_status": "NO_CONTROLLED_STYLE_CONTRAST_REPORTED",
+    "acceptance_criteria": "Acquire or stream the public metadata and audio; verify exact contributor/device and sentence counts, establish whether per-device IDs map one-to-one to individual speakers, and check row completeness for age/gender/region, sentence_id reuse and per-device coverage; preserve raw region values and nulls before normalization; stratify by per-device ID and region without re-identifying contributors; use repeated sentence_id prompts to build a device × item read-speech table; promote it to speaker × item only if one-to-one ID semantics are verified after manually annotating /r/ realization and vowel/coda contexts; do not infer a colloquial style contrast or full coda coverage from the dataset card.",
+    "alternate_public_bucket_url": "https://huggingface.co/buckets/Davith-kh/iany-khmer-voice-bucket",
+    "public_bucket_inventory": {
+      "files": 5633,
+      "total_size": "611 MB",
+      "metadata_file": "metadata.csv",
+      "metadata_file_size": "1.15 MB",
+      "audio_layout": "clips/<speaker>/<id>.wav",
+      "readme": "README.md",
+      "credits": "CREDITS.md"
+    },
+    "public_viewer_sample_observations": {
+      "pages": [
+        0,
+        1,
+        2,
+        56
+      ],
+      "observed_region_values": [
+        "PP",
+        "Phnom Penh",
+        "Phnom penh",
+        "Takeo",
+        null
+      ],
+      "row_fields_visible": [
+        "sentence",
+        "speaker",
+        "sentence_id",
+        "gender",
+        "age_band",
+        "region",
+        "duration_ms"
+      ],
+      "interpretation": "Sampled viewer pages demonstrate repeated prompted sentence IDs across anonymous per-device IDs and show region metadata in inconsistent surface forms as well as null values. This establishes a plausible device × item join key for a manually annotated read-speech subset; it supports speaker × item analysis only if one-to-one mapping from per-device ID to person is independently verified. It does not establish full-corpus coverage or pronunciation labels.",
+      "observed_anonymous_device_ids_minimum": 6,
+      "observed_sentence_id_reuse_across_device_ids": [
+        "coverage-03",
+        "school-09",
+        "coverage-01",
+        "news-03",
+        "daily-01",
+        "nature-03",
+        "family-05",
+        "greet-07",
+        "nature-01",
+        "greet-03",
+        "news-06",
+        "numbers-04",
+        "school-01",
+        "daily-05"
+      ]
+    },
+    "sample_extract_path": "data/khmer/iany_viewer_r_candidate_preview.csv",
+    "sample_extract_license": "CC BY-SA 4.0; attribution and share-alike documented in data/khmer/README-iany-viewer-sample.md",
+    "sample_extract_scope": "Thirty-two viewer rows from pages 0, 1 and 56: 13 repeated sentence_id prompts across at least two anonymous per-device IDs, selected because each displayed Khmer sentence contains orthographic រ. The extract records row-level metadata and orthographic character counts only; no audio filenames resolved, no phonetic labels, no IPA, no coda analysis. This is a search/annotation queue, not a phonetic dataset or representative sample."
+  },
+  {
+    "id": "ddd-khmer-asr-cultural-v3-part2-2026",
+    "type": "speech_corpus",
+    "title": "Khmer ASR Cultural Dataset, Version 3 Part 2",
+    "author": "Digital Divide Data (DDD-Cambodia)",
+    "year": 2026,
+    "url": "https://mozilladatacollective.com/datasets/cmpdy14ka00lhnu07yzk3ixyn",
+    "scope": "Separate Version 3 Part 2 release: 92.53 hours of manually curated Khmer speech-text recordings; 34.07 GB WAV archive; 12 (5 female, 7 male) reported speakers from Cambodia; 9 seconds average recording duration. Metadata reports 9 topics and 212 subtopics. WAV file khmer-asr-cultural-dataset-version-3-par-acc271d3.tar.gz. Metadata includes speaker ID, age/gender and origin-city fields; utterances are manually generated from cultural topics/subtopics.",
+    "status": "CANDIDATE_AUDIO_RESOURCE_NOT_PHONETIC_GOLD",
+    "license": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provenance": "Official Mozilla Data Collective dataset page; dataset ID cmpdy14ka00lhnu07yzk3ixyn; release date 2026-05-20. DDD-Cambodia steward. Page requires attribution to Digital Divide Data and forbids attempts to determine speaker identities.",
+    "limitations": "This is a separate V3 part release and must not be silently conflated with the 727.94-hour 2024 Hugging Face corpus, the 134.60-hour V3 Part 1, or other V3 parts. No IPA, phoneme, syllable, vowel/coda, F1/F2, VOT, tone, phonation or prosodic-boundary labels are reported. Topic-generated read speech is not a balanced vowel × coda elicitation design. Origin-city metadata does not by itself establish a Phnom Penh profile. Preserve CC BY-SA 4.0 attribution/share-alike obligations; never attempt speaker re-identification.",
+    "access_status": "PUBLIC_MDC_DATASET_PAGE_AND_LICENSE_VERIFIED; ARCHIVE_NOT_ACQUIRED",
+    "files_downloaded": false,
+    "metadata_schema_status": "DATASET_PAGE_SAMPLE_SCHEMA_ONLY; FULL_METADATA_NOT_INSPECTED",
+    "phonetic_annotation_status": "NONE_REPORTED",
+    "coda_coverage_status": "NOT_ESTABLISHED",
+    "acceptance_criteria": "Acquire the exact part archive; verify checksum and license notice; inspect full metadata and audio manifest; reconcile speaker IDs and recording counts; quantify orthographic coda contexts by speaker/topic; manually annotate a balanced acoustic subset with syllable boundaries and vowel/coda labels; preserve missingness and speaker privacy."
+  },
+  {
+    "id": "ddd-khmer-asr-cultural-v3-part3-2026",
+    "type": "speech_corpus",
+    "title": "Khmer ASR Cultural Dataset, Version 3 Part 3",
+    "author": "Digital Divide Data (DDD-Cambodia)",
+    "year": 2026,
+    "url": "https://mozilladatacollective.com/datasets/cmpdy0a9h00l5nu078u4y91x1",
+    "scope": "Separate Version 3 Part 3 release: 81.18 hours of manually curated Khmer speech-text recordings; 30.80 GB WAV archive; 12 (5 female, 7 male) reported speakers from Cambodia; 8 seconds average recording duration. WAV file khmer-asr-cultural-dataset-version-3-par-1a7b086a.tar.gz. Metadata includes speaker ID, age/gender and origin-city fields; utterances are manually generated from cultural topics/subtopics.",
+    "status": "CANDIDATE_AUDIO_RESOURCE_NOT_PHONETIC_GOLD",
+    "license": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provenance": "Official Mozilla Data Collective dataset page; dataset ID cmpdy0a9h00l5nu078u4y91x1; release date 2026-05-20. DDD-Cambodia steward. Page requires attribution to Digital Divide Data and forbids attempts to determine speaker identities.",
+    "limitations": "This is a separate V3 part release and must not be silently conflated with the 727.94-hour 2024 Hugging Face corpus, the 134.60-hour V3 Part 1, or other V3 parts. No IPA, phoneme, syllable, vowel/coda, F1/F2, VOT, tone, phonation or prosodic-boundary labels are reported. Topic-generated read speech is not a balanced vowel × coda elicitation design. Origin-city metadata does not by itself establish a Phnom Penh profile. Preserve CC BY-SA 4.0 attribution/share-alike obligations; never attempt speaker re-identification.",
+    "access_status": "PUBLIC_MDC_DATASET_PAGE_AND_LICENSE_VERIFIED; ARCHIVE_NOT_ACQUIRED",
+    "files_downloaded": false,
+    "metadata_schema_status": "DATASET_PAGE_SAMPLE_SCHEMA_ONLY; FULL_METADATA_NOT_INSPECTED",
+    "phonetic_annotation_status": "NONE_REPORTED",
+    "coda_coverage_status": "NOT_ESTABLISHED",
+    "acceptance_criteria": "Acquire the exact part archive; verify checksum and license notice; inspect full metadata and audio manifest; reconcile speaker IDs and recording counts; quantify orthographic coda contexts by speaker/topic; manually annotate a balanced acoustic subset with syllable boundaries and vowel/coda labels; preserve missingness and speaker privacy."
+  },
+  {
+    "id": "ddd-khmer-asr-cultural-v3-part5-2026",
+    "type": "speech_corpus",
+    "title": "Khmer ASR Cultural Dataset, Version 3 Part 5",
+    "author": "Digital Divide Data (DDD-Cambodia)",
+    "year": 2026,
+    "url": "https://mozilladatacollective.com/datasets/cmpdy19nn00llnu07y94pzeu4",
+    "scope": "Separate Version 3 Part 5 release: 87.11 hours of manually curated Khmer speech-text recordings; 33.14 GB WAV archive; 12 (5 female, 7 male) reported speakers from Cambodia; 9 seconds average recording duration. Metadata reports 7 topics and 202 subtopics. WAV file khmer-asr-cultural-dataset-version-3-par-94445d47.tar.gz. Metadata includes speaker ID, age/gender and origin-city fields; utterances are manually generated from cultural topics/subtopics.",
+    "status": "CANDIDATE_AUDIO_RESOURCE_NOT_PHONETIC_GOLD",
+    "license": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provenance": "Official Mozilla Data Collective dataset page; dataset ID cmpdy19nn00llnu07y94pzeu4; release date 2026-05-20. DDD-Cambodia steward. Page requires attribution to Digital Divide Data and forbids attempts to determine speaker identities.",
+    "limitations": "This is a separate V3 part release and must not be silently conflated with the 727.94-hour 2024 Hugging Face corpus, the 134.60-hour V3 Part 1, or other V3 parts. No IPA, phoneme, syllable, vowel/coda, F1/F2, VOT, tone, phonation or prosodic-boundary labels are reported. Topic-generated read speech is not a balanced vowel × coda elicitation design. Origin-city metadata does not by itself establish a Phnom Penh profile. Preserve CC BY-SA 4.0 attribution/share-alike obligations; never attempt speaker re-identification.",
+    "access_status": "PUBLIC_MDC_DATASET_PAGE_AND_LICENSE_VERIFIED; ARCHIVE_NOT_ACQUIRED",
+    "files_downloaded": false,
+    "metadata_schema_status": "DATASET_PAGE_SAMPLE_SCHEMA_ONLY; FULL_METADATA_NOT_INSPECTED",
+    "phonetic_annotation_status": "NONE_REPORTED",
+    "coda_coverage_status": "NOT_ESTABLISHED",
+    "acceptance_criteria": "Acquire the exact part archive; verify checksum and license notice; inspect full metadata and audio manifest; reconcile speaker IDs and recording counts; quantify orthographic coda contexts by speaker/topic; manually annotate a balanced acoustic subset with syllable boundaries and vowel/coda labels; preserve missingness and speaker privacy."
+  },
+  {
+    "id": "ddd-khmer-asr-cultural-v3-part6-2026",
+    "type": "speech_corpus",
+    "title": "Khmer ASR Cultural Dataset, Version 3 Part 6",
+    "author": "Digital Divide Data (DDD-Cambodia)",
+    "year": 2026,
+    "url": "https://mozilladatacollective.com/datasets/cmpdy0e2c00lxnv071292ocxf",
+    "scope": "Separate Version 3 Part 6 release: 45.22 hours of manually curated Khmer speech-text recordings; 17.57 GB WAV archive; 12 (5 female, 7 male) reported speakers from Cambodia; 6 seconds average recording duration. Metadata reports 7 topics and 124 subtopics. WAV file khmer-asr-cultural-dataset-version-3-par-b089ab09.tar.gz. Metadata includes speaker ID, age/gender and origin-city fields; utterances are manually generated from cultural topics/subtopics.",
+    "status": "CANDIDATE_AUDIO_RESOURCE_NOT_PHONETIC_GOLD",
+    "license": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provenance": "Official Mozilla Data Collective dataset page; dataset ID cmpdy0e2c00lxnv071292ocxf; release date 2026-05-20. DDD-Cambodia steward. Page requires attribution to Digital Divide Data and forbids attempts to determine speaker identities.",
+    "limitations": "This is a separate V3 part release and must not be silently conflated with the 727.94-hour 2024 Hugging Face corpus, the 134.60-hour V3 Part 1, or other V3 parts. No IPA, phoneme, syllable, vowel/coda, F1/F2, VOT, tone, phonation or prosodic-boundary labels are reported. Topic-generated read speech is not a balanced vowel × coda elicitation design. Origin-city metadata does not by itself establish a Phnom Penh profile. Preserve CC BY-SA 4.0 attribution/share-alike obligations; never attempt speaker re-identification.",
+    "access_status": "PUBLIC_MDC_DATASET_PAGE_AND_LICENSE_VERIFIED; ARCHIVE_NOT_ACQUIRED",
+    "files_downloaded": false,
+    "metadata_schema_status": "DATASET_PAGE_SAMPLE_SCHEMA_ONLY; FULL_METADATA_NOT_INSPECTED",
+    "phonetic_annotation_status": "NONE_REPORTED",
+    "coda_coverage_status": "NOT_ESTABLISHED",
+    "acceptance_criteria": "Acquire the exact part archive; verify checksum and license notice; inspect full metadata and audio manifest; reconcile speaker IDs and recording counts; quantify orthographic coda contexts by speaker/topic; manually annotate a balanced acoustic subset with syllable boundaries and vowel/coda labels; preserve missingness and speaker privacy."
+  },
+  {
+    "id": "ddd-khmer-asr-cultural-v3-part7-2026",
+    "type": "speech_corpus",
+    "title": "Khmer ASR Cultural Dataset, Version 3 Part 7",
+    "author": "Digital Divide Data (DDD-Cambodia)",
+    "year": 2026,
+    "url": "https://mozilladatacollective.com/datasets/cmpdy0icy00l9nu07zo5hl1m3",
+    "scope": "Separate Version 3 Part 7 release: 81.01 hours of manually curated Khmer speech-text recordings; 29.93 GB WAV archive; 12 (5 female, 7 male) reported speakers from Cambodia; 8 seconds average recording duration. Metadata reports 4 topics and 172 subtopics. WAV file khmer-asr-cultural-dataset-version-3-par-45a95fdf.tar.gz. Metadata includes speaker ID, age/gender and origin-city fields; utterances are manually generated from cultural topics/subtopics.",
+    "status": "CANDIDATE_AUDIO_RESOURCE_NOT_PHONETIC_GOLD",
+    "license": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provenance": "Official Mozilla Data Collective dataset page; dataset ID cmpdy0icy00l9nu07zo5hl1m3; release date 2026-05-20. DDD-Cambodia steward. Page requires attribution to Digital Divide Data and forbids attempts to determine speaker identities.",
+    "limitations": "This is a separate V3 part release and must not be silently conflated with the 727.94-hour 2024 Hugging Face corpus, the 134.60-hour V3 Part 1, or other V3 parts. No IPA, phoneme, syllable, vowel/coda, F1/F2, VOT, tone, phonation or prosodic-boundary labels are reported. Topic-generated read speech is not a balanced vowel × coda elicitation design. Origin-city metadata does not by itself establish a Phnom Penh profile. Preserve CC BY-SA 4.0 attribution/share-alike obligations; never attempt speaker re-identification.",
+    "access_status": "PUBLIC_MDC_DATASET_PAGE_AND_LICENSE_VERIFIED; ARCHIVE_NOT_ACQUIRED",
+    "files_downloaded": false,
+    "metadata_schema_status": "DATASET_PAGE_SAMPLE_SCHEMA_ONLY; FULL_METADATA_NOT_INSPECTED",
+    "phonetic_annotation_status": "NONE_REPORTED",
+    "coda_coverage_status": "NOT_ESTABLISHED",
+    "acceptance_criteria": "Acquire the exact part archive; verify checksum and license notice; inspect full metadata and audio manifest; reconcile speaker IDs and recording counts; quantify orthographic coda contexts by speaker/topic; manually annotate a balanced acoustic subset with syllable boundaries and vowel/coda labels; preserve missingness and speaker privacy."
+  },
+  {
+    "id": "common-voice-28-khmer-2026",
+    "type": "speech_corpus",
+    "title": "Common Voice Scripted Speech 28.0 — Khmer",
+    "author": "Mozilla Common Voice",
+    "year": 2026,
+    "url": "https://mozilladatacollective.com/datasets/cmxnvimhd00aj07o0dwucu751",
+    "scope": "Common Voice Scripted Speech cv-corpus-28.0-2026-12-04 Khmer release; 744 MP3 clips, approximately 0.99 hours total, 16 speakers; 0.25 hours validated. Clip status: 192 validated, 33 invalidated, 519 other/unresolved. Text corpus: 4,971 sentences, of which 364 validated and 4,607 unvalidated (4,588 pending, 19 rejected). The card reports 147 validated clips in train/dev/test splits (117 train, 30 test; no dev split). TSV clip rows expose hashed client_id, path, sentence, sentence_id, sentence_domain, votes, age, gender, accents, variant, locale and segment. Age is declared for 7/16 speakers; gender is unspecified for all 16; accent coverage is sparse (119 clips / 5 speakers with an unspecified code). CC0-1.0, release 2026-12-14.",
+    "status": "CANDIDATE_AUDIO_RESOURCE_NOT_PHONETIC_GOLD",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "provenance": "Official Mozilla Data Collective listing; dataset ID cmxnvimhd00aj07o0dwucu751; Mozilla Common Voice steward.",
+    "limitations": "Only 744 clips / 0.99 h total, of which 0.25 h validated; 519 clips are unresolved/other and 33 invalidated. Only 364 of 4,971 source sentences are validated. Speaker demographics are sparse: age declared for 7/16; gender unspecified for all; accent field coverage is limited and code unspecified. No phonetic/IPA, syllable, vowel/coda, F1/F2, duration segmentation, tone or prosody labels. Not a balanced vowel × coda elicitation design. Common Voice forbids speaker identification/re-identification, voice cloning/imitating and re-hosting/redistribution. Treat as a small candidate for manual sample annotation, not a gold or complete corpus.",
+    "access_status": "PUBLIC_DATASET_LISTING_AND_CC0_METADATA_VERIFIED; ARCHIVE_NOT_ACQUIRED",
+    "files_downloaded": false,
+    "metadata_schema_status": "OFFICIAL_DATASET_CARD_FIELDS_INSPECTED; FULL TSV NOT ACQUIRED",
+    "phonetic_annotation_status": "NONE_REPORTED",
+    "coda_coverage_status": "NOT_ESTABLISHED",
+    "acceptance_criteria": "Acquire official archive and TSV; verify hashed client_id semantics and exact clip/sentence status joins; inspect all sentence and clip rows; preserve unresolved and invalidated states; establish the validated subset's speaker × sentence coverage; manually annotate a balanced vowel/coda sample with verified syllable boundaries and acoustic measures; do not infer phonetic labels from ASR text or the dataset's ASR task label; obey no-rehosting and no-speaker-identification conditions.",
+    "dataset_stats": {
+      "clips": 744,
+      "total_hours": 0.99,
+      "validated_hours": 0.25,
+      "speakers_reported": 16,
+      "validated_clips": 192,
+      "invalidated_clips": 33,
+      "other_unresolved_clips": 519,
+      "text_sentences": 4971,
+      "validated_sentences": 364,
+      "unvalidated_sentences": 4607,
+      "pending_sentences": 4588,
+      "rejected_sentences": 19,
+      "train_clips": 117,
+      "test_clips": 30,
+      "dev_clips": 0,
+      "age_declared_speakers": 7,
+      "gender_declared_speakers": 0,
+      "accent_labeled_clips": 119,
+      "accent_labeled_speakers": 5
+    }
   }
 ]

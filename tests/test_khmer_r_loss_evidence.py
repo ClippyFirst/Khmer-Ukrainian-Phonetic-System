@@ -69,3 +69,68 @@ def test_kirby_table_four_preserves_speaker_specific_r_realization_types_and_sou
     assert summary["narrative_voiceless_fricatives"] == 7
     assert "Table 4" in summary["voiceless_fricative_discrepancy_note"]
     assert "p.27" in summary["voiceless_fricative_discrepancy_note"]
+
+
+def test_kirby_supplementary_dataset_is_license_verified_but_joint_rates_remain_unextracted():
+    data = load_register()
+    supplement = data["supplementary_dataset"]
+    assert supplement["doi"] == "10.7488/ds/319"
+    assert supplement["license"] == "CC BY 4.0"
+    assert len(supplement["file_inventory"]) == 10
+    assert {"dur.csv", "f11.csv", "produc.R"} <= set(supplement["production_file_candidates"])
+    assert supplement["files_downloaded"] is False
+    assert supplement["internal_csv_schema_inspected"] is False
+    assert supplement["joint_rates_status"] == "NOT_EXTRACTED"
+    marginals = {row["table"]: row for row in supplement["published_marginals"]}
+    assert marginals["Table 2"]["grain"] == "item × style"
+    assert marginals["Table 3"]["grain"] == "speaker × style"
+    assert "speaker × item × style" in supplement["acceptance_criteria"]
+
+
+def test_kirby_audio_archive_is_licensed_but_not_yet_inspected():
+    data = load_register()
+    audio = data["related_audio_dataset"]
+    assert audio["doi"] == "10.7488/ds/321"
+    assert audio["license"] == "CC BY 4.0"
+    assert audio["speakers_reported"] == 16
+    assert audio["sample_rate_hz"] == 44100
+    assert audio["bit_depth"] == 24
+    assert audio["paper_design"]["read_items"] == 41
+    assert audio["paper_design"]["colloquial_items"] == 15
+    assert audio["files_downloaded"] is False
+    assert audio["folder_mapping_to_analyzed_sample"] == "UNVERIFIED"
+    assert "speaker × item × style" in audio["acceptance_criteria"]
+
+
+def test_kirby_paper_token_counts_and_segmentation_scope_are_recorded():
+    audio = load_register()["related_audio_dataset"]
+    design = audio["paper_design"]
+    assert design["recorded_tokens_segmented"] == 2664
+    assert design["obstruent_onset_subset_tokens"] == 2099
+    assert design["nuclear_vowel_measurement_timepoints"] == 11
+    assert {"onset", "excrescent vocalism", "rime nucleus", "coda"} <= set(design["segment_labels_reported"])
+    assert "four consistent /r/-retaining participants" in design["token_count_scope_note"]
+
+
+def test_kirby_analyzed_sample_count_matches_archive_speaker_count_as_a_planned_total_only():
+    design = load_register()["related_audio_dataset"]["paper_design"]
+    assert design["analyzed_speakers"] == 16
+    assert design["planned_total_for_analyzed_sample"] == 16 * 168
+    assert design["recorded_tokens_segmented"] == 2664
+    assert design["missing_trials_vs_reported_total"] == 24
+    assert "archive-folder mapping is not verified" in load_register()["related_audio_dataset"]["acceptance_criteria"]
+
+
+def test_kirby_cluster_transition_supplement_is_registered_as_separate_non_r_loss_evidence():
+    sources = json.loads((ROOT / "data" / "khmer" / "sources.json").read_text(encoding="utf-8"))
+    row = next(x for x in sources if x["id"] == "kirby2015-cluster-transitions-supplementary")
+    assert row["doi"] == "10.7488/ds/320"
+    assert row["related_audio_source_id"] == "kirby2018-cluster-audio"
+    assert row["license"].endswith("CC BY 4.0)")
+    assert {x["format"] for x in row["file_inventory"]} == {"CSV", "TXT"}
+    assert row["audio_archive"]["speakers"] == 10
+    assert row["audio_archive"]["lexical_items_in_archive"] == 79
+    assert row["audio_archive"]["speech_rates"] == ["slow", "fast"]
+    assert "not a direct categorical /r/-retention" in row["acoustic_scope"]
+    assert row["files_downloaded"] is False
+    assert row["internal_csv_schema_inspected"] is False

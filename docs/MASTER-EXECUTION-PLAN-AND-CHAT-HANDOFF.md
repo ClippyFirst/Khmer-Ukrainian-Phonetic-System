@@ -902,3 +902,292 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - Exact PR-head Quality [49888903385 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49888903385) and browser smoke [49888903727 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49888903727). Exact merged-main Quality [49892011713 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49892011713), browser smoke [49892011653 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49892011653), and Pages deployment [49892011650 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49892011650). A duplicate main Quality run [49892327283] also completed SUCCESS.
 - `KHM-PHON-001` remains PARTIAL / evidence-limited: the full vowel × series × coda × positional-context matrix is incomplete. `KHM-R-LOSS-001` remains PARTIAL: no token-level speaker/style selector. `KHM-GOLD-001` remains DEFERRED / OUT OF SCOPE under the existing owner decision.
 - Main engineering verification is complete for this correction; this does not establish independent Khmer pronunciation accuracy or release readiness.
+
+
+## Khmer source evidence: Mam et al. (2024, 2025) — 2026-12-16
+
+- Added `mam2024-coda-palatalization` and `mam2025-ppk-tonogenesis` source records plus two schema-backed evidence registers; PR [#624](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/624).
+- **Mam et al. (2024):** five Phnom Penh-variety speakers, velar nasal coda /N/ after front vowels; model palatal classifications 53%, 53%, 93%, 98%, 67% by speaker (three gradient, two categorical). Does not test /k/ despite the introduction discussing velar stops.
+- **Mam et al. (2025):** 50 cluster/disyllabic words across PPK/SK, five greater-Phnom-Penh speakers. Lower PPK pitch group includes `r>h` forms and voiced/nasal onsets in disyllables; voiceless disyllables pattern higher. Authors suggest possible phonologization but do not provide perception validation.
+- Both registers preserve source notation and aggregate findings only; no project IPA, lexical tone assignment, Ukrainian mapping or runtime rule is enabled. Neither source states an explicit reuse license; no audio/raw measurements redistributed.
+- Full vowel × series × coda × position remains PARTIAL; independent IPA gold remains DEFERRED.
+
+
+## Hosted verification closeout — 2026-12-16
+
+- Current `main` after documentation PR #622: `39581fcf5c7812037f5571f208e8a3d334fa8a8a`; Quality [49904047848 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49904047848), browser smoke [49904047829 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49904047829), Pages [49904047841 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49904047841).
+- Evidence PR [#624](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/624), head `509f4a6dea741241bf3d7b3a1f63c03051926ad6`: Quality [49905477065 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49905477065), **609 passed + 70 subtests**; browser smoke [49905476975 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49905476975), **52 passed**.
+- Earlier un-reconciled PR #623 was closed as superseded by #624; its branch was preserved. PR #624 is open and mergeable; no merge was performed.
+
+
+## Chem (2026) Central Khmer dissertation — source access and next evidence gate
+
+- The existing primary source record `chem-vatho-2026-central-khmer-reduction` now includes the exact 46-MB published PDF URL: [Phonetic reduction in Central Khmer](http://kups.ub.uni-koeln.de/81756/1/Vatho_Chem_Phonetic_reduction_in_Central_Khmer_Dissertation_KUPS.pdf).
+- The repository marks the item Open Access; this is not treated as a data-reuse license. `rights_status=OPEN_ACCESS_LABEL_LICENSE_UNVERIFIED`; no audio or corpus annotations are redistributed.
+- The abstract confirms Central Khmer/Phnom Penh and surrounding provinces, lab/spontaneous/news corpora, /r/ lenition/loss, devoicing/breathy phonation, vowel reduction, and weak-syllable reduction. Exact speaker/style /r/ rates, token counts and lexical locators remain unextracted; no item-level IPA is inferred.
+- This is the next high-value Khmer evidence task: page- and table-level extraction of /r/ variants and connected-speech reduction with speaker/style metadata, then rights review before any corpus data reuse.
+
+
+## Chem et al. (2023) SEALS 32 preliminary reduction abstract — 2026-12-17
+
+- Added a separate source record for the SEALS 32 abstract book, printed p. 81 (PDF page 82), by Vatho Chem, Martine Grice, T. Mark Ellison and Francesco Cangemi. This is a preliminary conference abstract and is distinct from the 2026 dissertation source profile.
+- The abstract compares canonical forms from a laboratory setting/reading task involving 20 informants with casual speech from two social-media influencers; it reports 3,995 words. Target domains include function-word consonant reduction (with trills in first and second syllable-onset positions) and unstressed-syllable reduction in infixed/prefixed words.
+- The abstract only says reduction was rampant across the compared styles. It does not provide numeric /r/ realization rates, item-level or speaker-level tables, style-specific token denominators, a complete wordlist, acoustic measurements or audio. The 20 informants and two influencers are not established as matched within-speaker participants.
+- Added a schema-backed evidence record and regression tests. This supports a preliminary style-sensitive research lead only; it does not replace Chem (2026) item-level extraction or Kirby (2014) speaker/item rates. No IPA gold, orthographic form, Ukrainian mapping or runtime rule is inferred. Reuse license is not stated in the inspected abstract book.
+
+
+## SEALS 32 preliminary Chem reduction evidence verification — 2026-12-17
+
+- Evidence/test head: `efbd73e4976eff6896817c995d353a1900bdd16d`; exact Quality run [49926303720 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49926303720) and browser smoke [49926303774 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49926303774).
+- Quality includes Python tests, JSON Schema validation, source-registry checks and build/parity checks. Browser smoke includes deterministic web checks, production build and visible Chromium results.
+- No runtime code, generated pronunciation output, IPA gold or Ukrainian mapping changed. These checks verify the evidence registry and existing application, not completeness of Khmer /r/ or vowel/coda phonology.
+- Final PR branch remains open and unmerged; no release or deployment was performed.
+
+
+## Kirby (2018) bounded Khmer onset/F0 evidence — 2026-12-17
+
+- Added source kirby2018-onset-pitch-perturbation and schema-backed evidence data/khmer/kirby2018-onset-f0-evidence.json.
+- The study covers 14 Phnom Penh-recruited Standard Khmer speakers, ten syllable-name stimuli, five onset categories, two vowel/orthographic-register sets, isolation and controlled carrier conditions, VOT and onset-F0 trajectories.
+- The main article reports aggregate VOT means/SDs and qualitative/approximate F0 effects; it does not supply a complete numeric Khmer onset-by-time F0 table in the main text. Supplementary data/code would be needed for exact speaker/timepoint values.
+- No audio or supplementary data is redistributed; the paper does not state a reuse license. Runtime pitch assignment, project IPA gold and Ukrainian mapping remain false.
+
+
+## Kirby (2018) onset/F0 evidence verification closeout — 2026-12-17
+
+- Evidence/test head: afd214bbd593a994aa3e07d351f05636a28c3f89.
+- Quality [49997453776 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49997453776): 614 Python tests + 70 subtests, JSON Schema/source-registry validation and build/parity checks.
+- Browser smoke [49997453740 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49997453740): deterministic web checks, production build and visible Chromium checks.
+- These checks verify the source record, bounded acoustic evidence, schema and tests. They do not complete the vowel-series × coda × position matrix or authorize a pitch-to-tone rule.
+- PR #624 remains open and unmerged. No deployment was performed.
+
+
+## Kirby (2018) supplementary data source discovery — 2026-12-17
+
+- Discovered the official Edinburgh DataShare supplementary dataset, DOI 10.7488/ds/2418, linked from the article. Its indexed record describes a 7.73 MB ZIP with CSV data and R analysis code, plus a 1.54 MB PDF with supplementary plots and post-hoc comparisons.
+- Added a separate source record and a schema-backed supplementary_data metadata object. This does not yet mean the CSV or R code has been inspected.
+- **BLOCKED / EVIDENCE-LIMITED:** DataShare item page and archive bytes could not be retrieved in this session; the index does not expose the internal file layout, Khmer-specific data fields or a dataset-specific license. No raw data or derived measurements are added. The article manuscript's CC BY-NC-ND notice is not treated as a license for the separate dataset.
+- Next acceptance: inspect the DataShare item metadata and archive manifest; identify Khmer-specific files/columns; verify rights; then extract only reproducible aggregate/speaker/timepoint statistics with exact CSV row/column provenance.
+
+
+## Kirby (2018) supplementary-data discovery verification closeout — 2026-12-17
+
+- Evidence/test head: 76155b60cb05e2515c7a0040651519060cec6421.
+- Quality [49998773273 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49998773273): 614 Python tests + 70 subtests; JSON Schema/source-registry validation; Python↔JavaScript lexical parity (40 fixtures), consonant/rule parity (46 cases), segmentation parity (6 fixtures), and production build.
+- Browser smoke [49998773155 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49998773155): deterministic web checks, production build and visible Chromium checks.
+- This verifies the metadata-only supplementary dataset record and explicit archive/license gates. It does not verify the ZIP contents, Khmer-specific CSV columns, raw measurements or rights to reuse the dataset.
+- PR #624 remains open and unmerged. No raw data or audio was redistributed; no runtime code or pronunciation output changed.
+
+
+## Continuation — Kirby (2018) supplementary PDF inspected — 2026-12-17
+
+- **New verified access:** the public DataShare bitstream for `cf0_jphon_supplement.pdf` is text-accessible at https://datashare.ed.ac.uk/server/api/core/bitstreams/9544ed07-9b6f-4454-859b-a9a5cd1ae555/content. It is a 29-page supplementary PDF. The official DataShare item metadata lists this file (1.54 MB) and the separate `cf0_jphon_data.zip` (7.73 MB).
+- **PDF findings:** Khmer Figure 1 contains VOT histograms for 14 speaker IDs, split by isolation/carrier and /d, t, tʰ/; Tables 1–3 in the CF0 section cover five onsets × two vowel sets × two contexts × 0/50/100 ms; Figures 4–6 show H1*-H2* voice-quality trajectories in dB, including speaker-specific plots for 14 speakers in both contexts.
+- **Evidence caution:** the extracted captions for the CF0-section tables label the statistic “h1h2c (in semitones)”, which conflicts with the section heading CF0 and the distinct H1*-H2* section in dB. The table numbers are therefore not normalized or copied into the evidence register until the rendered PDF and ZIP CSV can be checked. H1*-H2* is not F0.
+- **Still blocked:** the 7.73 MB ZIP bytes and manifest, Khmer-specific CSV names/columns, raw row-level measurements and dataset-specific license. Local network acquisition failed with DNS resolution error; the connected browser extraction service reported insufficient credits. The manuscript's CC BY-NC-ND notice is not treated as a dataset license.
+- **Acceptance criterion:** acquire the ZIP, inspect its manifest and R scripts, identify Khmer-specific tables/columns, resolve the CF0 table label against the original source, verify dataset rights, then extract reproducible statistics with exact source-row/column locators. No runtime, IPA gold or Ukrainian rule changes are authorized by the PDF inspection alone.
+
+
+## Verification closeout — Kirby supplementary PDF inspection — 2026-12-17
+
+- Evidence commit: `8bea10e726b173fee5db963246f20d3907d3379f`.
+- Quality checks: [run 50009054301 — SUCCESS, attempt 2](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50009054301). The test job reports **615 passed, 70 subtests passed**; schema validation, Python tests, generated Google lexicon verification, web checks, Python/JavaScript parity checks, benchmarks and production build completed successfully.
+- Browser smoke: [run 50009066091 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50009066091), **52 browser tests passed**.
+- The initial Quality workflow attempt was cancelled during job setup; rerunning that job completed successfully. The successful result is attempt 2 on the same evidence commit.
+- No runtime, generated pronunciation output, IPA gold, Ukrainian mapping, audio or raw supplementary dataset files changed.
+- The ZIP and its license remain blocked; the PDF inspection is a bounded evidence improvement, not completion of the full Khmer vowel-series × coda × position matrix.
+
+
+### 2026-12-17 — Khmer acoustic and /r/ data-access update
+- Chem (2020) was re-audited from full text: four retained Phnom Penh speakers, 61 lexical items, three planned formal-reading repetitions; F1/F2/duration, but only aggregate results and no published word list or speaker×item×coda measurement rows. Closed-syllable and coda effects are qualitative/aggregate only. Status remains PARTIAL.
+- Chem (2026) thesis is a high-value open-access lead for /r/ lenition/loss, vowel reduction and style/prosodic conditioning across laboratory, spontaneous and broadcast corpora. Only repository abstract/metadata were inspected; 46 MB full text and corpus rights/assets remain unverified. Do not infer measurements from the abstract.
+- Kirby (2014) supplement DOI 10.7488/ds/319: DataShare confirms CC BY 4.0 and 10 files including `dur.csv`, `f11.csv`, `produc.R`. Published Table 2 and Table 3 are separate marginals; joint speaker×item×style rates remain NOT_EXTRACTED pending file acquisition and schema inspection.
+
+
+### 2026-12-17 — exact-head verification closeout
+- Khmer PR #624 branch head tested: `f4b01b5f802aad72d670837c1f4c211b67dfaf66` (49 commits ahead of main, 0 behind at verification).
+- Quality [50012665510 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50012665510): 618 tests + 70 subtests passed. An earlier attempt failed only because an existing test expected the previous Chem (2026) rights-status literal; corrected without removing the established thesis-rights gate.
+- Browser [50012665731 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50012665731): 52 passed, one Pages-specific case skipped by workflow condition.
+- Remaining blockers: Kirby 2014 production CSV acquisition/schema inspection for joint speaker×item×style rates; Chem 2020 missing lexical list/token rows and coda-specific acoustic estimates; Chem 2026 46 MB full text/corpus rights and token tables not inspected. No runtime changes or data redistribution.
+
+
+### 2026-12-17 — audit of Chem et al. (2026) associated acoustic-model repository
+- README claims: 137.01 hours, 149,566 audio files, 1,353,799 word tokens, 17,996 unique words and 29,204 IPA dictionary entries.
+- Actual public repository tree: six-entry sample dictionary only; two sample WAVs; three TextGrids (one manual); models directory contains only README. No full corpus, full dictionary or model archive was present in the inspected tree.
+- README says dictionary CC BY-SA 4.0 and code MIT, but the full dictionary is absent and corpus recording rights are not stated. The README flags vowel reduction/diphthong, glottal-stop, coda-alignment and fast-speech weaknesses.
+- Classification: metadata-only repository lead, not an acquired or inspectable corpus. It does not supply the requested lexical × vowel × coda acoustic matrix or speaker × item × style /r/ rates.
+
+
+### 2026-12-17 — Khmer repository-inventory verification closeout
+- Exact evidence/test head: `ec8e4d254acd9e5ac79d9c7090febea97fd978f4` (59 ahead / 0 behind).
+- Quality [50014446817 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50014446817): 620 tests + 70 subtests passed, including the new Chem 2026 repository inventory schema and tests.
+- Browser [50014446627 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50014446627): 52 passed.
+- Remaining research blockers unchanged: acquire/inspect Kirby (2014) CSV/R files for joint /r/ rates; obtain lexical and token-level vowel×coda measurements; inspect the full Chem (2026) thesis and recording-data rights. The MFA GitHub repository is metadata-only, not the claimed full 137-hour corpus or 29,204-entry dictionary.
+- No runtime code, IPA gold, Ukrainian mapping, generated pronunciation data or raw audio changed.
+
+
+### 2026-12-17 — Kirby audio archive discovery
+- Added linked audio dataset DOI 10.7488/ds/321: CC BY 4.0, 461.93 MB `items.zip`, provider MD5 `8688e68e76e8269b8bbf5d19020a230b`, 24-bit/44.1 kHz WAV, 16 Phnom Penh speakers, segmented Praat TextGrids and Pitch/Formant/PointProcess files.
+- Paper design: 20 recruited, 16 analyzed after excluding four consistent /r/-retainers; 41 read items and 15 colloquial items, three repetitions each. The archive's 16 subject folders are not yet mapped to the 16 analyzed subjects.
+- The archive download endpoint could not be accessed in this environment. No raw audio/TextGrids copied. Acceptance is to inspect the archive, map tiers/IDs, derive speaker×item×style rates and reconcile with published marginals. The sample does not fill a complete vowel×coda matrix.
+
+
+### 2026-12-17 — Kirby (2014) 41-item lexical list
+- Recovered all 41 romanized forms and glosses from Appendix A (printed p.48) and added them to the schema-backed Khmer vowel/coda evidence record as uninterpreted source notation.
+- Study design reports 41 read items × 3 repetitions and 15 colloquial targets × 3 repetitions; 20 recruited speakers (3,360 planned total tokens), with some missed trials and four /r/-retainers excluded from subsequent analysis.
+- The 41-item list was not balanced for segmental content or syllable shape. The exact 15-item colloquial subset is not explicitly identified in Appendix A. No IPA, Khmer orthography, coda class, or acoustic value was inferred from the romanized forms.
+- This provides a bounded lexical list to match against the DataShare WAV/TextGrid archive, not the full vowel×coda inventory.
+
+
+### 2026-12-17 — Kirby (2014) token-count correction
+The paper explicitly reports 2,664 isolated/segmented tokens and a 2,099-token obstruent-onset analysis subset (excluding /r/- and /sr/-initial pairs); four consistent /r/-retaining speakers were excluded from later analysis. It also describes five segmentation labels and 11 equally spaced nuclear-vowel measurement points. The previous wording that the actual token count was unreported is superseded: the count is reported, but the speaker denominator and archive-to-analysis mapping remain unverified. This makes the CC BY 4.0 DataShare CSV/TextGrid archives the concrete next acquisition target.
+
+
+### 2026-12-17 — Kirby denominator reconciliation
+The paper's 2,664 segmented tokens are consistent with the 16-speaker analyzed sample after four /r/-retaining speakers were excluded: 16 × 168 planned = 2,688, so 24 trials were missed. The paper reports 2,099 obstruent-onset tokens after excluding /r/- and /sr/-initial pairs. The DataShare archive also lists 16 speakers; this count matches, but the subject-ID mapping has not been inspected. This replaces the earlier ambiguity about whether the 2,664 total preceded the four-speaker exclusion.
+
+
+### 2026-12-17 — final Khmer evidence closeout
+- Exact tested code/data head: `69263d427b180506aac5e66594c49bef6107394c`.
+- Quality [50016786596 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50016786596): 628 tests + 70 subtests passed.
+- Browser [50016786607 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50016786607): 52 passed.
+- The tests validate: Chem (2020) four-speaker/61-item aggregate-only evidence; Kirby (2014) Appendix A 41-item raw romanization; 2,664 segmented tokens and 2,099 obstruent-onset subset; 16 analyzed speakers and 24 missed trials from a 2,688 planned sample; 10 supplementary DataShare files and CC BY 4.0; linked 16-speaker audio archive metadata; Chem (2026) README-vs-actual repository inventory.
+- Remaining research blockers: download and inspect the Kirby CSV/R and WAV/TextGrid archives; verify speaker IDs, item/style keys and token denominators; extract coda-conditioned vowel measures only for source-attested items; obtain the full Chem (2026) thesis/corpus and recording rights. No runtime or generated pronunciation changes.
+- A documentation-only closeout commit follows this tested code/data head; no code/data changed after the tested head.
+
+
+### 2026-12-17 — Kirby (2014) DataShare manifest and licence re-verification
+
+- Re-opened the official DataShare records, not only DOI metadata. Production supplement: [DOI 10.7488/ds/319](https://datashare.ed.ac.uk/items/9a9fa51d-ce4f-4685-9e39-af3fd0a436d3). The item page enumerates 10 files: kuu.zip (21.39 KB), kaa.zip (35.86 KB), kuu.csv (207.89 KB), kaa.csv (274.57 KB), kruuRespBySubject.pdf (517.92 KB), kraaRespBySubject.pdf (524.07 KB), dur.csv (277.05 KB), f11.csv (8.43 MB), percep.R (20.39 KB), and produc.R (40.09 KB). The item description explicitly identifies anonymised production/perception CSV data and R analysis code.
+- Opened the supplement's linked End-user Licence: it is the Creative Commons Attribution 4.0 International Public License. The audio record's full metadata independently states CC BY 4.0. Audio archive: [DOI 10.7488/ds/321](https://datashare.ed.ac.uk/items/fe218489-ad49-4986-b175-721cb9959500/full), one items.zip of 461.93 MB, MD5 8688e68e76e8269b8bbf5d19020a230b; metadata describes 16 speaker directories with WAV, TextGrid, Pitch, Formant and PointProcess files.
+- Exact source links were resolved for dur.csv, f11.csv, produc.R, and items.zip; however, this execution environment could not retrieve binary bitstreams: the container has no outbound DNS/network, the web reader rejects the binary download endpoints, and the connected Firecrawl account returned an insufficient-credit error. This is an acquisition/tooling blocker, not an access-control or licensing restriction. No CSV columns, R logic, TextGrid tiers or subject-ID mapping are claimed inspected.
+- Research status remains PARTIAL. Next acceptance gate: acquire the CC BY 4.0 supplement and audio bundle; inspect actual CSV headers/rows and R join keys; enumerate archive folders and TextGrid tiers; map IDs and item/style codes; reconcile counts with 2,664 segmented tokens / 2,099 obstruent-onset subset; then derive observed speaker × item × style rates without imputing missing trials. Do not promote marginal Tables 2–3 to joint rates.
+- User/owner confirms the research project has the necessary rights to use the materials. This is recorded separately from the source-published CC BY 4.0 terms; attribution and any applicable third-party/personality rights remain part of the data-handling record.
+
+
+### 2026-12-17 — Kirby (2014) cluster-transition supplementary dataset registered
+
+- Reconciled the already registered Kirby cluster audio record (DOI 10.7488/ds/2454) with its separate DataShare supplementary production dataset (DOI 10.7488/ds/320). The supplementary record lists production segment-duration CSV (785 KB), spectral-measurement CSV (320 KB), and license_text (17 KB); DataGov Scotland identifies CC BY 4.0. The audio archive is ISSP2014WavGrid.zip (477.8 MB; MD5 a8efcd0cda1cc44fa400fd118d59c396), with 10 Phnom Penh speakers (3 female), 79 lexical items, three repetitions at two speech rates, and segmented Praat TextGrids.
+- The 2014 paper analyzes 61 onset-cluster items across 35 cluster types; it also describes eight CəC/CəN comparison monosyllables. It reports 3,640 cluster tokens, while 10 × 61 × 3 × 2 = 3,660 nominal cluster productions, a 20-token discrepancy that must be reconciled from the raw files.
+- This is a related but distinct evidence stream: it studies transitional-vocoid presence/duration and onset-cluster timing by speech rate, not categorical /r/-retention/deletion rates. Slow/careful vs rapid reading in a carrier sentence must not be relabeled as reading vs colloquial style. It may support a separate /r/-cluster acoustic review after exact item/speaker/rate rows are recovered.
+- Registered as kirby2015-cluster-transitions-supplementary in sources.json. CSV/R/audio payloads remain unacquired and uninspected in this environment; no row-level schema, speaker/item/rate join, or /r/ variant frequency is claimed.
+
+
+### 2026-12-17 — DDD Khmer ASR Cultural Dataset candidate
+
+- Registered a distinct Hugging Face dataset candidate: Digital Divide Data, Khmer ASR Cultural Dataset (arXiv:2406.10118; CC BY-SA 4.0). Its current README reports 727.94 h, 12 native Cambodian speakers (5F/7M), 61 topics, 1,749 subtopics, ~8 s per recording and 495.9 GB. The sample schema exposes speaker_id, sentence_id, transcript, audio and duration; the README says speaker metadata includes gender, age band and origin city.
+- This is read speech from manually generated topic prompts, not a balanced vowel × coda experiment. No IPA, syllable, segment, formant or coda annotations are supplied. It is a potential source for later manual sampling, not direct evidence that any coda cell is covered.
+- Kept separate from the already registered Mozilla Data Collective DDD v3 Part 1 record (134.6 h, 8 speakers); their version/lineage relationship has not been established. The full 495.9 GB corpus and full metadata were not downloaded or inspected. Share-alike obligations must be preserved for derived annotations.
+
+
+**Identifier correction (2026-12-17):** arXiv:2406.10118 / DOI 10.48550/arXiv.2406.10118 identifies the SEACrowd paper linked by the dataset card, not the Digital Divide Data dataset itself. The source registry now stores it as related-paper metadata; no dataset DOI is claimed.
+
+
+### 2026-12-17 — iAny Khmer Voice community corpus candidate
+
+- Registered iAny Khmer Voice as a distinct open candidate: 5,629 clips, 79 anonymous per-device speaker IDs, 5.3 h, 16 kHz mono WAV, 611 MB, CC BY-SA 4.0. Dataset card exposes sentence, sentence_id, speaker, gender, age_band, region and duration_ms; short sentences are read aloud through an opt-in contribution page. The consent page requires parental/guardian permission for under-18 contributors.
+- This is potentially useful for a broader multi-speaker /r/ sample and exploratory vowel/coda coverage, but it has no IPA, phonetic, syllable, coda, F1/F2 or prosodic annotation. No controlled reading-versus-colloquial contrast is documented; region values may be missing and sentence coverage may be unbalanced. Candidate only until full metadata and audio are inspected and a balanced manually annotated subset is created.
+- Preserve anonymous per-device IDs; do not use optional credit names for speaker identification or attempt re-identification. Derived annotations must follow CC BY-SA 4.0 share-alike/attribution.
+
+
+## 2026-12-17 one-pass research continuation closeout
+
+### Branch and verification
+
+- Repository: ClippyFirst/Khmer-Ukrainian-Phonetic-System; existing PR #624; branch research/khmer-mam2024-coda-palatalization-evidence-2026-12-16-reconciled.
+- Evidence/test head before this closeout-only documentation append: 456568d5cbf9c91aca2aff281add51dbb3b830a8; base main was 39581fcf5c; comparison reported 135 commits ahead / 0 behind and mergeable. No merge or release was performed.
+- Hosted Quality checks run 50021768702: SUCCESS. Python test suite: 632 passed, 70 subtests passed. Web checks, Python/JavaScript structural parity, lexical fixture parity, consonant output parity, segmentation parity, deterministic-engine benchmark, browser-tokenizer benchmark and site build all completed successfully.
+- Hosted browser smoke run 50021768548: SUCCESS. Deterministic web checks, production build and Chromium visible-results check passed.
+- Manual source-registry verification: 86 records, unique IDs; new Kirby cluster-transition supplementary, DDD Cultural Khmer ASR and iAny Khmer Voice records present. JSON parsing and schema/metadata boundary assertions passed in the audit harness. Full project tests above are the authoritative hosted verification.
+
+### Research outcomes
+
+- Khmer /r/: verified Kirby (2014) production supplement DOI 10.7488/ds/319 file inventory and CC BY 4.0 End-user Licence; verified audio DOI 10.7488/ds/321 manifest, 16 speaker directories, asset types and CC BY 4.0. Registered separate Kirby cluster-transition supplement DOI 10.7488/ds/320 and its related audio DOI 10.7488/ds/2454; this is transitional-vocoid/speech-rate evidence, not direct /r/-deletion labeling.
+- Khmer vowel × coda: registered DDD Khmer ASR Cultural Dataset (727.94 h, 12 speakers, CC BY-SA 4.0) and iAny Khmer Voice (5,629 clips, 79 anonymous speakers, 5.3 h, CC BY-SA 4.0) as candidates only. Neither provides phonetic/coda gold or a balanced vowel × coda elicitation matrix.
+- All new datasets remain PARTIAL/CANDIDATE until their payloads are acquired, metadata and IDs inspected, and manually verified acoustic annotations produced. No missing cells were imputed; no IPA gold, runtime phonology, Ukrainian mapping or generated output was changed.
+
+### Exact acquisition blocker and next acceptance criteria
+
+- No archive or audio bytes were acquired in this session. The container cannot resolve datashare.ed.ac.uk (curl DNS failure); the web reader cannot consume DataShare binary bitstreams; the Firecrawl connector refused retrieval because its credits were exhausted. This is a tool/network limitation, not a source access restriction or a lack of project rights.
+- Next: obtain the listed DataShare files and candidate corpus metadata/audio in a network-enabled environment or through owner-provided files; verify checksums; inspect CSV schemas and R joins; enumerate WAV/TextGrid tiers and speaker/item/style/rate keys; reconcile Kirby 2014 counts (2,664/2,099) and cluster-study counts (3,640 vs 3,660 nominal); then derive only observed speaker × item × style/rate counts and manually annotate balanced vowel × coda samples. Preserve missingness and CC BY 4.0 / CC BY-SA 4.0 attribution/share-alike obligations.
+- Overall status remains PARTIAL research prototype, not release-ready. Existing PR #624 remains open; Burmese PRs #237 and #238 remain untouched and open; no branches were deleted, no PRs merged, no release published.
+
+
+## 2026-12-17 continuation: expanded Khmer corpus acquisition map
+
+- Public iAny distribution is now confirmed through both the Hugging Face dataset card (sengtha/iany-khmer-voice, 5,629 train rows) and a Hugging Face storage bucket inventory (5,633 files, 611 MB; metadata.csv 1.15 MB; clips/<speaker>/<id>.wav). This resolves the previous uncertainty about whether a public full-payload location is documented. It does not mean the bytes have been acquired or inspected: files_downloaded=false, full CSV values and audio remain unverified. The 5,629 rows versus 5,633 files are kept as separate counts until reconciled.
+- Newly registered official DDD-Cambodia / Mozilla Data Collective Khmer ASR Cultural Dataset Version 3 releases: Part 2 (92.53 h; 12 reported speakers; 34.07 GB), Part 3 (81.18 h; 12 speakers; 30.80 GB), Part 5 (87.11 h; 12 speakers; 33.14 GB), Part 6 (45.22 h; 12 speakers; 17.57 GB), Part 7 (81.01 h; 12 speakers; 29.93 GB). Part 1 was already registered separately (134.60 h; 8 speakers; 45.10 GB). Each part is registered as its own release; do not sum or merge speaker counts, assume common participants, or conflate with the separate 727.94-hour Hugging Face corpus. Part 4 is visible in MDC search listings (25.05 GB) but was not added as a source record because its direct dataset page/ID and detailed description were not recovered in this pass.
+- Registered the newly released Common Voice Scripted Speech 28.0 Khmer dataset (MDC ID cmxnvimhd00aj07o0dwucu751, 20.42 MB, CC0-1.0, release 2026-12-14). The currently indexed page does not establish speaker/clip counts or dialect composition. Common Voice's no-speaker-identification, no-voice-cloning/imitating, and no-rehosting restrictions are recorded.
+- Added regression coverage requiring unique source IDs and ensuring the new corpus records remain CANDIDATE_AUDIO_RESOURCE_NOT_PHONETIC_GOLD, with files_downloaded=false and phonetic_annotation_status=NONE_REPORTED.
+- New source registry count: 92 unique records. These additions improve the acquisition map only; they do not fill a phonological or acoustic matrix.
+- Acceptance remains: acquire official archives/metadata; inspect hashes, full manifests and speaker-linked records; quantify orthographic contexts; manually annotate a balanced subset with verified syllable/vowel/coda boundaries and acoustic measurements. Preserve share-alike obligations for DDD/iAny and Common Voice no-rehosting/privacy conditions.
+
+
+## 2026-12-17 iAny Dataset Viewer sample inspection: speaker × item potential
+
+Direct public Hugging Face Dataset Viewer previews were inspected for pages p=0, 1, 2 and 56. The visible rows expose sentence, anonymous per-device speaker ID, sentence_id, gender, age_band, region and duration_ms. Across those sampled pages, at least six anonymous speaker IDs appear; repeated sentence_id prompts are visible across speakers (including coverage-03, greet-03 and daily-05). Region strings include PP, Phnom Penh, Phnom penh and Takeo, alongside null values. This means a speaker × item read-speech table is a plausible analysis target after full metadata acquisition and manual /r/ acoustic annotation; preserve raw region strings and nulls before normalization. It does not establish full-corpus region coverage, complete repeated-item distribution, /r/ realization, or a controlled colloquial-style contrast. The registry records these viewer observations and a regression test now protects their bounded interpretation. iAny remains candidate-only and no acoustic cell is complete.
+
+
+## 2026-12-17 iAny orthographic /r/ annotation queue created
+
+Created data/khmer/iany_viewer_r_candidate_preview.csv from eight explicitly inspected Hugging Face Dataset Viewer rows on pages 0, 1 and 56. The rows form four repeated sentence_id prompts × two anonymous speakers each, selected because the visible Khmer sentence contains orthographic រ. The file preserves source speaker IDs, raw region values (including blanks), gender/age-band, viewer duration_ms and page locator. It counts the grapheme រ only; it does not label phonetic /r/, syllable position, coda, IPA, or realization. No audio filename was resolved. A companion README attributes iAny / E-KHMER Technology Co., Ltd. and applies CC BY-SA 4.0 with share-alike and no-reidentification constraints. A regression test verifies the four two-speaker prompt pairs, orthographic-only status, exact character counts, and attribution. This is a concrete annotation queue for read-speech speaker × item work, not completed /r/ evidence; no colloquial style or phonetic rate is inferred.
+
+
+## Final hosted verification and iAny annotation queue — 2026-12-17
+
+- Latest evidence/test head before this handoff append: 01cb8bfce3ad2643e9e665338375c39a29eee86e; PR #624 is mergeable, 155 ahead / 0 behind.
+- Hosted Quality run 50042389974: SUCCESS — 634 Python tests + 70 subtests; web checks, build and parity/benchmark checks passed.
+- Hosted browser smoke run 50042389921: SUCCESS — deterministic web checks, production build and 52 Chromium visible-result tests passed.
+- New bounded iAny sample extract: data/khmer/iany_viewer_r_candidate_preview.csv, eight viewer rows, four repeated sentence IDs × two anonymous speakers. It is orthographic រ search material only; no phonetic /r/ labels, IPA, coda analysis, audio file resolution or colloquial style. Companion README records CC BY-SA 4.0 attribution/share-alike and no-reidentification conditions. Regression test checks row counts, repeated IDs, exact grapheme counts and limits.
+- Khmer source registry contains 92 unique IDs. iAny dataset card plus public bucket inventory and viewer previews establish a practical speaker × item read-speech annotation path, not completed rates. DDD V3 Parts 2, 3, 5, 6, 7 and Common Voice 28.0 remain candidate corpora; Part 4 remains unregistered pending a stable direct record.
+- No raw corpus archive was downloaded; no research matrix cell was promoted to DONE. Khmer vowel × coda and /r/ remain PARTIAL.
+
+
+## Verification correction after iAny preview regression test
+
+The latest handoff head tested was 3e1ee698a72c8b1867cb2c5d4f3c5519aeb81c14. Quality run 50043124904 passed 635 Python tests + 70 subtests, including the new eight-row iAny preview extract checks. Browser run 50043124958 passed 52 Chromium tests. Both workflows concluded SUCCESS. PR #624 remains mergeable, 156 commits ahead / 0 behind. The earlier 634-test count above belongs to the immediately preceding head and is superseded by this verification.
+
+
+## iAny identifier-semantics correction
+
+Correction to the viewer-sample interpretation: the iAny README defines its anonymous speaker field as a random per-device ID. The eight-row extract therefore demonstrates four repeated sentence_id prompts across two per-device identifiers each, not verified human-speaker pairs. The CSV column is now named source_speaker_id; source metadata and README explicitly state that it is a device-level grouping key. Until a one-to-one device-to-person mapping is verified, analyses must report device × item counts only, not speaker × item rates. No contributor re-identification is permitted. The regression test now checks this conservative interpretation.
+
+
+## Common Voice 28 Khmer — dataset-card coverage correction
+
+The official MDC dataset card was inspected beyond the initial listing. The release contains 744 MP3 clips / 0.99 h total, 16 reported speakers, but only 0.25 h and 192 clips are validated; 33 clips are invalidated and 519 remain in the 'other' unresolved bucket. The text corpus has 4,971 sentences, only 364 validated (4,588 pending, 19 rejected). Age is declared for 7/16 speakers, gender for none; accent metadata is sparse. TSV exposes hashed client_id, sentence_id, sentence, domain, votes and demographic/accent/variant fields. This is a small, partly unresolved candidate, not 0.99 h of verified phonetic material or a balanced coda corpus. Added exact coverage stats to sources.json and a regression test; no matrix cell promoted. Respect the Common Voice no-identification, no-voice-cloning and no-rehosting conditions.
+
+
+## Final verification after Common Voice 28 and iAny per-device corrections
+
+Latest tested code/data head: 67090deadf01dacbfdb691f2a6f7b78c5c2a8aa5. Quality run 50045541068: SUCCESS — 636 Python tests + 70 subtests, generated-shard validation, web checks, Python/JavaScript parity suites, benchmarks and site build passed. Browser smoke run 50045540917: SUCCESS — 52 Chromium tests. This supersedes the earlier 635-test count. The iAny sample is explicitly device × item, not verified human-speaker × item; Common Voice 28 remains a candidate with only 192 validated clips of 744 and no phonetic gold. PR #624 remains open/mergeable; branch 176 ahead / 0 behind at tested code head. No merge or release.
+
+---
+
+## 2026-12-17 continuation: expanded iAny device × item sample and acquisition check
+
+- Extended `data/khmer/iany_viewer_r_candidate_preview.csv` from 8 to 32 manually transcribed Dataset Viewer rows, covering 13 repeated `sentence_id` prompts across at least two anonymous per-device IDs each. Inspected viewer pages p=0, p=1 and p=56; the selected prompts are `coverage-03`, `school-09`, `coverage-01`, `news-03`, `daily-01`, `nature-03`, `family-05`, `greet-07`, `nature-01`, `greet-03`, `news-06`, `numbers-04` and `school-01`.
+- Updated the iAny source record, attribution/limitations README, Khmer vowel/coda evidence matrix and completion register. Added `tests/test_iany_viewer_r_candidate_preview.py` to check 32 rows, 13 prompt IDs, repeated device IDs, exact orthographic រ counts, raw region values, and explicit unresolved audio/phonetic status.
+- Interpretation remains strictly `device × item`. The source field is per-device, not verified person identity. The grapheme count is not a phonetic /r/ token count; durations are corpus metadata, not segmental acoustic measurements. No audio filename, IPA, syllable/coda label or style contrast was obtained. The 32 rows are a selected viewer sample, not a complete or representative corpus subset.
+- Attempted alternate acquisition paths. Public Hugging Face viewer metadata is readable, but the direct metadata download failed in this container; the container cannot resolve GitHub for a local clone, and the connected Firecrawl service is out of credits until its daily reset. Edinburgh DataShare binary retrieval remains unavailable through the current web reader. No raw metadata/audio/archive bytes were acquired or inspected in this continuation.
+- Acceptance remains: acquire complete iAny metadata/audio and Kirby DataShare archives in a network-enabled environment; verify checksums and schemas; resolve audio paths; inspect TextGrid tiers and CSV/R joins; determine whether per-device IDs map one-to-one to people without re-identification; then manually annotate /r/ variants and vowel/coda acoustic tokens. Do not claim speaker-level rates or fill acoustic matrix cells before that work.
+- Exact-head hosted verification subsequently completed successfully; see the final verification section below. No runtime phonology, IPA gold, Ukrainian mapping, generated pronunciation data or raw audio was modified.
+- Burmese remains unchanged in this continuation. PR #237 and #238 were inspected and left untouched; their independent Ni (2025) and Mooney (2021) evidence must remain separate. Khmer PR #624 remains the working branch; no PR was merged and no release was published.
+
+## Exact-head verification — expanded iAny preview — 2026-12-17
+
+- Evidence/test head: `03d6c4c5aa9651a40c3666448fdf45f23caabda1`.
+- Quality run [50047922120](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50047922120): SUCCESS — 638 Python tests + 70 subtests; generated Google phonemic lexicon shard validation, web checks, Python/JavaScript structural, lexical, consonant and segmentation parity, deterministic engine and browser-tokenizer benchmarks, and site build all passed.
+- Browser smoke run [50047922180](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50047922180): SUCCESS — 52 Chromium tests passed; deterministic web checks and production build also passed.
+- The iAny preview regression coverage includes 32 rows / 13 prompt IDs, repeated per-device IDs, exact orthographic រ counts, source region values, and explicit unresolved audio/phonetic status. This remains device × item metadata, not speaker-level /r/ evidence.
+- A final documentation-only handoff synchronization follows this tested evidence head. It does not change code, data, tests, runtime output or generated artifacts.
+- PR #624 remains open, mergeable and unmerged. No release or deployment was performed.
+
+
+## 2026-12-17 — Use of existing Khmer evidence only (no new corpus access)
+
+- Linked the ten Kirby (2014) Table 2 item × style /r/-realization marginals to Appendix A item IDs using normalized source glosses: \`data/khmer/kirby2014-appendix-item-rate-crosswalk.csv\`. This is a 10/41 lexical crosswalk; source forms remain verbatim and unparsed.
+- Derived unweighted means from published marginals: ten items 90.3% reading vs 29.9% colloquial (60.4 percentage points); 16 speakers 91.3125% vs 31.0625% (60.25 pp), with speaker colloquial range 0–97%. These are not pooled token rates; joint speaker × item × style remains NOT_EXTRACTED.
+- Added \`docs/research/KIRBY2014-EXISTING-MARGINALS-CROSSWALK-2026-12-17.md\` and regression tests for the source-gloss join and descriptive means.
+- Extracted Chem (2020)'s existing aggregate duration means: short/long monophthongs 76/204 ms; short/long diphthongs 130/215 ms. Derived category differences are 128 ms and 85 ms respectively; these are not coda-specific or token-level effects. Added \`docs/research/CHEM2020-AVAILABLE-ACOUSTIC-AGGREGATES-2026-12-17.md\` and regression assertions.
+- No new access, raw audio, new IPA, lexical Khmer spelling, coda parse, runtime rule or Ukrainian mapping was used or added. Vowel × coda and /r/ acceptance remain PARTIAL.
+- Exact evidence/test HEAD: `3b300387f3c4e9d0e9d39b4be81a881fda802c27`. Quality [50052373995](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50052373995) SUCCESS, including Python tests, schema/data checks, IPA-gold structure, Python/JS parity, deterministic benchmarks and site build. Browser smoke [50052373965](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50052373965) SUCCESS, including Chromium visible-result checks. No runtime code or generated pronunciation output changed.

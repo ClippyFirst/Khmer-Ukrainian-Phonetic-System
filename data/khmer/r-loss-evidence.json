@@ -344,5 +344,128 @@
       "voiced_fricative": 5,
       "voiceless_fricative": 1
     }
-  ]
+  ],
+  "supplementary_dataset": {
+    "doi": "10.7488/ds/319",
+    "url": "https://datashare.ed.ac.uk/items/9a9fa51d-ce4f-4685-9e39-af3fd0a436d3/full",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "description": "Edinburgh DataShare describes anonymised perception and production CSV data, KlattGrid stimulus files, plots and R analysis code for Kirby (2014).",
+    "file_inventory": [
+      {
+        "name": "kuu.zip",
+        "size": "21.39 KB"
+      },
+      {
+        "name": "kaa.zip",
+        "size": "35.86 KB"
+      },
+      {
+        "name": "kuu.csv",
+        "size": "207.89 KB"
+      },
+      {
+        "name": "kaa.csv",
+        "size": "274.57 KB"
+      },
+      {
+        "name": "kruuRespBySubject.pdf",
+        "size": "517.92 KB"
+      },
+      {
+        "name": "kraaRespBySubject.pdf",
+        "size": "524.07 KB"
+      },
+      {
+        "name": "dur.csv",
+        "size": "277.05 KB"
+      },
+      {
+        "name": "f11.csv",
+        "size": "8.43 MB"
+      },
+      {
+        "name": "percep.R",
+        "size": "20.39 KB"
+      },
+      {
+        "name": "produc.R",
+        "size": "40.09 KB"
+      }
+    ],
+    "production_file_candidates": [
+      "dur.csv",
+      "f11.csv",
+      "produc.R"
+    ],
+    "file_roles_note": "The repository metadata describes anonymised production/perception CSVs and analysis code, but the exact per-file column schemas and row-level grain have not been inspected; candidate filenames do not prove that they contain speaker × item × style keys.",
+    "files_downloaded": false,
+    "internal_csv_schema_inspected": false,
+    "published_marginals": [
+      {
+        "table": "Table 2",
+        "grain": "item × style",
+        "speaker_dimension_present": false
+      },
+      {
+        "table": "Table 3",
+        "grain": "speaker × style",
+        "item_dimension_present": false
+      }
+    ],
+    "joint_rates_status": "NOT_EXTRACTED",
+    "acceptance_criteria": "Download and checksum the CC BY 4.0 archive; inspect produc.R and every production CSV; establish column semantics and stable speaker/item/condition IDs; verify that each row is a natural production token; derive speaker × item × style numerators and denominators; reconcile computed marginals against Tables 2 and 3 before adding joint rates.",
+    "acquisition_status": "Public DataShare metadata and license verified; archive bytes were not obtained in this environment. Earlier direct download attempt failed at DNS resolution and Firecrawl extraction was unavailable due exhausted credits."
+  },
+  "related_audio_dataset": {
+    "doi": "10.7488/ds/321",
+    "url": "https://datashare.ed.ac.uk/items/fe218489-ad49-4986-b175-721cb9959500/full",
+    "license": "CC BY 4.0",
+    "archive_file": "items.zip",
+    "archive_size": "461.93 MB",
+    "archive_md5": "8688e68e76e8269b8bbf5d19020a230b",
+    "audio_format": "WAV",
+    "bit_depth": 24,
+    "sample_rate_hz": 44100,
+    "speakers_reported": 16,
+    "variety": "Phnom Penh Khmer",
+    "recording_period": "July 2011",
+    "included_assets": [
+      "WAV recordings",
+      "segmented Praat TextGrids",
+      "Praat Pitch files",
+      "Praat Formant files",
+      "Praat PointProcess files"
+    ],
+    "subject_folder_pattern": "s1, s2, ...",
+    "paper_design": {
+      "recruited_speakers": 20,
+      "analyzed_speakers": 16,
+      "read_items": 41,
+      "colloquial_items": 15,
+      "repetitions_per_item": 3,
+      "read_style": "careful/read in carrier sentence",
+      "colloquial_style": "separate colloquial repetition task",
+      "excluded_speakers": 4,
+      "exclusion_reason": "consistent /r/ retention in both conditions",
+      "recorded_tokens_segmented": 2664,
+      "obstruent_onset_subset_tokens": 2099,
+      "segment_labels_reported": [
+        "onset",
+        "excrescent vocalism",
+        "trill/tap (voiced/voiceless trill/tap, fricative, or approximant)",
+        "rime nucleus",
+        "coda"
+      ],
+      "nuclear_vowel_measurement_timepoints": 11,
+      "token_count_scope_note": "The paper reports 2,664 tokens isolated and segmented after stating that four consistent /r/-retaining participants were excluded from subsequent analysis. The remaining 16 analyzed participants × 168 planned items = 2,688; 2,664 is 24 fewer, consistent with missed self-paced trials. The 2,099 obstruent-onset subset excludes /r/- and /sr/-initial pairs. Exact participant IDs and archive-folder mapping remain unverified.",
+      "planned_total_for_analyzed_sample": 2688,
+      "missing_trials_vs_reported_total": 24
+    },
+    "folder_mapping_to_analyzed_sample": "UNVERIFIED",
+    "files_downloaded": false,
+    "internal_folder_and_textgrid_schema_inspected": false,
+    "acceptance_criteria": "Download and checksum items.zip; inspect subject folders and TextGrid tiers; verify whether the 16 archive subjects correspond to the 16 analyzed participants; map item IDs and style/condition labels; inspect the reported segmentation labels (onset, excrescent vocalism, trill/tap, rime nucleus and coda) and 11 nuclear-vowel measurement timepoints; derive speaker × item × style counts and denominators; reconcile aggregate results with Kirby (2014) Tables 2–4 and the paper-reported 2,664 segmented tokens / 2,099 obstruent-onset subset. The count is consistent with 16 analyzed speakers × 168 planned items (2,688) minus 24 missed trials, but the archive-folder mapping is not verified. For vowel/coda work, map the 41 read and 15 colloquial items to vowel/coda contexts and inspect Praat formant/duration tracks; this is a bounded /CrV/ stimulus set, not a full vowel × coda inventory.",
+    "acquisition_status": "DataShare metadata, CC BY 4.0 license, archive size, MD5 and asset description verified; direct archive access failed in this environment because DataShare file URL is not accessible through the current web/download route. No archive bytes were acquired."
+  }
 }

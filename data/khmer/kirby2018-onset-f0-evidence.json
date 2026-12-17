@@ -1,0 +1,226 @@
+{
+  "schema": "khmer-kirby2018-onset-f0-evidence/v1",
+  "status": "SOURCE_SCOPED_ONSET_VOT_AND_F0_EVIDENCE_NOT_LEXICAL_IPA_GOLD",
+  "purpose": "Preserve a bounded Standard Khmer onset-laryngeal and consonant-induced F0 study. This record is not a complete vowel-series × coda × position matrix, lexical IPA gold, or a runtime rule.",
+  "source": {
+    "source_id": "kirby2018-onset-pitch-perturbation",
+    "citation": "James P. Kirby (2018), “Onset pitch perturbations and the cross-linguistic implementation of voicing: Evidence from tonal and non-tonal languages,” Journal of Phonetics 71, 326–354.",
+    "doi": "10.1016/j.wocn.2018.09.009",
+    "url": "https://doi.org/10.1016/j.wocn.2018.09.009",
+    "locators": {
+      "stimulus_and_orthographic_register": "§3.2.1, printed p.10; PDF p.11",
+      "participants": "§3.3, printed p.12; PDF p.13",
+      "recording_and_conditions": "§3.4, printed pp.13–14; PDF pp.14–15",
+      "acoustic_measurements": "§3.5, printed p.15; PDF p.16",
+      "vot_results": "Table 4, printed pp.17–18; PDF pp.18–19",
+      "khmer_f0_results": "§4.2.1, printed pp.19–21; PDF pp.20–22",
+      "individual_trajectories": "Appendix figures, printed pp.34–35; PDF pp.35–36"
+    },
+    "rights": "No explicit reuse license is stated in the inspected paper. Only bibliographic metadata and factual summaries are recorded; audio, raw measurements and supplementary files are not redistributed."
+  },
+  "study_scope": {
+    "variety": "Standard Khmer; participants recruited in Phnom Penh and described as controlling the city's local vernacular. The study notes that some Phnom Penh phonetic features are not relevant to this experiment.",
+    "participants": 14,
+    "female_speakers": 5,
+    "age_range_years": "28–38",
+    "recording_location": "Quiet room at the Buddhist Institute, Phnom Penh; recordings made in 2015.",
+    "target_syllables": [
+      "/dA:/",
+      "/tA:/",
+      "/thA:/",
+      "/lA:/",
+      "/nA:/",
+      "/dO:/",
+      "/tO:/",
+      "/thO:/",
+      "/lO:/",
+      "/nO:/"
+    ],
+    "onset_categories": [
+      "/d/",
+      "/t/",
+      "/tʰ/",
+      "/l/",
+      "/n/"
+    ],
+    "vowel_sets": [
+      "A:",
+      "O:"
+    ],
+    "repetitions_per_item_per_condition": 3,
+    "conditions": [
+      "isolation",
+      "controlled alternative-question carrier phrase"
+    ],
+    "carrier_context": "Target follows ថា /tha:/ ‘say, speak’; alternative question of the form ‘Do I/you/s/he say/read/write X or Y?’; controlled read speech, not spontaneous conversation.",
+    "recording": "Beyerdynamic Opus 55.18 Mk II headset microphone and SpeechRecorder.",
+    "target_utterances_per_speaker": 60
+  },
+  "measurements": {
+    "vot_definition": "Interval from stop release to onset of periodic voicing.",
+    "vot_means_ms": {
+      "/d/": {
+        "isolation": -69,
+        "carrier": -79
+      },
+      "/t/": {
+        "isolation": 12,
+        "carrier": 11
+      },
+      "/tʰ/": {
+        "isolation": 87,
+        "carrier": 88
+      }
+    },
+    "vot_standard_deviations_ms": {
+      "/d/": {
+        "isolation": 22,
+        "carrier": 25
+      },
+      "/t/": {
+        "isolation": 4,
+        "carrier": 4
+      },
+      "/tʰ/": {
+        "isolation": 21,
+        "carrier": 25
+      }
+    },
+    "f0_method": "Praat autocorrelation; 80 ms Gaussian window; 5 ms frame step; 50–500 Hz range; samples every 10 ms from 40 ms before closure release to 100 ms after release; converted to semitones relative to each speaker's mean.",
+    "f0_reported_effects": [
+      "Following /t/ and /tʰ/, F0 is raised relative to /d/ and the sonorants; the paper describes predicted values as roughly 1–2 semitones higher.",
+      "/tʰ/ has the highest F0 at all plotted timepoints for both vowel sets and both conditions.",
+      "/t/ also raises F0 on average, but less than /tʰ/; individual speakers vary in whether /t/ patterns more like /tʰ/ or like the sonorants.",
+      "Post-release profiles for /d/, /n/ and /l/ are broadly similar at the three reported timepoints, with speaker-variable closure trajectories for /d/."
+    ],
+    "carrier_vs_isolation": "The authors report no general attenuation of the Khmer consonant-induced F0 deflections in the controlled carrier condition."
+  },
+  "interpretation": {
+    "usable_dimensions": [
+      "onset category",
+      "vowel/orthographic-register set",
+      "isolation vs controlled carrier",
+      "VOT",
+      "onset-F0 trajectory"
+    ],
+    "not_tested": [
+      "medial consonants",
+      "phonological coda identity",
+      "vowel-series × coda cross-product",
+      "spontaneous conversation",
+      "lexical tone inventory",
+      "speaker-by-item raw F0 table in the main article"
+    ],
+    "qualification": "The authors use /t/ vs /tʰ/ as distinct experimental categories but note that some Khmer analyses treat aspirated stops as consonant + /h/ sequences; do not generalize beyond the tested categories.",
+    "evidence_status": "Bounded Standard Khmer acoustic evidence; not lexical IPA or a phonological register rule."
+  },
+  "runtime_policy": {
+    "automatic_pitch_tone_assignment": false,
+    "project_ipa_gold": false,
+    "ukrainian_mapping": false,
+    "runtime_rule": false
+  },
+  "license": {
+    "status": "NOT_STATED_IN_PAPER",
+    "audio_redistribution": "NOT_REDISTRIBUTED",
+    "supplementary_data_redistribution": "NOT_REDISTRIBUTED"
+  },
+  "supplementary_data": {
+    "source_id": "kirby2018-onset-pitch-supplementary-dataset",
+    "doi": "10.7488/ds/2418",
+    "url": "https://doi.org/10.7488/ds/2418",
+    "date_available": "2018-08-17",
+    "files": [
+      {
+        "name": "cf0_jphon_data.zip",
+        "size_mb": 7.73,
+        "description": "CSV data files and R code for reproducing the analyses."
+      },
+      {
+        "name": "cf0_jphon_supplement.pdf",
+        "size_mb": 1.54,
+        "description": "Supplementary plots and post-hoc comparisons."
+      }
+    ],
+    "description": "The DataShare record describes supplementary materials for the published multi-language study. The archive's internal CSV/R file layout and Khmer-specific rows/columns have not been inspected.",
+    "access_status": "METADATA_DISCOVERED_ARCHIVE_NOT_ACQUIRED",
+    "license_status": "NOT_STATED_IN_SEARCH_METADATA",
+    "reuse_policy": "No audio, CSV data, R code or supplementary PDF are redistributed; no transformed measurements are committed until the archive contents and rights are verified."
+  },
+  "supplementary_pdf_inspection": {
+    "access_status": "PUBLIC_PDF_TEXT_INSPECTED",
+    "file_name": "cf0_jphon_supplement.pdf",
+    "source_url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/9544ed07-9b6f-4454-859b-a9a5cd1ae555/content",
+    "pdf_pages": 29,
+    "khmer_speaker_ids": [
+      "KF1",
+      "KF2",
+      "KF3",
+      "KF4",
+      "KF5",
+      "KM1",
+      "KM2",
+      "KM3",
+      "KM4",
+      "KM5",
+      "KM6",
+      "KM7",
+      "KM8",
+      "KM9"
+    ],
+    "vot_histograms": {
+      "locators": "PDF p.1, Figure 1",
+      "speaker_count": 14,
+      "onset_categories": [
+        "/d/",
+        "/t/",
+        "/tʰ/"
+      ],
+      "contexts": [
+        "isolation",
+        "carrier"
+      ]
+    },
+    "cf0_section_tables": {
+      "section_heading": "2. CF0",
+      "locators": "PDF pp.4–6, Tables 1–3",
+      "onset_categories": [
+        "/d/",
+        "/l/",
+        "/n/",
+        "/t/",
+        "/tʰ/"
+      ],
+      "vowel_sets": [
+        "/ɑː/",
+        "/ɔː/"
+      ],
+      "contexts": [
+        "isolation",
+        "carrier"
+      ],
+      "timepoints_ms": [
+        0,
+        50,
+        100
+      ],
+      "extracted_caption_label": "h1h2c (in semitones)",
+      "numeric_values_committed": false,
+      "reason": "The PDF text extraction labels the tables as h1h2c in semitones while the enclosing section is headed CF0. Since H1*-H2* is separately reported in dB in section 3, the statistic label must be checked against the rendered source PDF and CSV before numeric table values are normalized or committed."
+    },
+    "h1_h2_trajectories": {
+      "measure": "H1*-H2*",
+      "units": "dB",
+      "locators": "PDF pp.13–15, Figures 4–6",
+      "speaker_count": 14,
+      "contexts": [
+        "isolation",
+        "carrier"
+      ],
+      "averaging": "Figure 4 is averaged over speaker and repetition by vowel/orthographic register and context; Figures 5–6 are speaker-specific, averaged over repetition and vowel/orthographic register.",
+      "confidence_interval": "95%"
+    },
+    "extraction_limit": "The PDF supplies plots, speaker identifiers and model-summary tables, not the underlying CSV row/column data. It does not by itself verify Khmer-specific ZIP contents or provide row-level F0 values.",
+    "license_status": "DATASET_LICENSE_NOT_ESTABLISHED"
+  }
+}

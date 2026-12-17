@@ -1,0 +1,48 @@
+{
+  "schema": "khmer-chem-reduction-abstract-evidence/v1",
+  "status": "SOURCE_SCOPED_PRELIMINARY_ABSTRACT_ONLY",
+  "purpose": "Preserve the limited design and qualitative reduction claims in Chem et al.'s SEALS 32 abstract without treating the abstract as a full acoustic study or lexical /r/ realization dataset.",
+  "source": {
+    "source_id": "chem-vatho-seals32-reduction-2023",
+    "citation": "Vatho Chem, Martine Grice, T. Mark Ellison & Francesco Cangemi (2023), “Phonetic reduction in Central Khmer,” 32nd Annual Meeting of the Southeast Asian Linguistics Society (SEALS 32), Abstracts Book, printed p. 81 (PDF page 82).",
+    "year": 2023,
+    "venue": "SEALS 32, Chiang Mai University, 16–18 May 2023, printed p. 81 (PDF page 82)",
+    "url": "https://ah.lib.nccu.edu.tw/retrieve/262990/0516.pdf#page=82",
+    "inspected_version": "Conference abstracts book, PDF p. 82; abstract only.",
+    "locators": {
+      "participants_and_style": "PDF page 82 (printed p. 81), study-design paragraph",
+      "reduction_targets": "PDF page 82 (printed p. 81), target-domain and preliminary-results paragraphs"
+    },
+    "rights": "No explicit reuse license was identified in the inspected abstract book. Only bibliographic metadata and factual summaries are recorded; no audio, corpus, tables or substantial source text are redistributed."
+  },
+  "study_scope": {
+    "laboratory_informants": 20,
+    "casual_speech_influencers": 2,
+    "words_reported": 3995,
+    "comparison_design": "Canonical forms were elicited in a laboratory setting with a reading task from 20 informants; reduced forms were taken from casual speech of two social-media influencers.",
+    "target_domains": [
+      "Function-word consonant reduction, including trills in first and second syllable-onset positions.",
+      "Reduction of unstressed syllables within words containing an infix or prefix."
+    ],
+    "reported_result": "The abstract describes preliminary results over 3,995 words as showing rampant reduction of both target types when comparing the two speech styles."
+  },
+  "findings": [
+    "The abstract explicitly contrasts laboratory elicitation/reading with casual social-media speech; the two groups and styles are not a balanced within-speaker design.",
+    "Trills in first and second syllable-onset positions are given as examples of consonant reduction in function words.",
+    "Unstressed syllable reduction is discussed for words containing infixes or prefixes; the abstract gives schematic fragments rather than a complete lexical item list.",
+    "The abstract reports 3,995 words and qualitatively describes reduction as rampant, but supplies no numeric /r/ realization rate, token-level count, speaker-level distribution or acoustic measurement."
+  ],
+  "transcription_policy": {
+    "source_notation_preserved": true,
+    "project_ipa_gold": false,
+    "ukrainian_adaptation": false,
+    "note": "The abstract's schematic notation and descriptions are retained as source statements. It does not provide a lexical list, orthographic Khmer spellings, token IPA, or speaker-specific /r/ transcriptions."
+  },
+  "runtime_policy": {
+    "automatic_r_deletion": false,
+    "automatic_syllable_deletion": false,
+    "automatic_ipa_or_ukrainian_output": false,
+    "allowed_use": "Preliminary qualitative evidence for a style-sensitive research lead only; do not derive lexical /r/ variants, deterministic deletion rules or IPA/UA output."
+  },
+  "interpretation_limit": "This is a conference abstract, not the full paper, thesis chapter or dataset documentation. The 20 laboratory informants and two social-media influencers are not shown to be the same speakers or matched on lexical items. The 3,995-word total is not broken down by style, speaker, target or token. No per-speaker /r/ rate, exact wordlist, annotation protocol, audio, F0 or voice-quality results can be inferred."
+}

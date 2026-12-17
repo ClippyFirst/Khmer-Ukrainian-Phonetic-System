@@ -1,0 +1,536 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/blob/main/schemas/khmer-kirby2018-onset-f0-evidence.schema.json",
+  "title": "Khmer Kirby 2018 source-scoped onset VOT and F0 evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "status",
+    "purpose",
+    "source",
+    "study_scope",
+    "measurements",
+    "interpretation",
+    "runtime_policy",
+    "license",
+    "supplementary_data",
+    "supplementary_pdf_inspection"
+  ],
+  "properties": {
+    "schema": {
+      "const": "khmer-kirby2018-onset-f0-evidence/v1"
+    },
+    "status": {
+      "const": "SOURCE_SCOPED_ONSET_VOT_AND_F0_EVIDENCE_NOT_LEXICAL_IPA_GOLD"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 20
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "citation",
+        "doi",
+        "url",
+        "locators",
+        "rights"
+      ],
+      "properties": {
+        "source_id": {
+          "const": "kirby2018-onset-pitch-perturbation"
+        },
+        "citation": {
+          "type": "string"
+        },
+        "doi": {
+          "const": "10.1016/j.wocn.2018.09.009"
+        },
+        "url": {
+          "format": "uri"
+        },
+        "locators": {
+          "type": "object",
+          "minProperties": 5
+        },
+        "rights": {
+          "type": "string"
+        }
+      }
+    },
+    "study_scope": {
+      "type": "object",
+      "required": [
+        "variety",
+        "participants",
+        "female_speakers",
+        "age_range_years",
+        "recording_location",
+        "target_syllables",
+        "onset_categories",
+        "vowel_sets",
+        "repetitions_per_item_per_condition",
+        "conditions",
+        "target_utterances_per_speaker",
+        "carrier_context",
+        "recording"
+      ],
+      "properties": {
+        "variety": {
+          "type": "string"
+        },
+        "participants": {
+          "const": 14
+        },
+        "female_speakers": {
+          "const": 5
+        },
+        "age_range_years": {
+          "const": "28–38"
+        },
+        "recording_location": {
+          "type": "string"
+        },
+        "target_syllables": {
+          "type": "array",
+          "minItems": 10,
+          "maxItems": 10,
+          "uniqueItems": true
+        },
+        "onset_categories": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "uniqueItems": true
+        },
+        "vowel_sets": {
+          "const": [
+            "A:",
+            "O:"
+          ]
+        },
+        "repetitions_per_item_per_condition": {
+          "const": 3
+        },
+        "conditions": {
+          "const": [
+            "isolation",
+            "controlled alternative-question carrier phrase"
+          ]
+        },
+        "carrier_context": {
+          "type": "string"
+        },
+        "recording": {
+          "type": "string"
+        },
+        "target_utterances_per_speaker": {
+          "const": 60
+        }
+      }
+    },
+    "measurements": {
+      "type": "object",
+      "required": [
+        "vot_definition",
+        "vot_means_ms",
+        "vot_standard_deviations_ms",
+        "f0_method",
+        "f0_reported_effects",
+        "carrier_vs_isolation"
+      ],
+      "properties": {
+        "vot_definition": {
+          "type": "string"
+        },
+        "vot_means_ms": {
+          "type": "object",
+          "required": [
+            "/d/",
+            "/t/",
+            "/tʰ/"
+          ],
+          "properties": {
+            "/d/": {
+              "type": "object",
+              "required": [
+                "isolation",
+                "carrier"
+              ],
+              "properties": {
+                "isolation": {
+                  "type": "number"
+                },
+                "carrier": {
+                  "type": "number"
+                }
+              }
+            },
+            "/t/": {
+              "type": "object",
+              "required": [
+                "isolation",
+                "carrier"
+              ],
+              "properties": {
+                "isolation": {
+                  "type": "number"
+                },
+                "carrier": {
+                  "type": "number"
+                }
+              }
+            },
+            "/tʰ/": {
+              "type": "object",
+              "required": [
+                "isolation",
+                "carrier"
+              ],
+              "properties": {
+                "isolation": {
+                  "type": "number"
+                },
+                "carrier": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "vot_standard_deviations_ms": {
+          "type": "object"
+        },
+        "f0_method": {
+          "type": "string"
+        },
+        "f0_reported_effects": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "string"
+          }
+        },
+        "carrier_vs_isolation": {
+          "type": "string"
+        }
+      }
+    },
+    "interpretation": {
+      "type": "object",
+      "required": [
+        "usable_dimensions",
+        "not_tested",
+        "qualification",
+        "evidence_status"
+      ],
+      "properties": {
+        "usable_dimensions": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "string"
+          }
+        },
+        "not_tested": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "string"
+          }
+        },
+        "qualification": {
+          "type": "string"
+        },
+        "evidence_status": {
+          "type": "string"
+        }
+      }
+    },
+    "runtime_policy": {
+      "type": "object",
+      "required": [
+        "automatic_pitch_tone_assignment",
+        "project_ipa_gold",
+        "ukrainian_mapping",
+        "runtime_rule"
+      ],
+      "properties": {
+        "automatic_pitch_tone_assignment": {
+          "const": false
+        },
+        "project_ipa_gold": {
+          "const": false
+        },
+        "ukrainian_mapping": {
+          "const": false
+        },
+        "runtime_rule": {
+          "const": false
+        }
+      }
+    },
+    "license": {
+      "type": "object",
+      "required": [
+        "status",
+        "audio_redistribution",
+        "supplementary_data_redistribution"
+      ],
+      "properties": {
+        "status": {
+          "const": "NOT_STATED_IN_PAPER"
+        },
+        "audio_redistribution": {
+          "const": "NOT_REDISTRIBUTED"
+        },
+        "supplementary_data_redistribution": {
+          "const": "NOT_REDISTRIBUTED"
+        }
+      }
+    },
+    "supplementary_data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "doi",
+        "url",
+        "date_available",
+        "files",
+        "description",
+        "access_status",
+        "license_status",
+        "reuse_policy"
+      ],
+      "properties": {
+        "source_id": {
+          "const": "kirby2018-onset-pitch-supplementary-dataset"
+        },
+        "doi": {
+          "const": "10.7488/ds/2418"
+        },
+        "url": {
+          "format": "uri"
+        },
+        "date_available": {
+          "const": "2018-08-17"
+        },
+        "files": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "size_mb",
+              "description"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "size_mb": {
+                "type": "number",
+                "minimum": 0
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "description": {
+          "type": "string"
+        },
+        "access_status": {
+          "const": "METADATA_DISCOVERED_ARCHIVE_NOT_ACQUIRED"
+        },
+        "license_status": {
+          "const": "NOT_STATED_IN_SEARCH_METADATA"
+        },
+        "reuse_policy": {
+          "type": "string"
+        }
+      }
+    },
+    "supplementary_pdf_inspection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "access_status",
+        "file_name",
+        "source_url",
+        "pdf_pages",
+        "khmer_speaker_ids",
+        "vot_histograms",
+        "cf0_section_tables",
+        "h1_h2_trajectories",
+        "extraction_limit",
+        "license_status"
+      ],
+      "properties": {
+        "access_status": {
+          "const": "PUBLIC_PDF_TEXT_INSPECTED"
+        },
+        "file_name": {
+          "const": "cf0_jphon_supplement.pdf"
+        },
+        "source_url": {
+          "format": "uri"
+        },
+        "pdf_pages": {
+          "const": 29
+        },
+        "khmer_speaker_ids": {
+          "type": "array",
+          "minItems": 14,
+          "maxItems": 14,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "vot_histograms": {
+          "type": "object",
+          "required": [
+            "locators",
+            "speaker_count",
+            "onset_categories",
+            "contexts"
+          ],
+          "properties": {
+            "locators": {
+              "type": "string"
+            },
+            "speaker_count": {
+              "const": 14
+            },
+            "onset_categories": {
+              "const": [
+                "/d/",
+                "/t/",
+                "/tʰ/"
+              ]
+            },
+            "contexts": {
+              "const": [
+                "isolation",
+                "carrier"
+              ]
+            }
+          }
+        },
+        "cf0_section_tables": {
+          "type": "object",
+          "required": [
+            "section_heading",
+            "locators",
+            "onset_categories",
+            "vowel_sets",
+            "contexts",
+            "timepoints_ms",
+            "extracted_caption_label",
+            "numeric_values_committed",
+            "reason"
+          ],
+          "properties": {
+            "section_heading": {
+              "const": "2. CF0"
+            },
+            "locators": {
+              "type": "string"
+            },
+            "onset_categories": {
+              "const": [
+                "/d/",
+                "/l/",
+                "/n/",
+                "/t/",
+                "/tʰ/"
+              ]
+            },
+            "vowel_sets": {
+              "const": [
+                "/ɑː/",
+                "/ɔː/"
+              ]
+            },
+            "contexts": {
+              "const": [
+                "isolation",
+                "carrier"
+              ]
+            },
+            "timepoints_ms": {
+              "const": [
+                0,
+                50,
+                100
+              ]
+            },
+            "extracted_caption_label": {
+              "type": "string"
+            },
+            "numeric_values_committed": {
+              "const": false
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 40
+            }
+          }
+        },
+        "h1_h2_trajectories": {
+          "type": "object",
+          "required": [
+            "measure",
+            "units",
+            "locators",
+            "speaker_count",
+            "contexts",
+            "averaging",
+            "confidence_interval"
+          ],
+          "properties": {
+            "measure": {
+              "const": "H1*-H2*"
+            },
+            "units": {
+              "const": "dB"
+            },
+            "locators": {
+              "type": "string"
+            },
+            "speaker_count": {
+              "const": 14
+            },
+            "contexts": {
+              "const": [
+                "isolation",
+                "carrier"
+              ]
+            },
+            "averaging": {
+              "type": "string"
+            },
+            "confidence_interval": {
+              "const": "95%"
+            }
+          }
+        },
+        "extraction_limit": {
+          "type": "string",
+          "minLength": 40
+        },
+        "license_status": {
+          "const": "DATASET_LICENSE_NOT_ESTABLISHED"
+        }
+      }
+    }
+  }
+}

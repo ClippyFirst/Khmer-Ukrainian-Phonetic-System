@@ -1,0 +1,560 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Khmer vowel-coda acoustic evidence from Chem (2020)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "status",
+    "purpose",
+    "source",
+    "design",
+    "measurements",
+    "vowel_inventory",
+    "coda_effect",
+    "data_quality",
+    "runtime_policy",
+    "related_kirby2014_wordlist"
+  ],
+  "properties": {
+    "schema": {
+      "const": "khmer-vowel-coda-acoustic-evidence/v1"
+    },
+    "status": {
+      "const": "SOURCE_SCOPED_BOUNDED_ACOUSTIC_SAMPLE"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "citation",
+        "doi",
+        "url",
+        "locators"
+      ],
+      "properties": {
+        "source_id": {
+          "const": "chem2020"
+        },
+        "citation": {
+          "type": "string"
+        },
+        "doi": {
+          "const": "10.61945/cjbar.2020.2.2.3"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "locators": {
+          "type": "object",
+          "minProperties": 4,
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dialect",
+        "initial_screening_speakers",
+        "initial_screening_women",
+        "initial_screening_items",
+        "initial_screening_repetitions",
+        "acoustic_speakers",
+        "acoustic_women",
+        "age_range_years",
+        "lexical_items",
+        "planned_repetitions_per_item",
+        "planned_target_productions",
+        "actual_analyzed_token_count_reported",
+        "style",
+        "task_description",
+        "carrier_sentence_procedure_ambiguity"
+      ],
+      "properties": {
+        "dialect": {
+          "type": "string"
+        },
+        "initial_screening_speakers": {
+          "const": 21
+        },
+        "initial_screening_women": {
+          "const": 12
+        },
+        "initial_screening_items": {
+          "const": 168
+        },
+        "initial_screening_repetitions": {
+          "const": 2
+        },
+        "acoustic_speakers": {
+          "const": 4
+        },
+        "acoustic_women": {
+          "const": 2
+        },
+        "age_range_years": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "lexical_items": {
+          "const": 61
+        },
+        "planned_repetitions_per_item": {
+          "const": 3
+        },
+        "planned_target_productions": {
+          "const": 732
+        },
+        "actual_analyzed_token_count_reported": {
+          "const": false
+        },
+        "style": {
+          "type": "string"
+        },
+        "task_description": {
+          "type": "string"
+        },
+        "carrier_sentence_procedure_ambiguity": {
+          "const": true
+        }
+      }
+    },
+    "measurements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "measures",
+        "sampling_rate_hz",
+        "bit_depth",
+        "segmentation_software",
+        "alignment",
+        "statistical_model_description",
+        "per_token_measurements_published",
+        "per_speaker_per_item_measurements_published"
+      ],
+      "properties": {
+        "measures": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sampling_rate_hz": {
+          "const": 44100
+        },
+        "bit_depth": {
+          "const": 32
+        },
+        "segmentation_software": {
+          "type": "string"
+        },
+        "alignment": {
+          "type": "string"
+        },
+        "statistical_model_description": {
+          "type": "string"
+        },
+        "per_token_measurements_published": {
+          "const": false
+        },
+        "per_speaker_per_item_measurements_published": {
+          "const": false
+        }
+      }
+    },
+    "vowel_inventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reported_monophthongs",
+        "reported_diphthongs",
+        "word_to_vowel_mapping_published",
+        "series_or_register_by_item_published",
+        "internal_consistency_note"
+      ],
+      "properties": {
+        "reported_monophthongs": {
+          "const": 21
+        },
+        "reported_diphthongs": {
+          "const": 13
+        },
+        "word_to_vowel_mapping_published": {
+          "const": false
+        },
+        "series_or_register_by_item_published": {
+          "const": false
+        },
+        "internal_consistency_note": {
+          "type": "string"
+        }
+      }
+    },
+    "coda_effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "general_effect_reported",
+        "reported_effect",
+        "specific_coda_contexts",
+        "specific_context_scope",
+        "per_coda_effect_estimates_published",
+        "word_to_vowel_coda_mapping_published",
+        "speaker_item_formant_rows_published",
+        "speaker_item_duration_rows_published",
+        "aggregate_duration_summary_ms",
+        "aggregate_duration_note"
+      ],
+      "properties": {
+        "general_effect_reported": {
+          "const": true
+        },
+        "reported_effect": {
+          "type": "string"
+        },
+        "specific_coda_contexts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 3
+        },
+        "specific_context_scope": {
+          "type": "string"
+        },
+        "per_coda_effect_estimates_published": {
+          "const": false
+        },
+        "word_to_vowel_coda_mapping_published": {
+          "const": false
+        },
+        "speaker_item_formant_rows_published": {
+          "const": false
+        },
+        "speaker_item_duration_rows_published": {
+          "const": false
+        },
+        "aggregate_duration_summary_ms": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "short_monophthong",
+            "long_monophthong",
+            "long_diphthong",
+            "short_diphthong"
+          ],
+          "properties": {
+            "short_monophthong": {
+              "const": 76
+            },
+            "long_monophthong": {
+              "const": 204
+            },
+            "long_diphthong": {
+              "const": 215
+            },
+            "short_diphthong": {
+              "const": 130
+            }
+          }
+        },
+        "aggregate_duration_note": {
+          "type": "string"
+        }
+      }
+    },
+    "data_quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "complete_lexical_list_published",
+        "speaker_item_token_counts_published",
+        "unfamiliar_word_effects_reported",
+        "substitution_for_missing_data_reported",
+        "substitution_count_reported",
+        "exclusion_list_published",
+        "notes"
+      ],
+      "properties": {
+        "complete_lexical_list_published": {
+          "const": false
+        },
+        "speaker_item_token_counts_published": {
+          "const": false
+        },
+        "unfamiliar_word_effects_reported": {
+          "const": true
+        },
+        "substitution_for_missing_data_reported": {
+          "const": true
+        },
+        "substitution_count_reported": {
+          "const": false
+        },
+        "exclusion_list_published": {
+          "const": false
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "runtime_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coda_specific_vowel_rule",
+        "project_ipa_gold",
+        "ukrainian_mapping",
+        "pronunciation_accuracy_claim"
+      ],
+      "properties": {
+        "coda_specific_vowel_rule": {
+          "const": false
+        },
+        "project_ipa_gold": {
+          "const": false
+        },
+        "ukrainian_mapping": {
+          "const": false
+        },
+        "pronunciation_accuracy_claim": {
+          "const": false
+        }
+      }
+    },
+    "related_kirby2014_wordlist": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "locator",
+        "source_notation",
+        "item_count",
+        "items",
+        "design",
+        "lexical_balance_note",
+        "colloquial_subset_identity",
+        "phonological_parse_status",
+        "acoustic_measurements_linked_to_items",
+        "coda_labels_assigned",
+        "acceptance_criteria",
+        "supplementary_data"
+      ],
+      "properties": {
+        "source_id": {
+          "const": "kirby2014"
+        },
+        "locator": {
+          "type": "string"
+        },
+        "source_notation": {
+          "type": "string"
+        },
+        "item_count": {
+          "const": 41
+        },
+        "items": {
+          "type": "array",
+          "minItems": 41,
+          "maxItems": 41,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "item_id",
+              "raw_source_form",
+              "source_gloss",
+              "phonological_parse_status"
+            ],
+            "properties": {
+              "item_id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 41
+              },
+              "raw_source_form": {
+                "type": "string"
+              },
+              "source_gloss": {
+                "type": "string"
+              },
+              "phonological_parse_status": {
+                "const": "UNINTERPRETED"
+              }
+            }
+          }
+        },
+        "design": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "recruited_speakers",
+            "read_items",
+            "read_repetitions_per_item",
+            "colloquial_target_count",
+            "colloquial_repetitions_per_item",
+            "planned_items_per_speaker",
+            "planned_total_across_recruited_speakers",
+            "actual_recorded_token_count_reported",
+            "actual_recording_note",
+            "actual_tokens_segmented",
+            "obstruent_onset_subset_tokens",
+            "planned_total_for_analyzed_sample",
+            "missing_trials_vs_reported_total"
+          ],
+          "properties": {
+            "recruited_speakers": {
+              "const": 20
+            },
+            "read_items": {
+              "const": 41
+            },
+            "read_repetitions_per_item": {
+              "const": 3
+            },
+            "colloquial_target_count": {
+              "const": 15
+            },
+            "colloquial_repetitions_per_item": {
+              "const": 3
+            },
+            "planned_items_per_speaker": {
+              "const": 168
+            },
+            "planned_total_across_recruited_speakers": {
+              "const": 3360
+            },
+            "actual_recorded_token_count_reported": {
+              "const": true
+            },
+            "actual_recording_note": {
+              "type": "string"
+            },
+            "actual_tokens_segmented": {
+              "const": 2664
+            },
+            "obstruent_onset_subset_tokens": {
+              "const": 2099
+            },
+            "planned_total_for_analyzed_sample": {
+              "const": 2688
+            },
+            "missing_trials_vs_reported_total": {
+              "const": 24
+            }
+          }
+        },
+        "lexical_balance_note": {
+          "type": "string"
+        },
+        "colloquial_subset_identity": {
+          "const": "NOT_EXPLICITLY_MAPPED_IN_APPENDIX"
+        },
+        "phonological_parse_status": {
+          "const": "UNINTERPRETED_SOURCE_ROMANIZATION"
+        },
+        "acoustic_measurements_linked_to_items": {
+          "const": false
+        },
+        "coda_labels_assigned": {
+          "const": false
+        },
+        "acceptance_criteria": {
+          "type": "string"
+        },
+        "supplementary_data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "doi",
+            "handle",
+            "item_url",
+            "rights",
+            "license_url",
+            "license_status",
+            "full_manifest_file_count",
+            "production_files",
+            "data_description",
+            "binary_acquisition_status",
+            "file_schema_inspection_status"
+          ],
+          "properties": {
+            "doi": {
+              "const": "10.7488/ds/319"
+            },
+            "handle": {
+              "const": "https://hdl.handle.net/10283/878"
+            },
+            "item_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "rights": {
+              "const": "Creative Commons Attribution 4.0 International"
+            },
+            "license_url": {
+              "const": "https://creativecommons.org/licenses/by/4.0/legalcode"
+            },
+            "license_status": {
+              "const": "VERIFIED_FROM_LINKED_END_USER_LICENSE_AND_ITEM_METADATA"
+            },
+            "full_manifest_file_count": {
+              "const": 10
+            },
+            "production_files": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "size"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "enum": [
+                      "dur.csv",
+                      "f11.csv",
+                      "produc.R"
+                    ]
+                  },
+                  "size": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "data_description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "binary_acquisition_status": {
+              "const": "NOT_ACQUIRED"
+            },
+            "file_schema_inspection_status": {
+              "const": "NOT_INSPECTED"
+            }
+          }
+        }
+      }
+    }
+  }
+}

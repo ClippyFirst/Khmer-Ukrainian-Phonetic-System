@@ -3590,3 +3590,67 @@ The neural teacher independently produced the same four source-token sequences f
 - Documentation reconciliation PR [#622](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/622) exact-head Quality [49893150347 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49893150347) and browser [49893150551 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49893150551); Quality included 603 Python tests + 70 subtests and browser smoke passed 52 tests.
 - `KHM-PHON-001`: PARTIAL / evidence-limited — full vowel × series × coda × positional-context matrix remains incomplete. `KHM-R-LOSS-001`: PARTIAL — token-level speaker/style/profile selector lacks matched acoustic evidence. `KHM-GOLD-001`: DEFERRED / OUT OF SCOPE under the existing owner decision. No rule or IPA/Ukrainian mapping was added by this source-spelling correction.
 - The repository remains an engineering-verified research prototype, not a linguistically validated release. No local test run is claimed in this connector-only environment.
+
+
+## 2026-12-17 — Kirby DataShare manifest/license verification
+
+- Official DataShare production supplement [DOI 10.7488/ds/319](https://datashare.ed.ac.uk/items/9a9fa51d-ce4f-4685-9e39-af3fd0a436d3) item page verified: 10 listed files, including dur.csv (277.05 KB), f11.csv (8.43 MB), and produc.R (40.09 KB); description confirms anonymised production/perception CSVs and R analysis code. The linked End-user Licence is CC BY 4.0.
+- Audio archive [DOI 10.7488/ds/321](https://datashare.ed.ac.uk/items/fe218489-ad49-4986-b175-721cb9959500/full): items.zip 461.93 MB, MD5 8688e68e76e8269b8bbf5d19020a230b; 16 subject folders with WAV, Praat TextGrid, Pitch, Formant and PointProcess files; full item metadata states CC BY 4.0.
+- Both records are public and enumerate the target files. Binary payload retrieval failed in this session because container outbound networking/DNS is unavailable, web open cannot consume the binary endpoints, and the Firecrawl connector refused the request for insufficient credits. This is a tool/environment blocker, not a licensing/access gate. No claims are made about CSV columns, R join keys, TextGrid tier names or subject-to-paper ID mapping.
+- KHM-KIRBY2014-DATASHARE-MANIFEST-20261217 remains PARTIAL until binary inspection and the observed speaker × item × style table is derived and reconciled against the paper's token totals. Research status and runtime policy are unchanged; no IPA gold, runtime rule or Ukrainian mapping was added.
+
+
+## 2026-12-17 — Kirby cluster-transition supplementary data
+
+- Added the distinct supplementary production dataset DOI 10.7488/ds/320 to the existing Kirby cluster-audio source DOI 10.7488/ds/2454; no duplicate audio source was created. DataGov Scotland lists two CSVs (segment durations 785 KB; spectral measurements 320 KB) and a 17 KB license_text file under CC BY 4.0. The audio record reports 10 Phnom Penh speakers (3 female), 79 lexical items, three repetitions at two speech rates, Praat TextGrids and archive ISSP2014WavGrid.zip (477.8 MB; MD5 a8efcd0cda1cc44fa400fd118d59c396).
+- The paper's analysed set comprises 61 onset-cluster items across 35 cluster types and reports 3,640 cluster tokens; 10 × 61 × 3 × 2 = 3,660 planned productions, so 20 productions require reconciliation. Eight CəC/CəN comparison monosyllables are described separately. Do not assume all 79 archive items are in the 61-item cluster analysis.
+- This source concerns transitional-vocoid presence/duration and cluster timing by speech rate. It is not a direct categorical /r/-loss dataset; the slow/careful and rapid reading blocks in a carrier sentence are not equivalent to Kirby's reading/colloquial style contrast. CSV schemas, R joins and exact item/rate/speaker keys remain uninspected; no /r/ rates are extracted.
+
+
+## 2026-12-17 — DDD Khmer ASR Cultural Dataset candidate screening
+
+- Registered Digital Divide Data's Hugging Face Khmer ASR Cultural Dataset (arXiv:2406.10118; CC BY-SA 4.0) as a separate candidate. README reports 727.94 hours, 12 speakers (5 female/7 male), 61 topics, 1,749 subtopics, ~8-second recordings and 495.9 GB. Sample schema includes speaker_id, sentence_id, transcript, audio and duration; speaker metadata reportedly includes gender, age group and origin city.
+- It is read speech from manually generated topic prompts. No IPA/phoneme/syllable/vowel/coda/acoustic annotations are supplied; not a balanced vowel × coda experiment. No full metadata or audio Parquet was acquired. Candidate only, not evidence of a completed matrix cell.
+- Kept separate from Mozilla Data Collective DDD v3 Part 1 (134.6 h, 8 speakers); no version/lineage equivalence is assumed. Derived annotations must respect CC BY-SA 4.0 share-alike and attribution.
+
+
+**Identifier correction (2026-12-17):** arXiv:2406.10118 / DOI 10.48550/arXiv.2406.10118 identifies the SEACrowd paper linked by the dataset card, not the Digital Divide Data dataset itself. The source registry now stores it as related-paper metadata; no dataset DOI is claimed.
+
+
+## 2026-12-17 — iAny Khmer Voice corpus screening
+
+- Registered iAny Khmer Voice as a candidate source: 5,629 clips, 79 anonymous per-device speakers, 5.3 h, 16 kHz mono WAV, 611 MB, CC BY-SA 4.0. Metadata fields include sentence, sentence_id, speaker, gender, age_band, region and duration_ms. The iAny contribution page documents opt-in public release and parental/guardian permission for under-18 contributors.
+- Candidate for manual multi-speaker /r/ and vowel/coda sampling only. No IPA, segment, syllable, coda, formant, tone/phonation or prosodic labels; no controlled reading/colloquial contrast; region may be null and sentence coverage may be unbalanced. Full audio and metadata not acquired.
+- Preserve anonymous per-device IDs; do not identify speakers from optional credit names. Derived annotations must retain CC BY-SA 4.0 attribution/share-alike.
+
+
+## 2026-12-17 continuation verification closeout
+
+- Khmer PR #624 branch research/khmer-mam2024-coda-palatalization-evidence-2026-12-16-reconciled, evidence/test head 456568d5cbf9c91aca2aff281add51dbb3b830a8, base main 39581fcf5c, 135 ahead / 0 behind, mergeable. Hosted Quality run 50021768702 SUCCESS (632 Python tests + 70 subtests; web checks, parity suites, benchmarks and site build passed). Browser run 50021768548 SUCCESS (deterministic checks, production build, Chromium visible-results passed).
+- New source records: Kirby cluster-transition supplement DOI 10.7488/ds/320 (CC BY 4.0); DDD Khmer ASR Cultural Dataset (727.94 h, 12 speakers, CC BY-SA 4.0); iAny Khmer Voice (5,629 clips, 79 anonymous speakers, 5.3 h, CC BY-SA 4.0). Kirby 2014 tonogenesis supplement/audio manifests and licenses were reverified. New records remain candidates pending raw-data inspection and phonetic annotation.
+- No binary dataset payloads were acquired: container DNS resolution for datashare.ed.ac.uk failed; web binary retrieval is unsupported; Firecrawl quota was exhausted. This is an environment/tooling blocker, not a rights or source-access restriction. All three research tracks remain PARTIAL; runtime, IPA gold, Ukrainian mapping and generated outputs unchanged.
+
+
+## 2026-12-17 source registry expansion
+
+The Khmer registry now contains 92 unique records. Newly added: DDD V3 Parts 2, 3, 5, 6 and 7; Common Voice 28.0 Khmer. iAny now records the public Hugging Face bucket inventory separately from the 5,629-row dataset card. Part 4 appears in MDC search listings but remains unregistered pending its direct record and stable ID. No raw payload has been downloaded; all additions remain candidate resources, not phonetic evidence or gold annotations. New regression test enforces this distinction.
+
+
+## 2026-12-17 iAny public viewer refinement
+
+Hugging Face viewer pages p=0, 1, 2 and 56 expose row-level speaker, sentence_id, gender, age_band, region and duration_ms. Sample pages show repeated sentence_id values across speakers, at least six anonymous IDs, and raw region strings PP / Phnom Penh / Phnom penh / Takeo plus null. This provides a concrete possible speaker × item join key for read-speech /r/ annotation, but does not establish complete metadata coverage, pronunciation labels or colloquial style. Preserve raw region labels and missingness. Added a targeted regression test; source remains unacquired and candidate-only.
+
+
+## 2026-12-17 iAny annotation queue artifact
+
+Added data/khmer/iany_viewer_r_candidate_preview.csv: eight viewer-observed metadata rows, four repeated sentence IDs × two anonymous speakers, selected for orthographic រ. Preserves raw region and missing values, row duration and viewer page. No audio filename or phonetic /r/ realization is asserted. Companion README records CC BY-SA 4.0 attribution/share-alike and no-reidentification terms; regression test checks all boundaries. This gives a bounded read-speech annotation queue for speaker × item analysis only.
+
+
+## iAny device-ID interpretation correction
+
+The iAny README describes the anonymous speaker field as a random per-device ID. The eight-row extract therefore supports device × item repetition only; it does not prove two distinct human speakers per prompt or establish speaker-level rates. Renamed the extract key to source_speaker_id and revised source metadata, README and regression tests. Promote to speaker × item only after one-to-one ID semantics are verified; never attempt re-identification.
+
+
+## Common Voice 28 Khmer scope refinement
+
+Official card detail: 744 clips, 0.99 h total, 0.25 h validated; 192 validated, 33 invalidated, 519 unresolved/other; 16 reported speakers; 4,971 text sentences with only 364 validated, 4,588 pending and 19 rejected. Age metadata is present for 7/16; gender is unspecified for all. TSV exposes hashed client_id and sentence_id, but no phonetic/coda labels. Added structured stats and test; candidate only, no vowel × coda matrix promotion. No speaker identification, voice cloning or re-hosting.

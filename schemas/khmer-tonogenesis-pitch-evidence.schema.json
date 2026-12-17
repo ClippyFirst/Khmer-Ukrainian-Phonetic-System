@@ -1,0 +1,354 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/blob/main/schemas/khmer-tonogenesis-pitch-evidence.schema.json",
+  "title": "Khmer source-scoped pitch and possible tonogenesis evidence",
+  "type": "object",
+  "required": [
+    "schema",
+    "status",
+    "purpose",
+    "source",
+    "study_scope",
+    "f0_analysis",
+    "reported_effects",
+    "wordlist_examples",
+    "interpretation",
+    "runtime_policy",
+    "license"
+  ],
+  "properties": {
+    "schema": {
+      "const": "khmer-tonogenesis-pitch-evidence/v1"
+    },
+    "status": {
+      "const": "SOURCE_SCOPED_PITCH_EVIDENCE_NOT_LEXICAL_TONE_GOLD"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "citation",
+        "doi",
+        "url",
+        "inspected_version",
+        "locators",
+        "rights"
+      ],
+      "properties": {
+        "source_id": {
+          "const": "mam2025-ppk-tonogenesis"
+        },
+        "citation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "doi": {
+          "const": "10.21437/TAI.2025-29"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "inspected_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locators": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rights": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "study_scope": {
+      "type": "object",
+      "required": [
+        "participants",
+        "sex_counts",
+        "age_range_years",
+        "locality_profile",
+        "native_language",
+        "proficiency",
+        "target_words",
+        "repetitions_per_word_per_variety",
+        "varieties",
+        "onset_types",
+        "syllable_structures",
+        "recording_sample_rate_hz",
+        "stimulus_presentation",
+        "recording_order"
+      ],
+      "properties": {
+        "participants": {
+          "const": 5
+        },
+        "sex_counts": {
+          "type": "object",
+          "required": [
+            "male",
+            "female"
+          ],
+          "properties": {
+            "male": {
+              "const": 2
+            },
+            "female": {
+              "const": 3
+            }
+          },
+          "additionalProperties": false
+        },
+        "age_range_years": {
+          "const": "20–25"
+        },
+        "locality_profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "native_language": {
+          "const": "Khmer"
+        },
+        "proficiency": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_words": {
+          "const": 50
+        },
+        "repetitions_per_word_per_variety": {
+          "const": 3
+        },
+        "varieties": {
+          "type": "array",
+          "const": [
+            "PPK",
+            "SK"
+          ]
+        },
+        "onset_types": {
+          "type": "array",
+          "const": [
+            "r>h",
+            "voiced",
+            "voiceless",
+            "nasal"
+          ]
+        },
+        "syllable_structures": {
+          "type": "array",
+          "const": [
+            "cluster",
+            "disyllable"
+          ]
+        },
+        "recording_sample_rate_hz": {
+          "const": 44100
+        },
+        "stimulus_presentation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recording_order": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "f0_analysis": {
+      "type": "object",
+      "required": [
+        "analysis_window",
+        "extraction_tool",
+        "sampling_interval_ms",
+        "confidence_threshold_percent",
+        "outlier_rule",
+        "time_warp_points",
+        "filter",
+        "normalization"
+      ],
+      "properties": {
+        "analysis_window": {
+          "type": "string",
+          "minLength": 1
+        },
+        "extraction_tool": {
+          "const": "CREPE"
+        },
+        "sampling_interval_ms": {
+          "const": 1
+        },
+        "confidence_threshold_percent": {
+          "const": 70
+        },
+        "outlier_rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time_warp_points": {
+          "const": 51
+        },
+        "filter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normalization": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "reported_effects": {
+      "type": "object",
+      "required": [
+        "fpca_pc1_variance_percent",
+        "fpca_pc2_additional_variance_percent",
+        "cluster_vs_disyllable_pc1_mean_difference",
+        "ppk_syllable_interaction_increment",
+        "ppk_voiceless_vs_voiced_disyllable_pc1_mean_difference",
+        "sk_voiceless_vs_voiced_disyllable_pc1_mean_difference",
+        "ppk_voiceless_vs_nasal_pc1_mean_difference",
+        "ppk_voiced_vs_nasal_is_significant",
+        "r_to_h_cluster_vs_disyllable_is_significant",
+        "interpretation_notes"
+      ],
+      "properties": {
+        "fpca_pc1_variance_percent": {
+          "const": 81
+        },
+        "fpca_pc2_additional_variance_percent": {
+          "const": 14
+        },
+        "cluster_vs_disyllable_pc1_mean_difference": {
+          "const": 5.75
+        },
+        "ppk_syllable_interaction_increment": {
+          "const": 1.56
+        },
+        "ppk_voiceless_vs_voiced_disyllable_pc1_mean_difference": {
+          "const": 9.51
+        },
+        "sk_voiceless_vs_voiced_disyllable_pc1_mean_difference": {
+          "const": 3.83
+        },
+        "ppk_voiceless_vs_nasal_pc1_mean_difference": {
+          "const": 5.15
+        },
+        "ppk_voiced_vs_nasal_is_significant": {
+          "const": false
+        },
+        "r_to_h_cluster_vs_disyllable_is_significant": {
+          "const": false
+        },
+        "interpretation_notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "wordlist_examples": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "onset_type",
+          "structure",
+          "sk_form",
+          "ppk_form",
+          "gloss"
+        ],
+        "properties": {
+          "onset_type": {
+            "enum": [
+              "r>h",
+              "voiced",
+              "voiceless",
+              "nasal"
+            ]
+          },
+          "structure": {
+            "enum": [
+              "cluster",
+              "disyllable"
+            ]
+          },
+          "sk_form": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ppk_form": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gloss": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "interpretation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtime_policy": {
+      "type": "object",
+      "required": [
+        "automatic_pitch_tone_assignment",
+        "project_ipa_gold",
+        "ukrainian_mapping",
+        "allowed_use"
+      ],
+      "properties": {
+        "automatic_pitch_tone_assignment": {
+          "const": false
+        },
+        "project_ipa_gold": {
+          "const": false
+        },
+        "ukrainian_mapping": {
+          "const": false
+        },
+        "allowed_use": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "license": {
+      "type": "object",
+      "required": [
+        "status",
+        "audio_redistribution"
+      ],
+      "properties": {
+        "status": {
+          "const": "NOT_STATED_IN_PAPER"
+        },
+        "audio_redistribution": {
+          "const": "NOT_REDISTRIBUTED"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

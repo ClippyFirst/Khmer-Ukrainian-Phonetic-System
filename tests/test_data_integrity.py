@@ -238,3 +238,95 @@ def test_coeng_onset_candidate_runtime_rule_is_registered_and_scoped():
     assert "onset-cluster IPA only" in rule["output"]
     assert "unresolved" in rule["output"]
     assert len(registry["entries"]) == 10
+
+
+def test_public_speech_corpus_registry_keeps_acquisition_and_phonetic_gold_separate():
+    sources = json.loads((ROOT / "data/khmer/sources.json").read_text(encoding="utf-8"))
+    ids = [row["id"] for row in sources]
+    assert len(ids) == len(set(ids))
+    indexed = {row["id"]: row for row in sources}
+    required = {
+        "iany-khmer-voice-2026",
+        "ddd-khmer-asr-cultural-v3-part2-2026",
+        "ddd-khmer-asr-cultural-v3-part3-2026",
+        "ddd-khmer-asr-cultural-v3-part5-2026",
+        "ddd-khmer-asr-cultural-v3-part6-2026",
+        "ddd-khmer-asr-cultural-v3-part7-2026",
+        "common-voice-28-khmer-2026",
+    }
+    assert required <= set(indexed)
+    for source_id in required:
+        row = indexed[source_id]
+        assert row["url"].startswith("https://")
+        assert row["status"] == "CANDIDATE_AUDIO_RESOURCE_NOT_PHONETIC_GOLD"
+        assert row["files_downloaded"] is False
+        assert row["phonetic_annotation_status"] == "NONE_REPORTED"
+        assert row["acceptance_criteria"]
+        assert row["limitations"]
+    iany = indexed["iany-khmer-voice-2026"]
+    assert iany["public_bucket_inventory"]["files"] == 5633
+    assert iany["public_bucket_inventory"]["metadata_file"] == "metadata.csv"
+    assert "RAW_AUDIO_AND_METADATA_BYTES_NOT_ACQUIRED" in iany["access_status"]
+    common_voice = indexed["common-voice-28-khmer-2026"]
+    assert common_voice["license"] == "CC0-1.0"
+    assert "re-hosting" in common_voice["limitations"]
+
+
+def test_iany_viewer_evidence_supports_only_a_bounded_device_item_read_sample():
+    sources = json.loads((ROOT / "data/khmer/sources.json").read_text(encoding="utf-8"))
+    source = next(row for row in sources if row["id"] == "iany-khmer-voice-2026")
+    sample = source["public_viewer_sample_observations"]
+    assert sample["pages"] == [0, 1, 2, 56]
+    assert {"PP", "Phnom Penh", "Phnom penh", "Takeo", None} <= set(sample["observed_region_values"])
+    assert {"coverage-03", "greet-03", "daily-05"} <= set(sample["observed_sentence_id_reuse_across_device_ids"])
+    assert sample["observed_anonymous_device_ids_minimum"] >= 6
+    assert "device × item" in sample["interpretation"]
+    assert "controlled colloquial-style contrast" in source["limitations"]
+    assert source["phonetic_annotation_status"] == "NONE_REPORTED"
+    assert source["files_downloaded"] is False
+
+
+def test_iany_viewer_r_candidate_preview_is_orthographic_only_and_sharealike_attributed():
+    import csv
+    path = ROOT / "data/khmer/iany_viewer_r_candidate_preview.csv"
+    with path.open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    assert len(rows) == 32
+    assert len({row["sentence_id"] for row in rows}) == 13
+    sources = json.loads((ROOT / "data/khmer/sources.json").read_text(encoding="utf-8"))
+    iany = next(row for row in sources if row["id"] == "iany-khmer-voice-2026")
+    assert "at least two anonymous per-device IDs" in iany["sample_extract_scope"]
+    assert "two anonymous speakers each" not in iany["sample_extract_scope"]
+    for row in rows:
+        assert row["phonetic_annotation_status"] == "UNANNOTATED_ORTHOGRAPHIC_CANDIDATE"
+        assert row["audio_file_resolved"] == "false"
+        assert int(row["orthographic_ra_char_count"]) == row["sentence"].count("រ")
+    for sentence_id in {row["sentence_id"] for row in rows}:
+        device_ids = {row["source_speaker_id"] for row in rows if row["sentence_id"] == sentence_id}
+        assert len(device_ids) >= 2, sentence_id  # per-device IDs, not verified person identities
+    # Keep absent region values distinguishable from strings such as "PP".
+    assert any(row["region_raw"] == "" for row in rows)
+    assert any(row["region_raw"] == "PP" for row in rows)
+    license_note = (ROOT / "data/khmer/README-iany-viewer-sample.md").read_text(encoding="utf-8")
+    assert "CC BY-SA 4.0" in license_note
+    assert "do not attempt re-identification" in license_note
+
+
+def test_common_voice_28_khmer_candidate_records_validated_and_unresolved_coverage():
+    sources = json.loads((ROOT / "data/khmer/sources.json").read_text(encoding="utf-8"))
+    source = next(row for row in sources if row["id"] == "common-voice-28-khmer-2026")
+    stats = source["dataset_stats"]
+    assert stats["clips"] == 744
+    assert stats["speakers_reported"] == 16
+    assert stats["validated_clips"] == 192
+    assert stats["invalidated_clips"] == 33
+    assert stats["other_unresolved_clips"] == 519
+    assert stats["validated_hours"] == 0.25
+    assert stats["validated_sentences"] == 364
+    assert stats["pending_sentences"] == 4588
+    assert stats["gender_declared_speakers"] == 0
+    assert source["license"] == "CC0-1.0"
+    assert "re-hosting/redistribution" in source["limitations"]
+    assert "speaker identification/re-identification" in source["limitations"]
+    assert source["phonetic_annotation_status"] == "NONE_REPORTED"
+    assert source["files_downloaded"] is False
