@@ -4159,3 +4159,13 @@ No Khmer pitch-to-tone or Ukrainian runtime rule is authorized.
 - Browser smoke [49997453740 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49997453740): deterministic web checks, production build and visible Chromium checks.
 - These checks verify the source record, bounded acoustic evidence, schema and tests. They do not complete the vowel-series × coda × position matrix or authorize a pitch-to-tone rule.
 - PR #624 remains open and unmerged. No deployment was performed.
+
+
+## 2026-12-17 — Kirby (2018) supplementary-data discovery
+
+| Workstream | Status | Evidence / acceptance criterion |
+|---|---|---|
+| KHM-KIRBY18-SUPPLEMENTARY-METADATA-001 | DONE_VERIFIED (metadata discovery only) | Official DataShare record DOI 10.7488/ds/2418 lists a 7.73 MB CSV/R ZIP and a 1.54 MB supplementary PDF; separate source record and schema-backed metadata added. |
+| KHM-KIRBY18-SUPPLEMENTARY-EXTRACTION-001 | BLOCKED / EVIDENCE-LIMITED | Acceptance requires archive bytes and manifest, identification of Khmer-specific files/columns, dataset-specific rights review, and reproducible source-row/column locators for any numeric values. The indexed record alone does not establish file-level coverage or reuse permission. |
+
+No raw data, speaker-level values, IPA gold or runtime rule is added by this discovery.

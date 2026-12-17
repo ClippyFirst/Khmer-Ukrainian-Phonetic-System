@@ -21,6 +21,7 @@ def test_kirby2018_onset_f0_evidence_is_source_linked_and_bounded():
     data = load_evidence()
     source_ids = {row["id"] for row in json.loads(SOURCES.read_text(encoding="utf-8"))}
     assert data["source"]["source_id"] in source_ids
+    assert data["supplementary_data"]["source_id"] in source_ids
     assert data["study_scope"]["participants"] == 14
     assert data["study_scope"]["female_speakers"] == 5
     assert len(data["study_scope"]["target_syllables"]) == 10
@@ -43,3 +44,8 @@ def test_kirby2018_vot_and_f0_values_preserve_source_scope():
         "runtime_rule": False,
     }
     assert data["license"]["status"] == "NOT_STATED_IN_PAPER"
+    supplementary = data["supplementary_data"]
+    assert supplementary["access_status"] == "METADATA_DISCOVERED_ARCHIVE_NOT_ACQUIRED"
+    assert [file["name"] for file in supplementary["files"]] == ["cf0_jphon_data.zip", "cf0_jphon_supplement.pdf"]
+    assert supplementary["license_status"] == "NOT_STATED_IN_SEARCH_METADATA"
+    assert "not redistributed" in supplementary["reuse_policy"].lower()

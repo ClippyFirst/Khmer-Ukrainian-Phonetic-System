@@ -491,3 +491,10 @@ A source-scoped record now captures James P. Kirby's controlled acoustic compari
 - Browser smoke [49997453740 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49997453740): deterministic web checks, production build and visible Chromium checks.
 - These checks verify the source record, bounded acoustic evidence, schema and tests. They do not complete the vowel-series × coda × position matrix or authorize a pitch-to-tone rule.
 - PR #624 remains open and unmerged. No deployment was performed.
+
+
+## Kirby (2018) supplementary dataset discovery — 2026-12-17
+
+The article's supplementary-data reference resolves to Edinburgh DataShare DOI 10.7488/ds/2418. The DataShare record lists cf0_jphon_data.zip (7.73 MB; CSV data and R analysis code) and cf0_jphon_supplement.pdf (1.54 MB; plots and post-hoc comparisons), available 2018-08-17.
+
+**Current evidence gate:** the DataShare item metadata is identified, but the archive contents have not been acquired or inspected. Its description refers to supplementary materials for the multi-language Khmer/Central Thai/Northern Vietnamese study; Khmer-specific file names, columns, speaker-level rows and exact timepoint values remain unverified. The dataset-specific license was not present in the indexed metadata. Do not infer that the article manuscript's CC BY-NC-ND notice licenses the dataset. No archive bytes or measurements are redistributed.

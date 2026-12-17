@@ -1175,5 +1175,19 @@
     "status": "PRIMARY_PHONETIC_SOURCE",
     "license_status": "NOT_STATED_IN_PAPER",
     "license_review_notes": "The inspected paper does not state an explicit reuse license. Repository stores only source-scoped factual summaries and reported aggregate statistics; no audio, raw measurements, plots or supplementary data are redistributed."
+  },
+  {
+    "id": "kirby2018-onset-pitch-supplementary-dataset",
+    "type": "supplementary_research_dataset",
+    "title": "James Kirby (2018), Onset pitch perturbations and the cross-linguistic implementation of voicing: supplementary materials",
+    "author": "James Kirby",
+    "year": 2018,
+    "doi": "10.7488/ds/2418",
+    "url": "https://doi.org/10.7488/ds/2418",
+    "date_available": "2018-08-17",
+    "scope": "Edinburgh DataShare describes a 7.73 MB ZIP containing CSV data files and R code to reproduce the paper's analyses, plus a 1.54 MB supplementary PDF with plots and post-hoc comparisons. The item is supplementary to the multi-language Khmer/Central Thai/Northern Vietnamese study; the archive's internal file layout and Khmer-specific fields have not yet been inspected.",
+    "status": "SUPPLEMENTARY_DATASET_DISCOVERED_NOT_INSPECTED",
+    "license_status": "NOT_STATED_IN_SEARCH_METADATA",
+    "license_review_notes": "The DataShare search-index metadata surfaced the file inventory and description but no dataset-specific reuse license. The separate article manuscript's CC BY-NC-ND notice must not be assumed to license the dataset. No archive files are copied or redistributed."
   }
 ]

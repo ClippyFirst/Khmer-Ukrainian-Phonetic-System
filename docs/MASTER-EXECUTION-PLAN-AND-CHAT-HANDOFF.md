@@ -959,3 +959,11 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - Browser smoke [49997453740 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49997453740): deterministic web checks, production build and visible Chromium checks.
 - These checks verify the source record, bounded acoustic evidence, schema and tests. They do not complete the vowel-series × coda × position matrix or authorize a pitch-to-tone rule.
 - PR #624 remains open and unmerged. No deployment was performed.
+
+
+## Kirby (2018) supplementary data source discovery — 2026-12-17
+
+- Discovered the official Edinburgh DataShare supplementary dataset, DOI 10.7488/ds/2418, linked from the article. Its indexed record describes a 7.73 MB ZIP with CSV data and R analysis code, plus a 1.54 MB PDF with supplementary plots and post-hoc comparisons.
+- Added a separate source record and a schema-backed supplementary_data metadata object. This does not yet mean the CSV or R code has been inspected.
+- **BLOCKED / EVIDENCE-LIMITED:** DataShare item page and archive bytes could not be retrieved in this session; the index does not expose the internal file layout, Khmer-specific data fields or a dataset-specific license. No raw data or derived measurements are added. The article manuscript's CC BY-NC-ND notice is not treated as a license for the separate dataset.
+- Next acceptance: inspect the DataShare item metadata and archive manifest; identify Khmer-specific files/columns; verify rights; then extract only reproducible aggregate/speaker/timepoint statistics with exact CSV row/column provenance.

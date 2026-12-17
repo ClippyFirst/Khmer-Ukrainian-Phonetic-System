@@ -124,5 +124,27 @@
     "status": "NOT_STATED_IN_PAPER",
     "audio_redistribution": "NOT_REDISTRIBUTED",
     "supplementary_data_redistribution": "NOT_REDISTRIBUTED"
+  },
+  "supplementary_data": {
+    "source_id": "kirby2018-onset-pitch-supplementary-dataset",
+    "doi": "10.7488/ds/2418",
+    "url": "https://doi.org/10.7488/ds/2418",
+    "date_available": "2018-08-17",
+    "files": [
+      {
+        "name": "cf0_jphon_data.zip",
+        "size_mb": 7.73,
+        "description": "CSV data files and R code for reproducing the analyses."
+      },
+      {
+        "name": "cf0_jphon_supplement.pdf",
+        "size_mb": 1.54,
+        "description": "Supplementary plots and post-hoc comparisons."
+      }
+    ],
+    "description": "The DataShare record describes supplementary materials for the published multi-language study. The archive's internal CSV/R file layout and Khmer-specific rows/columns have not been inspected.",
+    "access_status": "METADATA_DISCOVERED_ARCHIVE_NOT_ACQUIRED",
+    "license_status": "NOT_STATED_IN_SEARCH_METADATA",
+    "reuse_policy": "No audio, CSV data, R code or supplementary PDF are redistributed; no transformed measurements are committed until the archive contents and rights are verified."
   }
 }

@@ -13,7 +13,8 @@
     "measurements",
     "interpretation",
     "runtime_policy",
-    "license"
+    "license",
+    "supplementary_data"
   ],
   "properties": {
     "schema": {
@@ -287,6 +288,72 @@
         },
         "supplementary_data_redistribution": {
           "const": "NOT_REDISTRIBUTED"
+        }
+      }
+    },
+    "supplementary_data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "doi",
+        "url",
+        "date_available",
+        "files",
+        "description",
+        "access_status",
+        "license_status",
+        "reuse_policy"
+      ],
+      "properties": {
+        "source_id": {
+          "const": "kirby2018-onset-pitch-supplementary-dataset"
+        },
+        "doi": {
+          "const": "10.7488/ds/2418"
+        },
+        "url": {
+          "format": "uri"
+        },
+        "date_available": {
+          "const": "2018-08-17"
+        },
+        "files": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "size_mb",
+              "description"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "size_mb": {
+                "type": "number",
+                "minimum": 0
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "description": {
+          "type": "string"
+        },
+        "access_status": {
+          "const": "METADATA_DISCOVERED_ARCHIVE_NOT_ACQUIRED"
+        },
+        "license_status": {
+          "const": "NOT_STATED_IN_SEARCH_METADATA"
+        },
+        "reuse_policy": {
+          "type": "string"
         }
       }
     }
