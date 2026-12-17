@@ -69,13 +69,19 @@ class CrossCheckEngine:
             }
             return result
         try:
-            raw = self.verifier(text)
+            raw = self.verifier(result.get("normalized", text))
             if not isinstance(raw, dict):
                 raise ValueError("verifier must return typed candidate metadata")
             ipa = raw.get("ipa")
             provenance = raw.get("provenance")
             if not isinstance(ipa, str) or not ipa.strip() or not isinstance(provenance, dict) or not provenance:
                 raise ValueError("verifier candidate requires non-empty IPA and provenance")
+            kind = raw.get("kind", "PHONETIC_BROAD")
+            provider_status = str(raw.get("status", "PARTIAL")).upper()
+            if kind not in {"PHONEMIC", "PHONETIC_BROAD", "PHONETIC_NARROW"}:
+                raise ValueError("verifier kind must identify a supported IPA candidate type")
+            if provider_status not in {"COMPLETE", "PARTIAL"}:
+                raise ValueError("verifier status must be COMPLETE or PARTIAL")
             uncertainty = raw.get("uncertainty")
             if uncertainty is None:
                 uncertainty = ["not independently adjudicated"]
@@ -84,12 +90,12 @@ class CrossCheckEngine:
             ):
                 raise ValueError("verifier uncertainty must be a list of non-empty strings")
             candidate = {
-                "kind": raw.get("kind", "PHONETIC_BROAD"),
+                "kind": kind,
                 "notation": "IPA",
                 "ipa_raw": ipa,
                 "status": "PROVISIONAL",
                 "provider": self.verifier_id,
-                "profile": raw.get("profile", "UNVERIFIED"),
+                "profile": raw.get("profile", "UNVERIFIED"),\n                "provider_status": provider_status,
                 "profile_match": raw.get("profile_match", "UNVERIFIED"),
                 "uncertainty": list(uncertainty),
                 "provenance": provenance,
