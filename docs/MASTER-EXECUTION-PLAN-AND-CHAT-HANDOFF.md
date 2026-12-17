@@ -1087,3 +1087,26 @@ The paper's 2,664 segmented tokens are consistent with the 16-speaker analyzed s
 - Registered iAny Khmer Voice as a distinct open candidate: 5,629 clips, 79 anonymous per-device speaker IDs, 5.3 h, 16 kHz mono WAV, 611 MB, CC BY-SA 4.0. Dataset card exposes sentence, sentence_id, speaker, gender, age_band, region and duration_ms; short sentences are read aloud through an opt-in contribution page. The consent page requires parental/guardian permission for under-18 contributors.
 - This is potentially useful for a broader multi-speaker /r/ sample and exploratory vowel/coda coverage, but it has no IPA, phonetic, syllable, coda, F1/F2 or prosodic annotation. No controlled reading-versus-colloquial contrast is documented; region values may be missing and sentence coverage may be unbalanced. Candidate only until full metadata and audio are inspected and a balanced manually annotated subset is created.
 - Preserve anonymous per-device IDs; do not use optional credit names for speaker identification or attempt re-identification. Derived annotations must follow CC BY-SA 4.0 share-alike/attribution.
+
+
+## 2026-12-17 one-pass research continuation closeout
+
+### Branch and verification
+
+- Repository: ClippyFirst/Khmer-Ukrainian-Phonetic-System; existing PR #624; branch research/khmer-mam2024-coda-palatalization-evidence-2026-12-16-reconciled.
+- Evidence/test head before this closeout-only documentation append: 456568d5cbf9c91aca2aff281add51dbb3b830a8; base main was 39581fcf5c; comparison reported 135 commits ahead / 0 behind and mergeable. No merge or release was performed.
+- Hosted Quality checks run 50021768702: SUCCESS. Python test suite: 632 passed, 70 subtests passed. Web checks, Python/JavaScript structural parity, lexical fixture parity, consonant output parity, segmentation parity, deterministic-engine benchmark, browser-tokenizer benchmark and site build all completed successfully.
+- Hosted browser smoke run 50021768548: SUCCESS. Deterministic web checks, production build and Chromium visible-results check passed.
+- Manual source-registry verification: 85 records, unique IDs; new Kirby cluster-transition supplementary, DDD Cultural Khmer ASR and iAny Khmer Voice records present. JSON parsing and schema/metadata boundary assertions passed in the audit harness. Full project tests above are the authoritative hosted verification.
+
+### Research outcomes
+
+- Khmer /r/: verified Kirby (2014) production supplement DOI 10.7488/ds/319 file inventory and CC BY 4.0 End-user Licence; verified audio DOI 10.7488/ds/321 manifest, 16 speaker directories, asset types and CC BY 4.0. Registered separate Kirby cluster-transition supplement DOI 10.7488/ds/320 and its related audio DOI 10.7488/ds/2454; this is transitional-vocoid/speech-rate evidence, not direct /r/-deletion labeling.
+- Khmer vowel × coda: registered DDD Khmer ASR Cultural Dataset (727.94 h, 12 speakers, CC BY-SA 4.0) and iAny Khmer Voice (5,629 clips, 79 anonymous speakers, 5.3 h, CC BY-SA 4.0) as candidates only. Neither provides phonetic/coda gold or a balanced vowel × coda elicitation matrix.
+- All new datasets remain PARTIAL/CANDIDATE until their payloads are acquired, metadata and IDs inspected, and manually verified acoustic annotations produced. No missing cells were imputed; no IPA gold, runtime phonology, Ukrainian mapping or generated output was changed.
+
+### Exact acquisition blocker and next acceptance criteria
+
+- No archive or audio bytes were acquired in this session. The container cannot resolve datashare.ed.ac.uk (curl DNS failure); the web reader cannot consume DataShare binary bitstreams; the Firecrawl connector refused retrieval because its credits were exhausted. This is a tool/network limitation, not a source access restriction or a lack of project rights.
+- Next: obtain the listed DataShare files and candidate corpus metadata/audio in a network-enabled environment or through owner-provided files; verify checksums; inspect CSV schemas and R joins; enumerate WAV/TextGrid tiers and speaker/item/style/rate keys; reconcile Kirby 2014 counts (2,664/2,099) and cluster-study counts (3,640 vs 3,660 nominal); then derive only observed speaker × item × style/rate counts and manually annotate balanced vowel × coda samples. Preserve missingness and CC BY 4.0 / CC BY-SA 4.0 attribution/share-alike obligations.
+- Overall status remains PARTIAL research prototype, not release-ready. Existing PR #624 remains open; Burmese PRs #237 and #238 remain untouched and open; no branches were deleted, no PRs merged, no release published.
