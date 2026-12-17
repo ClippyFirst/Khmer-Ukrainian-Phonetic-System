@@ -198,7 +198,7 @@
     "year": 2015,
     "doi": "10.7488/ds/321",
     "url": "https://datashare.ed.ac.uk/items/fe218489-ad49-4986-b175-721cb9959500",
-    "scope": "DataShare metadata describes 24-bit/44.1 kHz audio of 16 Phnom Penh Khmer speakers recorded in July 2011, with WAV, segmented Praat TextGrids and Praat Pitch/Formant/PointProcess files. Archive items.zip is 461.93 MB (provider-listed MD5 8688e68e76e8269b8bbf5d19020a230b). Kirby (2014) §§3.1–3.2 reports 20 recruited native Phnom Penh participants (13 female, ages 21–60), a 41-item careful/read task in a carrier sentence (3 randomized repetitions), a separate 15-item colloquial repetition task (3 randomized repetitions), and four participants excluded from subsequent analysis for retaining /r/ in both conditions, leaving 16 analyzed participants. This plausibly explains DataShare's 16-speaker description, but archive folder membership remains unverified.",
+    "scope": "DataShare metadata describes 24-bit/44.1 kHz audio of 16 Phnom Penh Khmer speakers recorded in July 2011, with WAV, segmented Praat TextGrids and Praat Pitch/Formant/PointProcess files. Archive items.zip is 461.93 MB (provider-listed MD5 8688e68e76e8269b8bbf5d19020a230b). Kirby (2014) §§3.1–3.2 reports 20 recruited native Phnom Penh participants (13 female, ages 21–60), a 41-item careful/read task in a carrier sentence (3 randomized repetitions), a separate 15-item colloquial repetition task (3 randomized repetitions), and four participants excluded from subsequent analysis for retaining /r/ in both conditions, leaving 16 analyzed participants. This plausibly explains DataShare's 16-speaker description, but archive folder membership remains unverified. DataShare item page confirms items.zip (461.93 MB, MD5 8688e68e76e8269b8bbf5d19020a230b), CC BY 4.0, 16 subject directories named s1, s2... with WAV, segmented Praat TextGrids and Pitch/Formant/PointProcess files. Kirby (2014) reports 20 recruited participants and 16 analyzed after excluding four /r/-retainers; archive subject-to-analysis mapping remains unverified.",
     "status": "SUPPORTING_AUDIO_SOURCE_SAMPLE_FLOW_RECONCILED_PENDING_ARCHIVE_CHECK",
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
@@ -207,7 +207,11 @@
     "archive_file": "items.zip",
     "archive_size": "461.93 MB",
     "archive_md5": "8688e68e76e8269b8bbf5d19020a230b",
-    "contents": "WAV audio, segmented Praat TextGrids and Praat Pitch, Formant and PointProcess analysis files."
+    "contents": "WAV audio, segmented Praat TextGrids and Praat Pitch, Formant and PointProcess analysis files.",
+    "access_status": "PUBLIC_DATASET_METADATA_AND_CC_BY_4_0_VERIFIED; ARCHIVE_NOT_DOWNLOADED",
+    "files_downloaded": false,
+    "internal_folder_and_textgrid_schema_inspected": false,
+    "folder_mapping_to_analyzed_sample": "UNVERIFIED"
   },
   {
     "id": "kirby2015-supplementary",
