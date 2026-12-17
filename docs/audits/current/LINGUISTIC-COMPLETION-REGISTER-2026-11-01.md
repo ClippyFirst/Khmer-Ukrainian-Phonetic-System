@@ -1,3 +1,29 @@
+## Current language lock — 2026-12-17
+
+- Khmer package `CrossCheckEngine` now accepts only `language="km"` and `verifier_language="km"`; it rejects Burmese `my` even when both supplied language fields match.
+- Regression test `test_khmer_crosscheck_rejects_a_burmese_language_pair` verifies the boundary. On PR code head `d4e2b78ef73a2c7938ae5fd2d6f1622494ae3164`, Quality workflow [#50147713365 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50147713365): 618 Python tests +70 subtests. At this checkpoint, optional phonemizer [#50147713554], khPOS [#50147713385] and pinned Rust comparison [#50147713337] passed; browser smoke [#50147713351] and shared Khmer IPA benchmark [#50147713342] were still running.
+- This is a language-isolation engineering guard, not additional Khmer pronunciation evidence. Independent profile-matched IPA gold remains absent; candidate output remains provisional. PR #626 remains open; no merge or production deployment.
+
+## Historical diagnostic benchmark checkpoint — 2026-12-17
+
+- Final code SHA before this documentation-only update: 85e26e7d8113bced56ba9e78b6a15925727b6825.
+- Exact-head workflows all SUCCESS: Quality #50125609790 (617 tests +70 subtests); browser smoke #50125609735; shared Khmer IPA benchmark #50125609438; external khPOS #50125609371; pinned Rust comparison #50125609558; optional phonemizer diagnostic #50125609370.
+- The shared held-out benchmark is diagnostic, not accuracy: independent adjudicated gold count = 0. On 100 MekongPhon-held-out lexical items, MekongPhon exact source-attested match 64.0%, codepoint CER 12.54%, output coverage 100%; project rules 0.0% exact / CER 74.29% / 95% coverage; Khmer Phonemizer 18.0% / CER 25.71%; Epitran 0.0% / CER 114.73%.
+- On 1,509 IPA-Dict rows after deduplication and excluding 1,732 train-overlap plus 20 eval-overlap words, MekongPhon exact source-attested match 14.45%, CER 14.52%, coverage 100%; Khmer Phonemizer 5.37% / CER 33.40%; Epitran 0.0% / CER 114.50%; project rules 0.0% / CER 83.23% / 58.05% coverage. Source IPA-Dict is derived from aakanee.com, profile equivalence is not established, and its data terms are CC BY-NC-SA 4.0.
+- These results support using MekongPhon as a provisional second view, not as a phonetic arbiter: no independent gold, profile mismatch is unresolved, tone is not evaluated, and CER is notation-sensitive. The CLI is implemented; browser inference remains unchanged.
+
+## MEKONGPHON-CROSSCHECK-KM-CLI-001 — DONE_VERIFIED (engineering)
+
+- Added the executable `khmer-ua crosscheck TEXT` CLI route with lazy pinned model loading and optional `.[mekongphon]` dependencies.
+- Regression coverage verifies model invocation on explicit uncertainty, no invocation for tier-B proposals, and preservation of canonical IPA/Ukrainian output.
+- Quality checks #50125182262 passed on `95211b2d62038158ff7470983f90a5fe8837a8b8` (617 tests +70 subtests). Full browser/benchmark completion was still pending at checkpoint. Linguistic accuracy remains PARTIAL pending independent profile-matched Khmer IPA adjudication.
+
+## MEKONGPHON-CROSSCHECK-KM-001 — PARTIAL
+
+- Implemented confidence-gated primary-first verifier wrapper in `src/khmer_ua/crosscheck.py`; uses the existing pinned Khmer MekongPhon backend when configured.
+- Regression tests cover gating, language matching, failure isolation and non-promotion.
+- Engineering gate: DONE_VERIFIED — exact-head CI on `2d1207da7f8a47baf669bf7587560f42de315dda` passed (Quality #50100136035; browser #50100136142; IPA benchmark #50100136216; khPOS #50100136068; Rust comparison #50100136246). Linguistic validation: PARTIAL — independent profile-matched Khmer IPA adjudication has not evaluated model disagreements. Model output remains provisional.
+
 ## Browser-local model merge/deployment closeout — 2026-11-25
 
 PR #578 merged as 520a1592345ccabbf859bc88f024485631306f73. Exact-head main Quality [45624955916](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/45624955916), browser smoke [45624955945](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/45624955945), and Pages deploy/deployed-asset smoke [45624955965](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/45624955965) all SUCCESS. The public app now serves the local model manifest, INT8 encoder/decoder and WASM runtime. This verifies implementation and deployment, not pronunciation accuracy.
@@ -4105,3 +4131,6 @@ This is a status/provenance correction only. It does not resolve vowel-series ×
 | ID | Status | Evidence | Acceptance boundary |
 |---|---|---|---|
 | KHM-IPA-TARGET-BOUNDARY-001 | DONE_VERIFIED (engineering contract) | PR [#625](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/625); Quality [50060231717](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50060231717); browser smoke [50060231646](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50060231646). | All Python IPA-to-Ukrainian paths for lexical fixtures and register-series candidates now use the typed IPA adapter. Raw mapping is diagnostic only. This does not complete vowel × coda coverage or independently validate pronunciation accuracy. |
+
+
+| MEKONGPHON-CROSSCHECK-KM-LANGUAGE-LOCK-001 | DONE_VERIFIED (engineering) | PR #626; Quality #50147713365, 618 Python +70 subtests. | Khmer adapter accepts only km/km and rejects my/my; no phonological accuracy claim. |

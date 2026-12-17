@@ -6,6 +6,8 @@ import json
 
 from .parser import analyze as analyze_structure
 from .rule_engine import RuleBasedKhmerEngine
+from .crosscheck import CrossCheckEngine
+from .hybrid import make_mekongphon_backend
 
 
 def _canonical_ipa(result: dict) -> str | None:
@@ -45,7 +47,7 @@ def _display_ukrainian(result: dict) -> str:
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="khmer-ua")
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("analyze", "syllables", "ipa", "transliterate", "explain"):
+    for name in ("analyze", "syllables", "ipa", "transliterate", "explain", "crosscheck"):
         command = sub.add_parser(name)
         command.add_argument("text")
     for name in ("validate", "generate", "benchmark", "coverage"):
@@ -55,6 +57,15 @@ def main(argv: list[str] | None = None) -> None:
     if args.command == "syllables":
         structure = analyze_structure(args.text)
         print(json.dumps(structure.syllables, ensure_ascii=False, indent=2, default=str))
+        return
+
+    if args.command == "crosscheck":
+        engine = CrossCheckEngine(
+            RuleBasedKhmerEngine(), make_mekongphon_backend(),
+            language="km", verifier_language="km",
+        )
+        result = engine.analyze(args.text)
+        print(json.dumps(result, ensure_ascii=False, indent=2, default=str))
         return
 
     if args.command in {"analyze", "ipa", "transliterate", "explain"}:
