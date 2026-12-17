@@ -238,3 +238,35 @@ def test_coeng_onset_candidate_runtime_rule_is_registered_and_scoped():
     assert "onset-cluster IPA only" in rule["output"]
     assert "unresolved" in rule["output"]
     assert len(registry["entries"]) == 10
+
+
+def test_public_speech_corpus_registry_keeps_acquisition_and_phonetic_gold_separate():
+    sources = json.loads((ROOT / "data/khmer/sources.json").read_text(encoding="utf-8"))
+    ids = [row["id"] for row in sources]
+    assert len(ids) == len(set(ids))
+    indexed = {row["id"]: row for row in sources}
+    required = {
+        "iany-khmer-voice-2026",
+        "ddd-khmer-asr-cultural-v3-part2-2026",
+        "ddd-khmer-asr-cultural-v3-part3-2026",
+        "ddd-khmer-asr-cultural-v3-part5-2026",
+        "ddd-khmer-asr-cultural-v3-part6-2026",
+        "ddd-khmer-asr-cultural-v3-part7-2026",
+        "common-voice-28-khmer-2026",
+    }
+    assert required <= set(indexed)
+    for source_id in required:
+        row = indexed[source_id]
+        assert row["url"].startswith("https://")
+        assert row["status"] == "CANDIDATE_AUDIO_RESOURCE_NOT_PHONETIC_GOLD"
+        assert row["files_downloaded"] is False
+        assert row["phonetic_annotation_status"] == "NONE_REPORTED"
+        assert row["acceptance_criteria"]
+        assert row["limitations"]
+    iany = indexed["iany-khmer-voice-2026"]
+    assert iany["public_bucket_inventory"]["files"] == 5633
+    assert iany["public_bucket_inventory"]["metadata_file"] == "metadata.csv"
+    assert "RAW_AUDIO_AND_METADATA_BYTES_NOT_ACQUIRED" in iany["access_status"]
+    common_voice = indexed["common-voice-28-khmer-2026"]
+    assert common_voice["license"] == "CC0-1.0"
+    assert "re-hosting" in common_voice["limitations"]
