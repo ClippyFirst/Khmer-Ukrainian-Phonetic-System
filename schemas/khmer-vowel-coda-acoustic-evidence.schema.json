@@ -13,7 +13,8 @@
     "vowel_inventory",
     "coda_effect",
     "data_quality",
-    "runtime_policy"
+    "runtime_policy",
+    "related_kirby2014_wordlist"
   ],
   "properties": {
     "schema": {
@@ -333,6 +334,131 @@
         },
         "pronunciation_accuracy_claim": {
           "const": false
+        }
+      }
+    },
+    "related_kirby2014_wordlist": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "locator",
+        "source_notation",
+        "item_count",
+        "items",
+        "design",
+        "lexical_balance_note",
+        "colloquial_subset_identity",
+        "phonological_parse_status",
+        "acoustic_measurements_linked_to_items",
+        "coda_labels_assigned",
+        "acceptance_criteria"
+      ],
+      "properties": {
+        "source_id": {
+          "const": "kirby2014"
+        },
+        "locator": {
+          "type": "string"
+        },
+        "source_notation": {
+          "type": "string"
+        },
+        "item_count": {
+          "const": 41
+        },
+        "items": {
+          "type": "array",
+          "minItems": 41,
+          "maxItems": 41,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "item_id",
+              "raw_source_form",
+              "source_gloss",
+              "phonological_parse_status"
+            ],
+            "properties": {
+              "item_id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 41
+              },
+              "raw_source_form": {
+                "type": "string"
+              },
+              "source_gloss": {
+                "type": "string"
+              },
+              "phonological_parse_status": {
+                "const": "UNINTERPRETED"
+              }
+            }
+          }
+        },
+        "design": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "recruited_speakers",
+            "read_items",
+            "read_repetitions_per_item",
+            "colloquial_target_count",
+            "colloquial_repetitions_per_item",
+            "planned_items_per_speaker",
+            "planned_total_across_recruited_speakers",
+            "actual_recorded_token_count_reported",
+            "actual_recording_note"
+          ],
+          "properties": {
+            "recruited_speakers": {
+              "const": 20
+            },
+            "read_items": {
+              "const": 41
+            },
+            "read_repetitions_per_item": {
+              "const": 3
+            },
+            "colloquial_target_count": {
+              "const": 15
+            },
+            "colloquial_repetitions_per_item": {
+              "const": 3
+            },
+            "planned_items_per_speaker": {
+              "const": 168
+            },
+            "planned_total_across_recruited_speakers": {
+              "const": 3360
+            },
+            "actual_recorded_token_count_reported": {
+              "const": false
+            },
+            "actual_recording_note": {
+              "type": "string"
+            }
+          }
+        },
+        "lexical_balance_note": {
+          "type": "string"
+        },
+        "colloquial_subset_identity": {
+          "const": "NOT_EXPLICITLY_MAPPED_IN_APPENDIX"
+        },
+        "phonological_parse_status": {
+          "const": "UNINTERPRETED_SOURCE_ROMANIZATION"
+        },
+        "acoustic_measurements_linked_to_items": {
+          "const": false
+        },
+        "coda_labels_assigned": {
+          "const": false
+        },
+        "acceptance_criteria": {
+          "type": "string"
         }
       }
     }
