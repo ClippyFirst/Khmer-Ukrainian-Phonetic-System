@@ -577,3 +577,8 @@ The article's Appendix A provides a 41-item wordlist (printed p.48). The exact r
 ### Correction and additional methods detail — Kirby (2014)
 
 The paper does report actual segmentation totals: **2,664 tokens** were isolated and segmented; the subsequent discussion focuses on **2,099 tokens with obstruent onsets**, excluding /r/- and /sr/-initial pairs. Four consistent /r/-retaining speakers were excluded from subsequent analysis. The exact speaker denominator underlying the 2,664 total and 2,099 subset is not reconstructed from the published marginal tables. The method labels five intervals (onset, excrescent vocalism, trill/tap with manner/voicing sublabels, rime nucleus and coda) and measures the nuclear vowel at 11 equally spaced timepoints. This is a stronger acquisition target than the table marginals alone, but still requires the actual CSV/TextGrid archive to derive speaker × item × style rates and coda-conditioned measurements.
+
+
+### Token-count denominator clarification — Kirby (2014)
+
+The 2,664 segmented tokens follow the paper's exclusion of four consistent /r/-retaining participants from subsequent analysis. The analyzed sample is therefore 16 speakers; at 168 planned items each, the planned total is 2,688, making the 2,664 observed tokens 24 short. This matches the paper's explanation that some participants missed self-paced trials. The 2,099-token obstruent-onset subset excludes /r/- and /sr/-initial pairs. The 16 folders in DataShare match the analyzed speaker count, but exact subject-ID correspondence remains unverified until the archive is inspected.
