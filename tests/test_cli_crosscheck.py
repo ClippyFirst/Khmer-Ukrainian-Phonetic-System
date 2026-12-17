@@ -50,3 +50,13 @@ def test_crosscheck_cli_skips_model_for_tier_b_proposal(monkeypatch, capsys):
 
     assert calls == []
     assert result["crosscheck"]["status"] == "SKIPPED_CONFIDENT"
+
+def test_khmer_crosscheck_rejects_a_burmese_language_pair():
+    import pytest
+    from khmer_ua.crosscheck import CrossCheckEngine
+
+    with pytest.raises(ValueError, match="Khmer.*km"):
+        CrossCheckEngine(
+            FakeEngine({}), lambda _text: {},
+            language="my", verifier_language="my",
+        )
