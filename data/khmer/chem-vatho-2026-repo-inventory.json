@@ -1,0 +1,59 @@
+{
+  "schema": "chem-vatho-2026-repo-inventory/v1",
+  "status": "METADATA_ONLY_NOT_A_DATASET_RELEASE",
+  "source": {
+    "source_id": "chem-vatho-2026-khmer-acoustic-model-repo",
+    "repository_url": "https://github.com/chemvatho/Khmer-acoustic-model",
+    "readme_url": "https://github.com/chemvatho/Khmer-acoustic-model/blob/main/README.md",
+    "inventory_ref": "main",
+    "repository_code_license": "MIT",
+    "readme_dictionary_license_claim": "CC BY-SA 4.0",
+    "full_dictionary_license_independently_verified": false,
+    "corpus_recording_rights": "NOT_STATED"
+  },
+  "readme_claims": {
+    "audio_files": 149566,
+    "total_duration_hours": 137.01,
+    "average_utterance_seconds": 3.3,
+    "total_word_tokens": 1353799,
+    "unique_word_tokens": 17996,
+    "dictionary_entries": 29204,
+    "claim_status": "README_CLAIMS_NOT_VERIFIED_AS_AVAILABLE_ASSETS"
+  },
+  "actual_repository_inventory": {
+    "dictionary_files": [
+      "khmer_ipa_sample.dict"
+    ],
+    "sample_dictionary_entries": 6,
+    "full_dictionary_present": false,
+    "models_directory_files": [
+      "README.md"
+    ],
+    "pretrained_model_archive_present": false,
+    "example_wav_files": 2,
+    "example_textgrid_files": 3,
+    "manual_textgrid_files": 1,
+    "full_corpus_audio_present": false,
+    "inventory_note": "Only public GitHub repository contents were inspected; README-described 137-hour corpus and full dictionary were not present in the inspected tree."
+  },
+  "acoustic_evidence": {
+    "speaker_linked_token_measurements_present": false,
+    "token_level_f1_f2_duration_present": false,
+    "vowel_series_by_coda_matrix_present": false,
+    "speaker_item_style_rhotic_rates_present": false,
+    "source_audio_for_full_corpus_present": false
+  },
+  "known_alignment_limitations_from_readme": [
+    "vowel reductions and diphthongs",
+    "glottal stops (/ʔ/)",
+    "syllable coda alignments",
+    "fast speech segments"
+  ],
+  "reuse_boundary": "README states repository code is MIT and pronunciation dictionary CC BY-SA 4.0; only the six-entry sample dictionary is present. Do not assume the missing full dictionary or corpus audio is covered by these labels without their own files and rights metadata.",
+  "runtime_policy": {
+    "project_ipa_gold": false,
+    "coda_specific_rule": false,
+    "rhotic_rate_rule": false,
+    "ukrainian_mapping": false
+  }
+}
