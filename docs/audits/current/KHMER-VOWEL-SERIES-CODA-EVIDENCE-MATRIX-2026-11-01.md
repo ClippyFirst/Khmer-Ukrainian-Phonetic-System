@@ -541,3 +541,11 @@ The University of Cologne repository abstract describes laboratory recordings, a
 ### Kirby (2014): supplementary production data located
 
 Edinburgh DataShare DOI 10.7488/ds/319 confirms CC BY 4.0 and ten files, including anonymised production/perception CSV data and R analysis code. The named files include `dur.csv`, `f11.csv`, and `produc.R`, but their internal schemas have not yet been inspected. The published tables remain separate marginals: Table 2 is item × style and Table 3 is speaker × style. The requested speaker × item × style rates remain **NOT_EXTRACTED** until the production CSVs and script are acquired, parsed, and their computed marginals reconcile with the paper. No data rows have been fabricated or reconstructed from the marginal tables.
+
+
+### Exact-head verification — 2026-12-17
+
+- Final evidence/test head: `f4b01b5f802aad72d670837c1f4c211b67dfaf66`.
+- Quality run [50012665510 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50012665510): 618 tests passed + 70 subtests passed. The first attempt on the prior head exposed one stale assertion expecting the old Chem (2026) `rights_status` literal; this was fixed by preserving the existing thesis rights status and adding a separate recording-corpus-rights field.
+- Browser smoke [50012665731 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50012665731): 52 tests passed (one Pages-specific test skipped by its workflow condition).
+- No runtime pronunciation code, generated outputs, IPA gold, Ukrainian mapping or audio assets changed. The new Chem (2020) and Kirby (2014) records are evidence-only and explicitly bounded.
