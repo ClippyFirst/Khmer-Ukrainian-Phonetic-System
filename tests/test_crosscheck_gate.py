@@ -47,6 +47,15 @@ def test_comparable_candidates_report_exact_agreement_without_promotion():
     assert result["ipa"] == "kʰmae"
 
 
+def test_verifier_rejects_unsupported_candidate_kind():
+    primary = Engine({"ipa": None, "ipa_status": "NOT_ESTABLISHED"})
+    result = CrossCheckEngine(
+        primary, lambda text: {"ipa": "k", "kind": "MYANMAR_ROMANIZATION", "provenance": {"revision": "x"}},
+        language="km", verifier_language="km",
+    ).analyze("ខ្មែរ")
+    assert result["crosscheck"]["status"] == "VERIFIER_FAILED"
+
+
 def test_verifier_failure_does_not_erase_primary_result():
     primary = Engine({"ipa": None, "ipa_status": "NOT_ESTABLISHED"})
     result = CrossCheckEngine(
