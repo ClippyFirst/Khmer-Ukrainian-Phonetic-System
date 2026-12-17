@@ -1155,3 +1155,8 @@ Correction to the viewer-sample interpretation: the iAny README defines its anon
 ## Common Voice 28 Khmer — dataset-card coverage correction
 
 The official MDC dataset card was inspected beyond the initial listing. The release contains 744 MP3 clips / 0.99 h total, 16 reported speakers, but only 0.25 h and 192 clips are validated; 33 clips are invalidated and 519 remain in the 'other' unresolved bucket. The text corpus has 4,971 sentences, only 364 validated (4,588 pending, 19 rejected). Age is declared for 7/16 speakers, gender for none; accent metadata is sparse. TSV exposes hashed client_id, sentence_id, sentence, domain, votes and demographic/accent/variant fields. This is a small, partly unresolved candidate, not 0.99 h of verified phonetic material or a balanced coda corpus. Added exact coverage stats to sources.json and a regression test; no matrix cell promoted. Respect the Common Voice no-identification, no-voice-cloning and no-rehosting conditions.
+
+
+## Final verification after Common Voice 28 and iAny per-device corrections
+
+Latest tested code/data head: 67090deadf01dacbfdb691f2a6f7b78c5c2a8aa5. Quality run 50045541068: SUCCESS — 636 Python tests + 70 subtests, generated-shard validation, web checks, Python/JavaScript parity suites, benchmarks and site build passed. Browser smoke run 50045540917: SUCCESS — 52 Chromium tests. This supersedes the earlier 635-test count. The iAny sample is explicitly device × item, not verified human-speaker × item; Common Voice 28 remains a candidate with only 192 validated clips of 744 and no phonetic gold. PR #624 remains open/mergeable; branch 176 ahead / 0 behind at tested code head. No merge or release.
