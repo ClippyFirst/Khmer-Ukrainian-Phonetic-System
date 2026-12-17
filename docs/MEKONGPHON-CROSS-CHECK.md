@@ -1,4 +1,10 @@
-## Final Cross-check verification and diagnostic benchmark — 2026-12-17
+## Current language lock — 2026-12-17
+
+- Khmer package `CrossCheckEngine` now accepts only `language="km"` and `verifier_language="km"`; it rejects Burmese `my` even when both supplied language fields match.
+- Regression test `test_khmer_crosscheck_rejects_a_burmese_language_pair` verifies the boundary. On PR code head `d4e2b78ef73a2c7938ae5fd2d6f1622494ae3164`, Quality workflow [#50147713365 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50147713365): 618 Python tests +70 subtests. At this checkpoint, optional phonemizer [#50147713554], khPOS [#50147713385] and pinned Rust comparison [#50147713337] passed; browser smoke [#50147713351] and shared Khmer IPA benchmark [#50147713342] were still running.
+- This is a language-isolation engineering guard, not additional Khmer pronunciation evidence. Independent profile-matched IPA gold remains absent; candidate output remains provisional. PR #626 remains open; no merge or production deployment.
+
+## Historical diagnostic benchmark checkpoint — 2026-12-17
 
 - Final code SHA before this documentation-only update: 85e26e7d8113bced56ba9e78b6a15925727b6825.
 - Exact-head workflows all SUCCESS: Quality #50125609790 (617 tests +70 subtests); browser smoke #50125609735; shared Khmer IPA benchmark #50125609438; external khPOS #50125609371; pinned Rust comparison #50125609558; optional phonemizer diagnostic #50125609370.
@@ -36,4 +42,4 @@ result = engine.analyze("ខ្មែរ")
 
 MekongPhon output remains a provisional diagnostic candidate with provenance. It never replaces the canonical IPA or Ukrainian result. A confident primary result skips the model call. The existing browser-local MekongPhon action remains user-triggered and provisional.
 
-This is a Khmer-specific adapter to the pinned `byumatrixlab/khmer-ipa` checkpoint. It is not evidence of Burmese competence. Exact-head CI passed on `2d1207da7f8a47baf669bf7587560f42de315dda`: Quality #50100136035, browser #50100136142, IPA benchmark #50100136216, khPOS #50100136068 and Rust comparison #50100136246. These are engineering/segmentation checks, not independent phonetic adjudication. Independent adjudicated Khmer IPA gold remains absent; no accuracy claim or promotion is made.
+This is a Khmer-only adapter (`km`) to the pinned `byumatrixlab/khmer-ipa` checkpoint; Burmese `my` is rejected by this package. It is not evidence of Burmese competence. Exact-head CI passed on `2d1207da7f8a47baf669bf7587560f42de315dda`: Quality #50100136035, browser #50100136142, IPA benchmark #50100136216, khPOS #50100136068 and Rust comparison #50100136246. These are engineering/segmentation checks, not independent phonetic adjudication. Independent adjudicated Khmer IPA gold remains absent; no accuracy claim or promotion is made.
