@@ -1001,3 +1001,10 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - Chem (2020) was re-audited from full text: four retained Phnom Penh speakers, 61 lexical items, three planned formal-reading repetitions; F1/F2/duration, but only aggregate results and no published word list or speaker×item×coda measurement rows. Closed-syllable and coda effects are qualitative/aggregate only. Status remains PARTIAL.
 - Chem (2026) thesis is a high-value open-access lead for /r/ lenition/loss, vowel reduction and style/prosodic conditioning across laboratory, spontaneous and broadcast corpora. Only repository abstract/metadata were inspected; 46 MB full text and corpus rights/assets remain unverified. Do not infer measurements from the abstract.
 - Kirby (2014) supplement DOI 10.7488/ds/319: DataShare confirms CC BY 4.0 and 10 files including `dur.csv`, `f11.csv`, `produc.R`. Published Table 2 and Table 3 are separate marginals; joint speaker×item×style rates remain NOT_EXTRACTED pending file acquisition and schema inspection.
+
+
+### 2026-12-17 — exact-head verification closeout
+- Khmer PR #624 branch head tested: `f4b01b5f802aad72d670837c1f4c211b67dfaf66` (49 commits ahead of main, 0 behind at verification).
+- Quality [50012665510 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50012665510): 618 tests + 70 subtests passed. An earlier attempt failed only because an existing test expected the previous Chem (2026) rights-status literal; corrected without removing the established thesis-rights gate.
+- Browser [50012665731 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50012665731): 52 passed, one Pages-specific case skipped by workflow condition.
+- Remaining blockers: Kirby 2014 production CSV acquisition/schema inspection for joint speaker×item×style rates; Chem 2020 missing lexical list/token rows and coda-specific acoustic estimates; Chem 2026 46 MB full text/corpus rights and token tables not inspected. No runtime changes or data redistribution.
