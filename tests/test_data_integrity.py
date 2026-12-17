@@ -272,15 +272,15 @@ def test_public_speech_corpus_registry_keeps_acquisition_and_phonetic_gold_separ
     assert "re-hosting" in common_voice["limitations"]
 
 
-def test_iany_viewer_evidence_supports_only_a_bounded_speaker_item_read_sample():
+def test_iany_viewer_evidence_supports_only_a_bounded_device_item_read_sample():
     sources = json.loads((ROOT / "data/khmer/sources.json").read_text(encoding="utf-8"))
     source = next(row for row in sources if row["id"] == "iany-khmer-voice-2026")
     sample = source["public_viewer_sample_observations"]
     assert sample["pages"] == [0, 1, 2, 56]
     assert {"PP", "Phnom Penh", "Phnom penh", "Takeo", None} <= set(sample["observed_region_values"])
-    assert {"coverage-03", "greet-03", "daily-05"} <= set(sample["observed_sentence_id_reuse_across_speakers"])
-    assert sample["observed_anonymous_speaker_ids_minimum"] >= 6
-    assert "speaker × item" in sample["interpretation"]
+    assert {"coverage-03", "greet-03", "daily-05"} <= set(sample["observed_sentence_id_reuse_across_device_ids"])
+    assert sample["observed_anonymous_device_ids_minimum"] >= 6
+    assert "device × item" in sample["interpretation"]
     assert "controlled colloquial-style contrast" in source["limitations"]
     assert source["phonetic_annotation_status"] == "NONE_REPORTED"
     assert source["files_downloaded"] is False
@@ -298,8 +298,8 @@ def test_iany_viewer_r_candidate_preview_is_orthographic_only_and_sharealike_att
         assert row["audio_file_resolved"] == "false"
         assert int(row["orthographic_ra_char_count"]) == row["sentence"].count("រ")
     for sentence_id in {row["sentence_id"] for row in rows}:
-        speakers = {row["source_speaker_id"] for row in rows if row["sentence_id"] == sentence_id}
-        assert len(speakers) == 2, sentence_id  # per-device IDs, not verified person identities
+        device_ids = {row["source_speaker_id"] for row in rows if row["sentence_id"] == sentence_id}
+        assert len(device_ids) == 2, sentence_id  # per-device IDs, not verified person identities
     # Keep absent region values distinguishable from strings such as "PP".
     assert any(row["region_raw"] == "" for row in rows)
     assert any(row["region_raw"] == "PP" for row in rows)
