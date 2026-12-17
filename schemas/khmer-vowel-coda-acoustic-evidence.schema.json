@@ -410,7 +410,9 @@
             "planned_items_per_speaker",
             "planned_total_across_recruited_speakers",
             "actual_recorded_token_count_reported",
-            "actual_recording_note"
+            "actual_recording_note",
+            "actual_tokens_segmented",
+            "obstruent_onset_subset_tokens"
           ],
           "properties": {
             "recruited_speakers": {
@@ -435,10 +437,16 @@
               "const": 3360
             },
             "actual_recorded_token_count_reported": {
-              "const": false
+              "const": true
             },
             "actual_recording_note": {
               "type": "string"
+            },
+            "actual_tokens_segmented": {
+              "const": 2664
+            },
+            "obstruent_onset_subset_tokens": {
+              "const": 2099
             }
           }
         },
