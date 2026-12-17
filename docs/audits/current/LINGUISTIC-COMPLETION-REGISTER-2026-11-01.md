@@ -4257,3 +4257,8 @@ Eight viewer rows were extracted under CC BY-SA 4.0 into data/khmer/iany_viewer_
 ## iAny source-ID semantics correction
 
 The iAny README describes its anonymous speaker value as a per-device ID. The viewer extract is therefore four sentence IDs repeated across two device IDs each, not confirmed distinct speakers. CSV key renamed source_speaker_id; speaker-level rates remain blocked until one-to-one device-to-person semantics are verified. Privacy/no-reidentification restriction retained; regression test updated.
+
+
+## Common Voice 28 Khmer candidate coverage limits
+
+Expanded source record with official counts: 744 clips / 0.99 h, 16 reported speakers, only 192 validated clips / 0.25 h; 33 invalidated and 519 unresolved. Of 4,971 sentences, 364 validated, 4,588 pending and 19 rejected. Demographics sparse (age 7/16; gender 0/16). No phonetic or vowel/coda labels. Added regression test. This is a small candidate annotation source, not a gold corpus or balanced vowel × coda evidence.
