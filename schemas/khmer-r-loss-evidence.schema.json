@@ -542,7 +542,9 @@
             "obstruent_onset_subset_tokens",
             "segment_labels_reported",
             "nuclear_vowel_measurement_timepoints",
-            "token_count_scope_note"
+            "token_count_scope_note",
+            "planned_total_for_analyzed_sample",
+            "missing_trials_vs_reported_total"
           ],
           "properties": {
             "recruited_speakers": {
@@ -591,6 +593,12 @@
             "token_count_scope_note": {
               "type": "string",
               "minLength": 1
+            },
+            "planned_total_for_analyzed_sample": {
+              "const": 2688
+            },
+            "missing_trials_vs_reported_total": {
+              "const": 24
             }
           }
         },
