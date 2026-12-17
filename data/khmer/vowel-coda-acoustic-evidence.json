@@ -364,6 +364,32 @@
     "phonological_parse_status": "UNINTERPRETED_SOURCE_ROMANIZATION",
     "acoustic_measurements_linked_to_items": false,
     "coda_labels_assigned": false,
-    "acceptance_criteria": "Recover the original Khmer spellings and the paper's transcription key; map each item to onset/medial/rime/coda and syllable position; inspect the 15 colloquial target mapping in the audio/TextGrid archive; then link speaker×item×style token measurements and F1/F2/duration without treating the romanized source forms as IPA."
+    "acceptance_criteria": "Recover the original Khmer spellings and the paper's transcription key; map each item to onset/medial/rime/coda and syllable position; inspect the 15 colloquial target mapping in the audio/TextGrid archive; then link speaker×item×style token measurements and F1/F2/duration without treating the romanized source forms as IPA.",
+    "supplementary_data": {
+      "doi": "10.7488/ds/319",
+      "handle": "https://hdl.handle.net/10283/878",
+      "item_url": "https://datashare.ed.ac.uk/items/9a9fa51d-ce4f-4685-9e39-af3fd0a436d3/full",
+      "rights": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "license_status": "VERIFIED_FROM_LINKED_END_USER_LICENSE_AND_ITEM_METADATA",
+      "full_manifest_file_count": 10,
+      "production_files": [
+        {
+          "name": "dur.csv",
+          "size": "277.05 KB"
+        },
+        {
+          "name": "f11.csv",
+          "size": "8.43 MB"
+        },
+        {
+          "name": "produc.R",
+          "size": "40.09 KB"
+        }
+      ],
+      "data_description": "The item record describes anonymised production/perception CSV data and R analysis code.",
+      "binary_acquisition_status": "NOT_ACQUIRED",
+      "file_schema_inspection_status": "NOT_INSPECTED"
+    }
   }
 }
