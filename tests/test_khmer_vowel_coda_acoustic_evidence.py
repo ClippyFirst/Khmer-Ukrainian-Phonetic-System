@@ -90,7 +90,7 @@ def test_kirby2014_segmented_token_counts_preserve_analysis_scope():
     design = load_evidence()["related_kirby2014_wordlist"]["design"]
     assert design["actual_tokens_segmented"] == 2664
     assert design["obstruent_onset_subset_tokens"] == 2099
-    assert "excluding /r/- and /sr/-initial pairs" in design["actual_recording_note"]
+    assert "subset excludes /r/- and /sr/-initial pairs" in design["actual_recording_note"]
     assert "speaker denominator" in design["actual_recording_note"]
 
 
