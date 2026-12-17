@@ -1388,13 +1388,6 @@
         "Takeo",
         null
       ],
-      "observed_sentence_id_reuse_across_speakers": [
-        "coverage-03",
-        "greet-03",
-        "daily-05",
-        "health-01",
-        "places-03"
-      ],
       "row_fields_visible": [
         "sentence",
         "speaker",
@@ -1405,7 +1398,14 @@
         "duration_ms"
       ],
       "interpretation": "Sampled viewer pages demonstrate repeated prompted sentence IDs across anonymous per-device IDs and show region metadata in inconsistent surface forms as well as null values. This establishes a plausible device × item join key for a manually annotated read-speech subset; it supports speaker × item analysis only if one-to-one mapping from per-device ID to person is independently verified. It does not establish full-corpus coverage or pronunciation labels.",
-      "observed_anonymous_device_ids_minimum": 6
+      "observed_anonymous_device_ids_minimum": 6,
+      "observed_sentence_id_reuse_across_device_ids": [
+        "coverage-03",
+        "greet-03",
+        "daily-05",
+        "health-01",
+        "places-03"
+      ]
     },
     "sample_extract_path": "data/khmer/iany_viewer_r_candidate_preview.csv",
     "sample_extract_license": "CC BY-SA 4.0; attribution and share-alike documented in data/khmer/README-iany-viewer-sample.md",
