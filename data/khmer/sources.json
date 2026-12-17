@@ -1250,5 +1250,16 @@
       "zip_status": "NOT_ACQUIRED",
       "dataset_license": "NOT_ESTABLISHED"
     }
+  },
+  {
+    "id": "chem-vatho-2026-khmer-acoustic-model-repo",
+    "citation": "Chem, Vatho et al. (2026). Khmer Acoustic Model for Montreal Forced Aligner (MFA). GitHub repository.",
+    "year": 2026,
+    "type": "research_software_repository",
+    "url": "https://github.com/chemvatho/Khmer-acoustic-model",
+    "license": "Repository code: MIT. README states pronunciation dictionary CC BY-SA 4.0, but the full dictionary file is absent from the inspected repository; corpus recording rights are not stated.",
+    "scope": "README claims a 137.01-hour corpus, 149,566 audio files, 1,353,799 word tokens, 17,996 unique word tokens and 29,204 dictionary entries. Actual public repository inventory contains only a six-entry sample dictionary, two sample WAVs, three TextGrids (one manual), and a models directory with README only; no full corpus, full dictionary or model archive was present in the inspected tree.",
+    "status": "METADATA_ONLY_NOT_A_DATASET_RELEASE",
+    "notes": "This is an associated repository, not the dissertation's raw corpus release. The README itself lists reduced accuracy for vowel reductions/diphthongs, glottal stops, syllable coda alignments and fast speech. Do not use README-level aggregate claims as acquired lexical or acoustic evidence."
   }
 ]
