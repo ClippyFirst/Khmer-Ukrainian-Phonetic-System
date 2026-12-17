@@ -1,0 +1,9 @@
+sentence_id,speaker_id,gender,age_band,region_raw,duration_ms,viewer_page,sentence,orthographic_ra_char_count,phonetic_annotation_status,audio_file_resolved
+"coverage-03","s-c55ee1da","male","adult","","4011","0","ព្រះអាទិត្យរះនៅទិសខាងកើតរាល់ព្រឹក","4","UNANNOTATED_ORTHOGRAPHIC_CANDIDATE","false"
+"coverage-03","s-a6cd7dca","female","adult","Phnom Penh","4217","1","ព្រះអាទិត្យរះនៅទិសខាងកើតរាល់ព្រឹក","4","UNANNOTATED_ORTHOGRAPHIC_CANDIDATE","false"
+"school-09","s-74a486db","male","adult","","3132","1","ថ្ងៃនេះយើងរៀនអំពីរុក្ខជាតិនិងសត្វ","2","UNANNOTATED_ORTHOGRAPHIC_CANDIDATE","false"
+"school-09","s-daf4f662","male","adult","Takeo","3173","56","ថ្ងៃនេះយើងរៀនអំពីរុក្ខជាតិនិងសត្វ","2","UNANNOTATED_ORTHOGRAPHIC_CANDIDATE","false"
+"coverage-01","s-c55ee1da","male","adult","","3736","0","ខ្ញុំចង់រៀនភាសាខ្មែរឲ្យបានល្អ","2","UNANNOTATED_ORTHOGRAPHIC_CANDIDATE","false"
+"coverage-01","s-f3da3c00","female","adult","PP","4024","1","ខ្ញុំចង់រៀនភាសាខ្មែរឲ្យបានល្អ","2","UNANNOTATED_ORTHOGRAPHIC_CANDIDATE","false"
+"news-03","s-c55ee1da","male","adult","","4994","0","អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ","2","UNANNOTATED_ORTHOGRAPHIC_CANDIDATE","false"
+"news-03","s-a6cd7dca","female","adult","Phnom Penh","6197","1","អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ","2","UNANNOTATED_ORTHOGRAPHIC_CANDIDATE","false"
