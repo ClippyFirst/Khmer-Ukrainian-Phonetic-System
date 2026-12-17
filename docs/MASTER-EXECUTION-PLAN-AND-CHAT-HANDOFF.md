@@ -1044,3 +1044,12 @@ The paper explicitly reports 2,664 isolated/segmented tokens and a 2,099-token o
 
 ### 2026-12-17 — Kirby denominator reconciliation
 The paper's 2,664 segmented tokens are consistent with the 16-speaker analyzed sample after four /r/-retaining speakers were excluded: 16 × 168 planned = 2,688, so 24 trials were missed. The paper reports 2,099 obstruent-onset tokens after excluding /r/- and /sr/-initial pairs. The DataShare archive also lists 16 speakers; this count matches, but the subject-ID mapping has not been inspected. This replaces the earlier ambiguity about whether the 2,664 total preceded the four-speaker exclusion.
+
+
+### 2026-12-17 — final Khmer evidence closeout
+- Exact tested code/data head: `69263d427b180506aac5e66594c49bef6107394c`.
+- Quality [50016786596 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50016786596): 628 tests + 70 subtests passed.
+- Browser [50016786607 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50016786607): 52 passed.
+- The tests validate: Chem (2020) four-speaker/61-item aggregate-only evidence; Kirby (2014) Appendix A 41-item raw romanization; 2,664 segmented tokens and 2,099 obstruent-onset subset; 16 analyzed speakers and 24 missed trials from a 2,688 planned sample; 10 supplementary DataShare files and CC BY 4.0; linked 16-speaker audio archive metadata; Chem (2026) README-vs-actual repository inventory.
+- Remaining research blockers: download and inspect the Kirby CSV/R and WAV/TextGrid archives; verify speaker IDs, item/style keys and token denominators; extract coda-conditioned vowel measures only for source-attested items; obtain the full Chem (2026) thesis/corpus and recording rights. No runtime or generated pronunciation changes.
+- A documentation-only closeout commit follows this tested code/data head; no code/data changed after the tested head.
