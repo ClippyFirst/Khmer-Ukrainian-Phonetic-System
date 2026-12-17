@@ -3615,3 +3615,10 @@ The neural teacher independently produced the same four source-token sequences f
 
 
 **Identifier correction (2026-12-17):** arXiv:2406.10118 / DOI 10.48550/arXiv.2406.10118 identifies the SEACrowd paper linked by the dataset card, not the Digital Divide Data dataset itself. The source registry now stores it as related-paper metadata; no dataset DOI is claimed.
+
+
+## 2026-12-17 — iAny Khmer Voice corpus screening
+
+- Registered iAny Khmer Voice as a candidate source: 5,629 clips, 79 anonymous per-device speakers, 5.3 h, 16 kHz mono WAV, 611 MB, CC BY-SA 4.0. Metadata fields include sentence, sentence_id, speaker, gender, age_band, region and duration_ms. The iAny contribution page documents opt-in public release and parental/guardian permission for under-18 contributors.
+- Candidate for manual multi-speaker /r/ and vowel/coda sampling only. No IPA, segment, syllable, coda, formant, tone/phonation or prosodic labels; no controlled reading/colloquial contrast; region may be null and sentence coverage may be unbalanced. Full audio and metadata not acquired.
+- Preserve anonymous per-device IDs; do not identify speakers from optional credit names. Derived annotations must retain CC BY-SA 4.0 attribution/share-alike.
