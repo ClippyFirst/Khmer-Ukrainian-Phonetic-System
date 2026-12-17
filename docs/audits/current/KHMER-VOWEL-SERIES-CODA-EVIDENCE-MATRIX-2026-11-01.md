@@ -610,3 +610,6 @@ The Hugging Face README for Digital-Divide-Data/khmer-speech-dataset (arXiv:2406
 **Evidence status:** CANDIDATE_AUDIO_RESOURCE_NOT_PHONETIC_GOLD. The data are read recordings of topic-generated sentences; no IPA, phoneme, syllable, vowel/coda or F1/F2 annotation is supplied. This is not a balanced vowel × coda elicitation set, and the README does not establish each speaker's phonological variety beyond origin-city metadata. The full audio/Parquet data and full metadata have not been acquired. The separately registered Mozilla Data Collective DDD v3 Part 1 item (134.6 h, 8 speakers) is not assumed to be the same release/version until lineage is verified.
 
 **Acceptance gate:** inspect the full metadata and license notices; verify speaker/region fields; obtain a traceable audio/transcript sample; compute orthographic coda coverage by speaker/topic; then manually annotate a balanced sample for vowel/coda context and acoustic measures. Orthographic coda counts alone do not fill the acoustic matrix. Derived annotations must respect CC BY-SA 4.0 attribution/share-alike terms.
+
+
+**Identifier correction (2026-12-17):** arXiv:2406.10118 / DOI 10.48550/arXiv.2406.10118 identifies the SEACrowd paper linked by the dataset card, not the Digital Divide Data dataset itself. The source registry now stores it as related-paper metadata; no dataset DOI is claimed.
