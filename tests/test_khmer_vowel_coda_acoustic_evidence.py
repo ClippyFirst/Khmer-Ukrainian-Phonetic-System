@@ -118,7 +118,9 @@ def test_kirby2014_supplement_manifest_and_license_are_verified_without_claiming
 def test_ddd_cultural_khmer_corpus_is_registered_as_candidate_not_phonetic_gold():
     sources = json.loads((ROOT / "data" / "khmer" / "sources.json").read_text(encoding="utf-8"))
     row = next(x for x in sources if x["id"] == "ddd-khmer-cultural-asr-dataset-2024")
-    assert row["doi"] == "10.48550/arXiv.2406.10118"
+    assert row["related_paper_url"] == "https://arxiv.org/abs/2406.10118"
+    assert "not to this dataset" in row["provenance"]
+    assert "doi" not in row
     assert row["license"].endswith("CC BY-SA 4.0)")
     assert "12 Cambodia-based native speakers" in row["scope"]
     assert "speaker_id" in row["scope"] and "sentence_id" in row["scope"]
