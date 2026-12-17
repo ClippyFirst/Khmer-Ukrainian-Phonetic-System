@@ -537,7 +537,12 @@
             "read_style",
             "colloquial_style",
             "excluded_speakers",
-            "exclusion_reason"
+            "exclusion_reason",
+            "recorded_tokens_segmented",
+            "obstruent_onset_subset_tokens",
+            "segment_labels_reported",
+            "nuclear_vowel_measurement_timepoints",
+            "token_count_scope_note"
           ],
           "properties": {
             "recruited_speakers": {
@@ -566,6 +571,26 @@
             },
             "exclusion_reason": {
               "type": "string"
+            },
+            "recorded_tokens_segmented": {
+              "const": 2664
+            },
+            "obstruent_onset_subset_tokens": {
+              "const": 2099
+            },
+            "segment_labels_reported": {
+              "type": "array",
+              "minItems": 5,
+              "items": {
+                "type": "string"
+              }
+            },
+            "nuclear_vowel_measurement_timepoints": {
+              "const": 11
+            },
+            "token_count_scope_note": {
+              "type": "string",
+              "minLength": 1
             }
           }
         },
