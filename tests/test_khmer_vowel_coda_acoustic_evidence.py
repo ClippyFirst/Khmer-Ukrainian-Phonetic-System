@@ -91,7 +91,7 @@ def test_kirby2014_segmented_token_counts_preserve_analysis_scope():
     assert design["actual_tokens_segmented"] == 2664
     assert design["obstruent_onset_subset_tokens"] == 2099
     assert "subset excludes /r/- and /sr/-initial pairs" in design["actual_recording_note"]
-    assert "speaker denominator" in design["actual_recording_note"]
+    assert "Exact participant IDs and archive-folder mapping remain unverified" in design["actual_recording_note"]
 
 
 def test_kirby2014_2664_tokens_match_16_speaker_planned_design_with_24_missed_trials():
