@@ -90,5 +90,276 @@
     "project_ipa_gold": false,
     "ukrainian_mapping": false,
     "pronunciation_accuracy_claim": false
+  },
+  "related_kirby2014_wordlist": {
+    "source_id": "kirby2014",
+    "locator": "Appendix A: Wordlist, printed p.48",
+    "source_notation": "Romanized forms exactly as printed in Kirby (2014) Appendix A; not converted to Khmer orthography or IPA.",
+    "item_count": 41,
+    "items": [
+      {
+        "item_id": 1,
+        "raw_source_form": "pap",
+        "source_gloss": "crack (of whip)",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 2,
+        "raw_source_form": "phap",
+        "source_gloss": "bolt of cloth",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 3,
+        "raw_source_form": "prap",
+        "source_gloss": "to inform",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 4,
+        "raw_source_form": "piej",
+        "source_gloss": "extinct",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 5,
+        "raw_source_form": "phiej",
+        "source_gloss": "to spread out",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 6,
+        "raw_source_form": "priej",
+        "source_gloss": "spirit",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 7,
+        "raw_source_form": "pu@j",
+        "source_gloss": "to swoop",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 8,
+        "raw_source_form": "phu@j",
+        "source_gloss": "blanket",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 9,
+        "raw_source_form": "pru@j",
+        "source_gloss": "sad",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 10,
+        "raw_source_form": "tap",
+        "source_gloss": "hurridly",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 11,
+        "raw_source_form": "thap",
+        "source_gloss": "wallpaper",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 12,
+        "raw_source_form": "trap",
+        "source_gloss": "to imitate",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 13,
+        "raw_source_form": "tae",
+        "source_gloss": "only, just",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 14,
+        "raw_source_form": "thae",
+        "source_gloss": "to take care of",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 15,
+        "raw_source_form": "trae",
+        "source_gloss": "trumpet",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 16,
+        "raw_source_form": "ta:",
+        "source_gloss": "grandfather",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 17,
+        "raw_source_form": "tha:",
+        "source_gloss": "to say, tell",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 18,
+        "raw_source_form": "tra:",
+        "source_gloss": "seal, stamp",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 19,
+        "raw_source_form": "ca:p",
+        "source_gloss": "sparrow",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 20,
+        "raw_source_form": "cha:p",
+        "source_gloss": "to set on fire",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 21,
+        "raw_source_form": "cra:p",
+        "source_gloss": "to shudder",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 22,
+        "raw_source_form": "ceh",
+        "source_gloss": "to know",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 23,
+        "raw_source_form": "cheh",
+        "source_gloss": "burning",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 24,
+        "raw_source_form": "creh",
+        "source_gloss": "rust",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 25,
+        "raw_source_form": "cieN",
+        "source_gloss": "more than",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 26,
+        "raw_source_form": "chieN",
+        "source_gloss": "learning",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 27,
+        "raw_source_form": "crieN",
+        "source_gloss": "to sing",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 28,
+        "raw_source_form": "ku:",
+        "source_gloss": "pair",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 29,
+        "raw_source_form": "khu:",
+        "source_gloss": "old",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 30,
+        "raw_source_form": "kru:",
+        "source_gloss": "teacher",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 31,
+        "raw_source_form": "kA:",
+        "source_gloss": "neck",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 32,
+        "raw_source_form": "khA:",
+        "source_gloss": "kind of soup",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 33,
+        "raw_source_form": "krA:",
+        "source_gloss": "poor",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 34,
+        "raw_source_form": "hien",
+        "source_gloss": "to dare",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 35,
+        "raw_source_form": "rien",
+        "source_gloss": "to learn",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 36,
+        "raw_source_form": "h1N",
+        "source_gloss": "altar",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 37,
+        "raw_source_form": "r1N",
+        "source_gloss": "hard, solid",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 38,
+        "raw_source_form": "sok",
+        "source_gloss": "health",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 39,
+        "raw_source_form": "srok",
+        "source_gloss": "district",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 40,
+        "raw_source_form": "sa:",
+        "source_gloss": "to gather",
+        "phonological_parse_status": "UNINTERPRETED"
+      },
+      {
+        "item_id": 41,
+        "raw_source_form": "sra:",
+        "source_gloss": "alcohol",
+        "phonological_parse_status": "UNINTERPRETED"
+      }
+    ],
+    "design": {
+      "recruited_speakers": 20,
+      "read_items": 41,
+      "read_repetitions_per_item": 3,
+      "colloquial_target_count": 15,
+      "colloquial_repetitions_per_item": 3,
+      "planned_items_per_speaker": 168,
+      "planned_total_across_recruited_speakers": 3360,
+      "actual_recorded_token_count_reported": false,
+      "actual_recording_note": "The paper says the realized total was slightly smaller than planned for some participants because of missed self-paced trials; four participants who consistently retained /r/ in both conditions were excluded from subsequent analysis."
+    },
+    "lexical_balance_note": "The authors state that the list was constrained by the desire to include minimal triplets and gaps in the Khmer lexicon; it was not perfectly balanced for segmental content or syllable shape.",
+    "colloquial_subset_identity": "NOT_EXPLICITLY_MAPPED_IN_APPENDIX",
+    "phonological_parse_status": "UNINTERPRETED_SOURCE_ROMANIZATION",
+    "acoustic_measurements_linked_to_items": false,
+    "coda_labels_assigned": false,
+    "acceptance_criteria": "Recover the original Khmer spellings and the paper's transcription key; map each item to onset/medial/rime/coda and syllable position; inspect the 15 colloquial target mapping in the audio/TextGrid archive; then link speaker×item×style token measurements and F1/F2/duration without treating the romanized source forms as IPA."
   }
 }
