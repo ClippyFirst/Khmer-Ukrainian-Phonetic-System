@@ -323,7 +323,7 @@ def _analyze_unit(unit: str) -> dict[str, Any]:
                 "fallback_trace": preview["syllables"] if preview else [],
             }
         ipa = raw_ipa.strip().strip("/")
-        ukrainian, unsupported = map_ipa_string(ipa)
+        ukrainian, unsupported = _map_ipa(ipa)
         lexical_mapping_agrees = ukrainian is not None and ukrainian == fixture.get("ua")
         return {
             "source": unit, "ipa": ipa, "ukrainian": ukrainian,
@@ -369,7 +369,7 @@ def _analyze_unit(unit: str) -> dict[str, Any]:
             if onset and register in {"first", "second"}:
                 vowel = "ɑː" if register == "first" else "ɔː"
                 ipa = onset + vowel
-                ukrainian, unsupported = map_ipa_string(ipa)
+                ukrainian, unsupported = _map_ipa(ipa)
                 consonant_evidence = next(
                     (item.get("evidence", []) for item in CONSONANTS if item.get("char") == syllable.get("base_consonant")),
                     [],
