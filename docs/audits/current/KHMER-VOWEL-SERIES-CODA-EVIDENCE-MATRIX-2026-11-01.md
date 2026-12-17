@@ -554,3 +554,11 @@ Edinburgh DataShare DOI 10.7488/ds/319 confirms CC BY 4.0 and ten files, includi
 ### Chem et al. (2026) associated GitHub repository: README claims vs. actual files
 
 Audited `chemvatho/Khmer-acoustic-model` directly. Its README claims a 137.01-hour corpus (149,566 audio files), 1,353,799 word tokens, 17,996 unique words and 29,204 IPA dictionary entries. The inspected public repository tree does **not** contain those full assets: `dictionary/` contains only `khmer_ipa_sample.dict` (six entries); `models/` contains only a README; `examples/` contains two sample WAVs and three TextGrids (one manually annotated); no full corpus audio or full dictionary file is present. The README states that the dictionary is CC BY-SA 4.0, while repository code is MIT, but the absent full dictionary and corpus recordings have no independently inspectable file-level rights in this tree. The README itself lists weak alignment areas exactly relevant here: vowel reductions/diphthongs, glottal stops, syllable coda alignment and fast speech. This repository is therefore registered as metadata-only, not as a downloadable lexical/acoustic corpus. No IPA gold, coda counts or /r/ rates are derived from its six sample entries.
+
+
+### Exact-head verification — 2026-12-17 repository inventory update
+
+- Evidence/test head: `ec8e4d254acd9e5ac79d9c7090febea97fd978f4` (59 commits ahead of main, 0 behind at verification).
+- Quality [50014446817 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50014446817): 620 tests + 70 subtests passed.
+- Browser smoke [50014446627 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50014446627): 52 passed.
+- The new Chem et al. (2026) repository-inventory schema/test passed. It explicitly separates README corpus/dictionary claims from the six-entry sample dictionary, two sample WAVs and three TextGrids actually present in the inspected GitHub tree. No runtime or generated pronunciation data changed.
