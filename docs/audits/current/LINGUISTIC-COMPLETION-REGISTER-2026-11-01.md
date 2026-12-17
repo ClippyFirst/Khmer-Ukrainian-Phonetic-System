@@ -4227,3 +4227,6 @@ No raw measurements, supplementary files, IPA gold or runtime pronunciation rule
 
 
 | KHM-DDD-CULTURAL-ASR-2024 | PARTIAL / CANDIDATE | Hugging Face README reports 727.94 h, 12 speakers (5F/7M), 61 topics, 1,749 subtopics, 16 kHz sample audio, speaker_id/sentence_id/transcript/audio/duration fields and CC BY-SA 4.0. No IPA or phonetic/coda annotation. Not balanced vowel × coda elicitation; not yet acquired. | Inspect full metadata and provenance/version relation to MDC DDD v3 Part 1; obtain auditable sample; quantify speaker/topic orthographic contexts; manually annotate balanced vowel × coda tokens and acoustic measures; preserve share-alike terms. |
+
+
+**Identifier correction (2026-12-17):** arXiv:2406.10118 / DOI 10.48550/arXiv.2406.10118 identifies the SEACrowd paper linked by the dataset card, not the Digital Divide Data dataset itself. The source registry now stores it as related-paper metadata; no dataset DOI is claimed.
