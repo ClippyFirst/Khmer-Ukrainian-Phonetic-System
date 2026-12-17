@@ -976,3 +976,12 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - Browser smoke [49998773155 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49998773155): deterministic web checks, production build and visible Chromium checks.
 - This verifies the metadata-only supplementary dataset record and explicit archive/license gates. It does not verify the ZIP contents, Khmer-specific CSV columns, raw measurements or rights to reuse the dataset.
 - PR #624 remains open and unmerged. No raw data or audio was redistributed; no runtime code or pronunciation output changed.
+
+
+## Continuation — Kirby (2018) supplementary PDF inspected — 2026-12-17
+
+- **New verified access:** the public DataShare bitstream for `cf0_jphon_supplement.pdf` is text-accessible at https://datashare.ed.ac.uk/server/api/core/bitstreams/9544ed07-9b6f-4454-859b-a9a5cd1ae555/content. It is a 29-page supplementary PDF. The official DataShare item metadata lists this file (1.54 MB) and the separate `cf0_jphon_data.zip` (7.73 MB).
+- **PDF findings:** Khmer Figure 1 contains VOT histograms for 14 speaker IDs, split by isolation/carrier and /d, t, tʰ/; Tables 1–3 in the CF0 section cover five onsets × two vowel sets × two contexts × 0/50/100 ms; Figures 4–6 show H1*-H2* voice-quality trajectories in dB, including speaker-specific plots for 14 speakers in both contexts.
+- **Evidence caution:** the extracted captions for the CF0-section tables label the statistic “h1h2c (in semitones)”, which conflicts with the section heading CF0 and the distinct H1*-H2* section in dB. The table numbers are therefore not normalized or copied into the evidence register until the rendered PDF and ZIP CSV can be checked. H1*-H2* is not F0.
+- **Still blocked:** the 7.73 MB ZIP bytes and manifest, Khmer-specific CSV names/columns, raw row-level measurements and dataset-specific license. Local network acquisition failed with DNS resolution error; the connected browser extraction service reported insufficient credits. The manuscript's CC BY-NC-ND notice is not treated as a dataset license.
+- **Acceptance criterion:** acquire the ZIP, inspect its manifest and R scripts, identify Khmer-specific tables/columns, resolve the CF0 table label against the original source, verify dataset rights, then extract reproducible statistics with exact source-row/column locators. No runtime, IPA gold or Ukrainian rule changes are authorized by the PDF inspection alone.

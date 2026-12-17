@@ -1185,9 +1185,21 @@
     "doi": "10.7488/ds/2418",
     "url": "https://doi.org/10.7488/ds/2418",
     "date_available": "2018-08-17",
-    "scope": "Edinburgh DataShare describes a 7.73 MB ZIP containing CSV data files and R code to reproduce the paper's analyses, plus a 1.54 MB supplementary PDF with plots and post-hoc comparisons. The item is supplementary to the multi-language Khmer/Central Thai/Northern Vietnamese study; the archive's internal file layout and Khmer-specific fields have not yet been inspected.",
-    "status": "SUPPLEMENTARY_DATASET_DISCOVERED_NOT_INSPECTED",
+    "scope": "Edinburgh DataShare describes a 7.73 MB ZIP containing CSV data files and R code to reproduce the paper's analyses, plus a 1.54 MB supplementary PDF with plots and post-hoc comparisons. The item is supplementary to the multi-language Khmer/Central Thai/Northern Vietnamese study; the archive's internal file layout and Khmer-specific fields have not yet been inspected. The separately linked 1.54 MB supplementary PDF was inspected through its public DataShare bitstream: it contains Khmer-specific 14-speaker VOT histograms (PDF p.1), CF0-section tables organized by onset × two vowel sets × context × three timepoints (PDF pp.4–6; extracted statistic label remains ambiguous), and H1*-H2* speaker trajectories for 14 speakers in isolation and carrier contexts (PDF pp.13–15). The 7.73 MB ZIP and its CSV/R internal layout remain uninspected.",
+    "status": "SUPPLEMENTARY_PDF_INSPECTED_ZIP_UNINSPECTED",
     "license_status": "NOT_STATED_IN_SEARCH_METADATA",
-    "license_review_notes": "The DataShare search-index metadata surfaced the file inventory and description but no dataset-specific reuse license. The separate article manuscript's CC BY-NC-ND notice must not be assumed to license the dataset. No archive files are copied or redistributed."
+    "license_review_notes": "The DataShare search-index metadata surfaced the file inventory and description but no dataset-specific reuse license. The separate article manuscript's CC BY-NC-ND notice must not be assumed to license the dataset. No archive files are copied or redistributed. The public supplementary PDF bitstream was inspected, but public accessibility does not establish a reuse license. The dataset-level license remains unknown; the manuscript's CC BY-NC-ND license is not transferred to the dataset. No PDF, CSV, R code, audio or plots are redistributed.",
+    "pdf_inspection": {
+      "file": "cf0_jphon_supplement.pdf",
+      "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/9544ed07-9b6f-4454-859b-a9a5cd1ae555/content",
+      "pages": 29,
+      "inspected_sections": [
+        "Khmer VOT histograms, Figure 1, p.1",
+        "CF0 section tables, Tables 1–3, pp.4–6",
+        "Khmer H1*-H2* trajectories, Figures 4–6, pp.13–15"
+      ],
+      "zip_status": "NOT_ACQUIRED",
+      "dataset_license": "NOT_ESTABLISHED"
+    }
   }
 ]

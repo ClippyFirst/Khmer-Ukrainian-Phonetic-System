@@ -146,5 +146,81 @@
     "access_status": "METADATA_DISCOVERED_ARCHIVE_NOT_ACQUIRED",
     "license_status": "NOT_STATED_IN_SEARCH_METADATA",
     "reuse_policy": "No audio, CSV data, R code or supplementary PDF are redistributed; no transformed measurements are committed until the archive contents and rights are verified."
+  },
+  "supplementary_pdf_inspection": {
+    "access_status": "PUBLIC_PDF_TEXT_INSPECTED",
+    "file_name": "cf0_jphon_supplement.pdf",
+    "source_url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/9544ed07-9b6f-4454-859b-a9a5cd1ae555/content",
+    "pdf_pages": 29,
+    "khmer_speaker_ids": [
+      "KF1",
+      "KF2",
+      "KF3",
+      "KF4",
+      "KF5",
+      "KM1",
+      "KM2",
+      "KM3",
+      "KM4",
+      "KM5",
+      "KM6",
+      "KM7",
+      "KM8",
+      "KM9"
+    ],
+    "vot_histograms": {
+      "locators": "PDF p.1, Figure 1",
+      "speaker_count": 14,
+      "onset_categories": [
+        "/d/",
+        "/t/",
+        "/tʰ/"
+      ],
+      "contexts": [
+        "isolation",
+        "carrier"
+      ]
+    },
+    "cf0_section_tables": {
+      "section_heading": "2. CF0",
+      "locators": "PDF pp.4–6, Tables 1–3",
+      "onset_categories": [
+        "/d/",
+        "/l/",
+        "/n/",
+        "/t/",
+        "/tʰ/"
+      ],
+      "vowel_sets": [
+        "/ɑː/",
+        "/ɔː/"
+      ],
+      "contexts": [
+        "isolation",
+        "carrier"
+      ],
+      "timepoints_ms": [
+        0,
+        50,
+        100
+      ],
+      "extracted_caption_label": "h1h2c (in semitones)",
+      "numeric_values_committed": false,
+      "reason": "The PDF text extraction labels the tables as h1h2c in semitones while the enclosing section is headed CF0. Since H1*-H2* is separately reported in dB in section 3, the statistic label must be checked against the rendered source PDF and CSV before numeric table values are normalized or committed."
+    },
+    "h1_h2_trajectories": {
+      "measure": "H1*-H2*",
+      "units": "dB",
+      "locators": "PDF pp.13–15, Figures 4–6",
+      "speaker_count": 14,
+      "contexts": [
+        "isolation",
+        "carrier"
+      ],
+      "averaging": "Figure 4 is averaged over speaker and repetition by vowel/orthographic register and context; Figures 5–6 are speaker-specific, averaged over repetition and vowel/orthographic register.",
+      "confidence_interval": "95%"
+    },
+    "extraction_limit": "The PDF supplies plots, speaker identifiers and model-summary tables, not the underlying CSV row/column data. It does not by itself verify Khmer-specific ZIP contents or provide row-level F0 values.",
+    "license_status": "DATASET_LICENSE_NOT_ESTABLISHED"
   }
 }

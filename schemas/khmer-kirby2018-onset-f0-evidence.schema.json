@@ -14,7 +14,8 @@
     "interpretation",
     "runtime_policy",
     "license",
-    "supplementary_data"
+    "supplementary_data",
+    "supplementary_pdf_inspection"
   ],
   "properties": {
     "schema": {
@@ -354,6 +355,180 @@
         },
         "reuse_policy": {
           "type": "string"
+        }
+      }
+    },
+    "supplementary_pdf_inspection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "access_status",
+        "file_name",
+        "source_url",
+        "pdf_pages",
+        "khmer_speaker_ids",
+        "vot_histograms",
+        "cf0_section_tables",
+        "h1_h2_trajectories",
+        "extraction_limit",
+        "license_status"
+      ],
+      "properties": {
+        "access_status": {
+          "const": "PUBLIC_PDF_TEXT_INSPECTED"
+        },
+        "file_name": {
+          "const": "cf0_jphon_supplement.pdf"
+        },
+        "source_url": {
+          "format": "uri"
+        },
+        "pdf_pages": {
+          "const": 29
+        },
+        "khmer_speaker_ids": {
+          "type": "array",
+          "minItems": 14,
+          "maxItems": 14,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "vot_histograms": {
+          "type": "object",
+          "required": [
+            "locators",
+            "speaker_count",
+            "onset_categories",
+            "contexts"
+          ],
+          "properties": {
+            "locators": {
+              "type": "string"
+            },
+            "speaker_count": {
+              "const": 14
+            },
+            "onset_categories": {
+              "const": [
+                "/d/",
+                "/t/",
+                "/tʰ/"
+              ]
+            },
+            "contexts": {
+              "const": [
+                "isolation",
+                "carrier"
+              ]
+            }
+          }
+        },
+        "cf0_section_tables": {
+          "type": "object",
+          "required": [
+            "section_heading",
+            "locators",
+            "onset_categories",
+            "vowel_sets",
+            "contexts",
+            "timepoints_ms",
+            "extracted_caption_label",
+            "numeric_values_committed",
+            "reason"
+          ],
+          "properties": {
+            "section_heading": {
+              "const": "2. CF0"
+            },
+            "locators": {
+              "type": "string"
+            },
+            "onset_categories": {
+              "const": [
+                "/d/",
+                "/l/",
+                "/n/",
+                "/t/",
+                "/tʰ/"
+              ]
+            },
+            "vowel_sets": {
+              "const": [
+                "/ɑː/",
+                "/ɔː/"
+              ]
+            },
+            "contexts": {
+              "const": [
+                "isolation",
+                "carrier"
+              ]
+            },
+            "timepoints_ms": {
+              "const": [
+                0,
+                50,
+                100
+              ]
+            },
+            "extracted_caption_label": {
+              "type": "string"
+            },
+            "numeric_values_committed": {
+              "const": false
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 40
+            }
+          }
+        },
+        "h1_h2_trajectories": {
+          "type": "object",
+          "required": [
+            "measure",
+            "units",
+            "locators",
+            "speaker_count",
+            "contexts",
+            "averaging",
+            "confidence_interval"
+          ],
+          "properties": {
+            "measure": {
+              "const": "H1*-H2*"
+            },
+            "units": {
+              "const": "dB"
+            },
+            "locators": {
+              "type": "string"
+            },
+            "speaker_count": {
+              "const": 14
+            },
+            "contexts": {
+              "const": [
+                "isolation",
+                "carrier"
+              ]
+            },
+            "averaging": {
+              "type": "string"
+            },
+            "confidence_interval": {
+              "const": "95%"
+            }
+          }
+        },
+        "extraction_limit": {
+          "type": "string",
+          "minLength": 40
+        },
+        "license_status": {
+          "const": "DATASET_LICENSE_NOT_ESTABLISHED"
         }
       }
     }

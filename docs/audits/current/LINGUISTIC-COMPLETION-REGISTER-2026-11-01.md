@@ -4178,3 +4178,14 @@ No raw data, speaker-level values, IPA gold or runtime rule is added by this dis
 - Browser smoke [49998773155 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49998773155): deterministic web checks, production build and visible Chromium checks.
 - This verifies the metadata-only supplementary dataset record and explicit archive/license gates. It does not verify the ZIP contents, Khmer-specific CSV columns, raw measurements or rights to reuse the dataset.
 - PR #624 remains open and unmerged. No raw data or audio was redistributed; no runtime code or pronunciation output changed.
+
+
+## 2026-12-17 — Kirby (2018) supplementary PDF inspection
+
+| Workstream | Status | Evidence / acceptance criterion |
+|---|---|---|
+| KHM-KIRBY18-SUPPLEMENT-PDF-001 | DONE_VERIFIED after exact-head CI | Public 29-page DataShare PDF text inspected. It exposes 14-speaker Khmer VOT histograms, CF0-section table dimensions by onset × vowel × context × timepoint, and speaker-specific H1*-H2* plots in both contexts. |
+| KHM-KIRBY18-SUPPLEMENT-PDF-NUMERIC-001 | PARTIAL / EVIDENCE-LIMITED | Table captions extracted as “h1h2c (in semitones)” under a CF0 heading; do not normalize or commit numeric values until rendered-source and CSV confirmation. |
+| KHM-KIRBY18-SUPPLEMENT-ZIP-001 | BLOCKED / EVIDENCE-LIMITED | Acceptance requires ZIP bytes and manifest, Khmer-specific CSV/R layout, verified dataset rights, and source-row/column provenance for any extracted measurements. |
+
+No raw measurements, supplementary files, IPA gold or runtime pronunciation rules are added by this inspection.

@@ -507,3 +507,15 @@ The article's supplementary-data reference resolves to Edinburgh DataShare DOI 1
 - Browser smoke [49998773155 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49998773155): deterministic web checks, production build and visible Chromium checks.
 - This verifies the metadata-only supplementary dataset record and explicit archive/license gates. It does not verify the ZIP contents, Khmer-specific CSV columns, raw measurements or rights to reuse the dataset.
 - PR #624 remains open and unmerged. No raw data or audio was redistributed; no runtime code or pronunciation output changed.
+
+
+## Kirby (2018) supplementary PDF — inspected evidence boundary — 2026-12-17
+
+The DataShare supplementary PDF is now independently inspectable through its public bitstream URL: [cf0_jphon_supplement.pdf](https://datashare.ed.ac.uk/server/api/core/bitstreams/9544ed07-9b6f-4454-859b-a9a5cd1ae555/content). It is a 29-page PDF. This is a real advance beyond the previously indexed file metadata, but it does not mean the companion ZIP has been acquired.
+
+- **VOT:** Figure 1 (PDF p.1) shows individual VOT histograms for 14 Khmer speakers (KF1–KF5, KM1–KM9), separating isolation and carrier contexts for /d, t, tʰ/.
+- **CF0 section:** Tables 1–3 (PDF pp.4–6) are organized by five onset categories (/d, l, n, t, tʰ/), two vowel/orthographic-register sets (/ɑː/, /ɔː/), two contexts (isolation/carrier), and three timepoints (0, 50, 100 ms). The extracted table captions say “h1h2c (in semitones)” despite the enclosing section heading “2. CF0”. Because H1*-H2* is separately reported in dB in section 3, this label mismatch is not silently normalized: numeric table values are withheld pending visual inspection of the source tables and confirmation against the ZIP CSV.
+- **Voice quality:** Figures 4–6 (PDF pp.13–15) show H1*-H2* (dB), with speaker-specific trajectories for all 14 Khmer speakers in isolation and carrier contexts; 95% confidence intervals are shown. These are voice-quality trajectories, not F0.
+- **Limits:** the PDF contains plots and model-summary tables, not underlying CSV row/column data. The 7.73 MB ZIP and its Khmer-specific file/column layout remain uninspected. Dataset-specific reuse rights remain unestablished; the manuscript's CC BY-NC-ND license is not assumed to apply to the separate dataset.
+
+Structured record: `data/khmer/kirby2018-onset-f0-evidence.json`. No raw data, plots, IPA gold, Ukrainian mapping or runtime rule is added.
