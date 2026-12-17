@@ -3644,3 +3644,8 @@ Hugging Face viewer pages p=0, 1, 2 and 56 expose row-level speaker, sentence_id
 ## 2026-12-17 iAny annotation queue artifact
 
 Added data/khmer/iany_viewer_r_candidate_preview.csv: eight viewer-observed metadata rows, four repeated sentence IDs × two anonymous speakers, selected for orthographic រ. Preserves raw region and missing values, row duration and viewer page. No audio filename or phonetic /r/ realization is asserted. Companion README records CC BY-SA 4.0 attribution/share-alike and no-reidentification terms; regression test checks all boundaries. This gives a bounded read-speech annotation queue for speaker × item analysis only.
+
+
+## iAny device-ID interpretation correction
+
+The iAny README describes the anonymous speaker field as a random per-device ID. The eight-row extract therefore supports device × item repetition only; it does not prove two distinct human speakers per prompt or establish speaker-level rates. Renamed the extract key to source_speaker_id and revised source metadata, README and regression tests. Promote to speaker × item only after one-to-one ID semantics are verified; never attempt re-identification.
