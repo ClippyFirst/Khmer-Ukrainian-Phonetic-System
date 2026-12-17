@@ -293,6 +293,10 @@ def test_iany_viewer_r_candidate_preview_is_orthographic_only_and_sharealike_att
         rows = list(csv.DictReader(handle))
     assert len(rows) == 8
     assert len({row["sentence_id"] for row in rows}) == 4
+    sources = json.loads((ROOT / "data/khmer/sources.json").read_text(encoding="utf-8"))
+    iany = next(row for row in sources if row["id"] == "iany-khmer-voice-2026")
+    assert "two anonymous per-device IDs each" in iany["sample_extract_scope"]
+    assert "two anonymous speakers each" not in iany["sample_extract_scope"]
     for row in rows:
         assert row["phonetic_annotation_status"] == "UNANNOTATED_ORTHOGRAPHIC_CANDIDATE"
         assert row["audio_file_resolved"] == "false"
