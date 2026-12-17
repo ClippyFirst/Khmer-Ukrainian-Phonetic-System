@@ -1040,3 +1040,7 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 
 ### 2026-12-17 — Kirby (2014) token-count correction
 The paper explicitly reports 2,664 isolated/segmented tokens and a 2,099-token obstruent-onset analysis subset (excluding /r/- and /sr/-initial pairs); four consistent /r/-retaining speakers were excluded from later analysis. It also describes five segmentation labels and 11 equally spaced nuclear-vowel measurement points. The previous wording that the actual token count was unreported is superseded: the count is reported, but the speaker denominator and archive-to-analysis mapping remain unverified. This makes the CC BY 4.0 DataShare CSV/TextGrid archives the concrete next acquisition target.
+
+
+### 2026-12-17 — Kirby denominator reconciliation
+The paper's 2,664 segmented tokens are consistent with the 16-speaker analyzed sample after four /r/-retaining speakers were excluded: 16 × 168 planned = 2,688, so 24 trials were missed. The paper reports 2,099 obstruent-onset tokens after excluding /r/- and /sr/-initial pairs. The DataShare archive also lists 16 speakers; this count matches, but the subject-ID mapping has not been inspected. This replaces the earlier ambiguity about whether the 2,664 total preceded the four-speaker exclusion.
