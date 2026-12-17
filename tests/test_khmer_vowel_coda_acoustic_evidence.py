@@ -1,0 +1,43 @@
+import json
+from pathlib import Path
+
+from jsonschema import Draft202012Validator, FormatChecker, validate
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "khmer" / "vowel-coda-acoustic-evidence.json"
+SCHEMA = ROOT / "schemas" / "khmer-vowel-coda-acoustic-evidence.schema.json"
+SOURCES = ROOT / "data" / "khmer" / "sources.json"
+
+
+def load_evidence():
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(schema)
+    validate(data, schema, format_checker=FormatChecker())
+    return data
+
+
+def test_chem2020_acoustic_scope_is_exact_and_source_linked():
+    data = load_evidence()
+    source_ids = {row["id"] for row in json.loads(SOURCES.read_text(encoding="utf-8"))}
+    assert data["source"]["source_id"] == "chem2020"
+    assert "chem2020" in source_ids
+    assert data["design"]["initial_screening_speakers"] == 21
+    assert data["design"]["acoustic_speakers"] == 4
+    assert data["design"]["lexical_items"] == 61
+    assert data["design"]["planned_target_productions"] == 732
+    assert data["design"]["actual_analyzed_token_count_reported"] is False
+    assert set(data["measurements"]["measures"]) == {"F1", "F2", "vowel duration"}
+
+
+def test_chem2020_does_not_claim_item_level_or_coda_specific_measurements():
+    data = load_evidence()
+    assert data["coda_effect"]["general_effect_reported"] is True
+    assert set(data["coda_effect"]["specific_coda_contexts"]) == {"/h/", "/k/", "/ʔ/"}
+    assert data["coda_effect"]["per_coda_effect_estimates_published"] is False
+    assert data["coda_effect"]["word_to_vowel_coda_mapping_published"] is False
+    assert data["coda_effect"]["speaker_item_formant_rows_published"] is False
+    assert data["coda_effect"]["speaker_item_duration_rows_published"] is False
+    assert data["data_quality"]["substitution_for_missing_data_reported"] is True
+    assert data["runtime_policy"]["coda_specific_vowel_rule"] is False
+    assert data["runtime_policy"]["project_ipa_gold"] is False
