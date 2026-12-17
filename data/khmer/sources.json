@@ -1409,7 +1409,7 @@
     },
     "sample_extract_path": "data/khmer/iany_viewer_r_candidate_preview.csv",
     "sample_extract_license": "CC BY-SA 4.0; attribution and share-alike documented in data/khmer/README-iany-viewer-sample.md",
-    "sample_extract_scope": "Eight viewer rows from pages 0, 1 and 56: four repeated sentence_id prompts × two anonymous speakers each, selected because the displayed Khmer sentence contains orthographic រ. The extract records row-level metadata and character counts only; no audio filenames resolved, no phonetic labels, no IPA, no coda analysis. This is a search/annotation queue, not a phonetic dataset or representative sample."
+    "sample_extract_scope": "Eight viewer rows from pages 0, 1 and 56: four repeated sentence_id prompts × two anonymous per-device IDs each, selected because the displayed Khmer sentence contains orthographic រ. The extract records row-level metadata and character counts only; no audio filenames resolved, no phonetic labels, no IPA, no coda analysis. This is a search/annotation queue, not a phonetic dataset or representative sample."
   },
   {
     "id": "ddd-khmer-asr-cultural-v3-part2-2026",
