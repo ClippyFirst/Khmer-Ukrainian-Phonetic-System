@@ -4266,3 +4266,12 @@ Expanded source record with official counts: 744 clips / 0.99 h, 16 reported spe
 ## 2026-12-17 continuation: expanded iAny device × item candidate extract
 
 The earlier eight-row extract has been expanded to 32 rows covering 13 repeated `sentence_id` prompts across at least two anonymous per-device IDs each, based on viewer pages 0, 1 and 56. The CSV, companion README, source-registry scope and regression tests now agree on this bounded sample. It remains orthographic candidate metadata only: no audio filenames, person-level identity, /r/ realization, IPA, coda labels or colloquial style are available. Historical eight-row entries above describe the earlier snapshot and are superseded by this latest extract. Khmer /r/ remains PARTIAL.
+
+
+## 2026-12-17 — Existing-evidence extraction continuation
+
+| Task ID | Status | Evidence / completion | Remaining acceptance |
+|---|---|---|---|
+| KHMER-KIRBY2014-APPENDIX-TABLE2-CROSSWALK-001 | PARTIAL | 10 Table 2 item marginals linked to Appendix A IDs by normalized gloss; exact source strings preserved; tests added | Exact PR-head CI confirmation; this is not the full 41-item or 15-target inventory, and no speaker × item × style table exists |
+| KHMER-CHEM2020-AGGREGATE-DURATION-DERIVATION-001 | PARTIAL | Four category-level duration means and two derived duration contrasts documented and regression-checked | No token-level or coda-specific estimates; no full vowel × coda matrix |
+| KHMER-KIRBY2014-JOINT-RATES-001 | BLOCKED | Published Table 2 and Table 3 are separate marginals; DataShare archive schema/bytes remain unavailable in current working access | Verify CSV natural-token grain and stable speaker/item/style keys; derive joint numerators/denominators and reconcile against published marginals |
