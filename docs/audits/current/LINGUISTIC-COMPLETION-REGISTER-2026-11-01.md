@@ -1,3 +1,9 @@
+## MEKONGPHON-CROSSCHECK-KM-CLI-001 — DONE_VERIFIED (engineering)
+
+- Added the executable `khmer-ua crosscheck TEXT` CLI route with lazy pinned model loading and optional `.[mekongphon]` dependencies.
+- Regression coverage verifies model invocation on explicit uncertainty, no invocation for tier-B proposals, and preservation of canonical IPA/Ukrainian output.
+- Quality checks #50125182262 passed on `95211b2d62038158ff7470983f90a5fe8837a8b8` (617 tests +70 subtests). Full browser/benchmark completion was still pending at checkpoint. Linguistic accuracy remains PARTIAL pending independent profile-matched Khmer IPA adjudication.
+
 ## MEKONGPHON-CROSSCHECK-KM-001 — PARTIAL
 
 - Implemented confidence-gated primary-first verifier wrapper in `src/khmer_ua/crosscheck.py`; uses the existing pinned Khmer MekongPhon backend when configured.
