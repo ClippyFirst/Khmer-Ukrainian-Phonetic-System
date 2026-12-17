@@ -1343,5 +1343,26 @@
     "acceptance_criteria": "Inspect the dataset configuration and full metadata; verify exact speaker IDs, origin cities, age/gender fields, sample counts and license notices; obtain an auditable sample of audio/transcript rows; quantify orthographic coda contexts by speaker and topic; manually annotate a balanced subset for segment boundaries and vowel/coda context; do not treat orthographic coda counts as acoustic evidence.",
     "related_paper": "Lovenia et al. (2024), SEACrowd: A Multilingual Multimodal Data Hub and Benchmark Suite for Southeast Asian Languages",
     "related_paper_url": "https://arxiv.org/abs/2406.10118"
+  },
+  {
+    "id": "iany-khmer-voice-2026",
+    "type": "community_speech_corpus",
+    "title": "iAny Khmer Voice",
+    "author": "E-KHMER Technology Co., Ltd. and community contributors",
+    "year": 2026,
+    "url": "https://huggingface.co/datasets/sengtha/iany-khmer-voice",
+    "scope": "Public community-contributed Khmer read-speech dataset: 5,629 clips, 79 anonymous per-device speaker IDs, 5.3 hours, 16 kHz mono WAV, one train split. Dataset card fields: audio, sentence, speaker, sentence_id, gender, age_band, region and duration_ms. Short sentences are read aloud through iAny's Contribute your voice page. The dataset card reports 611 MB total and CC BY-SA 4.0.",
+    "status": "CANDIDATE_AUDIO_RESOURCE_NOT_PHONETIC_GOLD",
+    "license": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provenance": "Hugging Face dataset card/README and iAny voice contribution page. The contribution page asks contributors to opt in to public release; for contributors under 18 it requires parent/guardian permission. Speaker IDs are random anonymous per-device IDs. A contributor may optionally add a credit name; do not use names for speaker identification or attempt re-identification.",
+    "limitations": "No IPA, phoneme, syllable, coda, F1/F2, VOT, tone, phonation or prosodic-boundary annotations are supplied. No controlled reading-versus-colloquial style contrast is documented. The presence of region metadata does not imply it is populated for all rows; sample viewer rows show null region values. Sentence coverage may be unbalanced across speakers. This corpus is a candidate for manually annotated multi-speaker /r/ and vowel/coda samples, not a balanced phonological matrix or gold transcription set. Preserve CC BY-SA 4.0 attribution/share-alike obligations.",
+    "access_status": "PUBLIC_DATASET_CARD_AND_OPT_IN_CONTRIBUTION_FLOW_VERIFIED; AUDIO_AND_FULL_METADATA_NOT_ACQUIRED",
+    "files_downloaded": false,
+    "metadata_schema_status": "DATASET_CARD_SCHEMA_AND_SAMPLE_ROWS_ONLY",
+    "phonetic_annotation_status": "NONE_REPORTED",
+    "coda_coverage_status": "NOT_ESTABLISHED",
+    "style_coverage_status": "NO_CONTROLLED_STYLE_CONTRAST_REPORTED",
+    "acceptance_criteria": "Acquire or stream the public metadata and audio; verify exact speaker and sentence counts, row completeness for age/gender/region, sentence_id reuse and per-speaker coverage; stratify by speaker and region without re-identifying contributors; manually annotate a balanced subset for /r/ realization and vowel/coda contexts; preserve missingness and consent/license provenance; do not infer style contrasts or full coda coverage from the dataset card."
   }
 ]
