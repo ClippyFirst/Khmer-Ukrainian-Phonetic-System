@@ -109,7 +109,7 @@ def test_kirby_paper_token_counts_and_segmentation_scope_are_recorded():
     assert design["obstruent_onset_subset_tokens"] == 2099
     assert design["nuclear_vowel_measurement_timepoints"] == 11
     assert {"onset", "excrescent vocalism", "rime nucleus", "coda"} <= set(design["segment_labels_reported"])
-    assert "four consistent /r/-retaining speakers" in design["token_count_scope_note"]
+    assert "four consistent /r/-retaining participants" in design["token_count_scope_note"]
 
 
 def test_kirby_analyzed_sample_count_matches_archive_speaker_count_as_a_planned_total_only():
