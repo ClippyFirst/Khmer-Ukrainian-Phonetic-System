@@ -1023,3 +1023,9 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - Browser [50014446627 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50014446627): 52 passed.
 - Remaining research blockers unchanged: acquire/inspect Kirby (2014) CSV/R files for joint /r/ rates; obtain lexical and token-level vowel×coda measurements; inspect the full Chem (2026) thesis and recording-data rights. The MFA GitHub repository is metadata-only, not the claimed full 137-hour corpus or 29,204-entry dictionary.
 - No runtime code, IPA gold, Ukrainian mapping, generated pronunciation data or raw audio changed.
+
+
+### 2026-12-17 — Kirby audio archive discovery
+- Added linked audio dataset DOI 10.7488/ds/321: CC BY 4.0, 461.93 MB `items.zip`, provider MD5 `8688e68e76e8269b8bbf5d19020a230b`, 24-bit/44.1 kHz WAV, 16 Phnom Penh speakers, segmented Praat TextGrids and Pitch/Formant/PointProcess files.
+- Paper design: 20 recruited, 16 analyzed after excluding four consistent /r/-retainers; 41 read items and 15 colloquial items, three repetitions each. The archive's 16 subject folders are not yet mapped to the 16 analyzed subjects.
+- The archive download endpoint could not be accessed in this environment. No raw audio/TextGrids copied. Acceptance is to inspect the archive, map tiers/IDs, derive speaker×item×style rates and reconcile with published marginals. The sample does not fill a complete vowel×coda matrix.
