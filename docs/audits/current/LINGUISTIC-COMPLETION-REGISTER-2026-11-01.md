@@ -4262,3 +4262,7 @@ The iAny README describes its anonymous speaker value as a per-device ID. The vi
 ## Common Voice 28 Khmer candidate coverage limits
 
 Expanded source record with official counts: 744 clips / 0.99 h, 16 reported speakers, only 192 validated clips / 0.25 h; 33 invalidated and 519 unresolved. Of 4,971 sentences, 364 validated, 4,588 pending and 19 rejected. Demographics sparse (age 7/16; gender 0/16). No phonetic or vowel/coda labels. Added regression test. This is a small candidate annotation source, not a gold corpus or balanced vowel × coda evidence.
+
+## 2026-12-17 continuation: expanded iAny device × item candidate extract
+
+The earlier eight-row extract has been expanded to 32 rows covering 13 repeated `sentence_id` prompts across at least two anonymous per-device IDs each, based on viewer pages 0, 1 and 56. The CSV, companion README, source-registry scope and regression tests now agree on this bounded sample. It remains orthographic candidate metadata only: no audio filenames, person-level identity, /r/ realization, IPA, coda labels or colloquial style are available. Historical eight-row entries above describe the earlier snapshot and are superseded by this latest extract. Khmer /r/ remains PARTIAL.
