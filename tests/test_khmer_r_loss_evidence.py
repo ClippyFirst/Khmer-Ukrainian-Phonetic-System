@@ -110,3 +110,12 @@ def test_kirby_paper_token_counts_and_segmentation_scope_are_recorded():
     assert design["nuclear_vowel_measurement_timepoints"] == 11
     assert {"onset", "excrescent vocalism", "rime nucleus", "coda"} <= set(design["segment_labels_reported"])
     assert "four consistent /r/-retaining speakers" in design["token_count_scope_note"]
+
+
+def test_kirby_analyzed_sample_count_matches_archive_speaker_count_as_a_planned_total_only():
+    design = load_register()["related_audio_dataset"]["paper_design"]
+    assert design["analyzed_speakers"] == 16
+    assert design["planned_total_for_analyzed_sample"] == 16 * 168
+    assert design["recorded_tokens_segmented"] == 2664
+    assert design["missing_trials_vs_reported_total"] == 24
+    assert "archive-folder mapping is not verified" in load_register()["related_audio_dataset"]["acceptance_criteria"]
