@@ -1,8 +1,17 @@
 # MekongPhon Cross-Check gate
 
-The Python cross-check wrapper runs the project's Khmer engine first and invokes the pinned Khmer MekongPhon provider only when the primary result carries an explicit uncertainty signal (missing/placeholder IPA, a C/D evidence tier, or a partial/unestablished layer status).
+The Python cross-check wrapper and CLI run the project's Khmer engine first and invoke the pinned Khmer MekongPhon provider only when the primary result carries an explicit uncertainty signal (missing/placeholder IPA, a C/D evidence tier, or a partial/unestablished layer status).
 
 Usage:
+
+```bash
+pip install -e ".[mekongphon]"
+khmer-ua crosscheck "ខ្មែរ"
+```
+
+The CLI command runs the same primary-first confidence gate. It loads the optional pinned model only if the primary result has C/D evidence tier or an explicit unresolved IPA, phonology, prosody, profile or Ukrainian-adaptation state. A/B evidence-tier `PROPOSED` output alone does not trigger a redundant model call.
+
+Python API:
 
 ```python
 from khmer_ua import RuleBasedKhmerEngine, make_mekongphon_backend
