@@ -1,3 +1,9 @@
+## MEKONGPHON-CROSSCHECK-KM-001 — PARTIAL
+
+- Implemented confidence-gated primary-first verifier wrapper in `src/khmer_ua/crosscheck.py`; uses the existing pinned Khmer MekongPhon backend when configured.
+- Regression tests cover gating, language matching, failure isolation and non-promotion.
+- Remains PARTIAL until exact-head CI passes and independent profile-matched Khmer IPA adjudication evaluates model disagreements. Model output remains provisional.
+
 ## Browser-local model merge/deployment closeout — 2026-11-25
 
 PR #578 merged as 520a1592345ccabbf859bc88f024485631306f73. Exact-head main Quality [45624955916](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/45624955916), browser smoke [45624955945](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/45624955945), and Pages deploy/deployed-asset smoke [45624955965](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/45624955965) all SUCCESS. The public app now serves the local model manifest, INT8 encoder/decoder and WASM runtime. This verifies implementation and deployment, not pronunciation accuracy.
