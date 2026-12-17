@@ -1145,3 +1145,8 @@ Created data/khmer/iany_viewer_r_candidate_preview.csv from eight explicitly ins
 ## Verification correction after iAny preview regression test
 
 The latest handoff head tested was 3e1ee698a72c8b1867cb2c5d4f3c5519aeb81c14. Quality run 50043124904 passed 635 Python tests + 70 subtests, including the new eight-row iAny preview extract checks. Browser run 50043124958 passed 52 Chromium tests. Both workflows concluded SUCCESS. PR #624 remains mergeable, 156 commits ahead / 0 behind. The earlier 634-test count above belongs to the immediately preceding head and is superseded by this verification.
+
+
+## iAny identifier-semantics correction
+
+Correction to the viewer-sample interpretation: the iAny README defines its anonymous speaker field as a random per-device ID. The eight-row extract therefore demonstrates four repeated sentence_id prompts across two per-device identifiers each, not verified human-speaker pairs. The CSV column is now named source_speaker_id; source metadata and README explicitly state that it is a device-level grouping key. Until a one-to-one device-to-person mapping is verified, analyses must report device × item counts only, not speaker × item rates. No contributor re-identification is permitted. The regression test now checks this conservative interpretation.
