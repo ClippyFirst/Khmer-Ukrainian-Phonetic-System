@@ -416,5 +416,43 @@
     "joint_rates_status": "NOT_EXTRACTED",
     "acceptance_criteria": "Download and checksum the CC BY 4.0 archive; inspect produc.R and every production CSV; establish column semantics and stable speaker/item/condition IDs; verify that each row is a natural production token; derive speaker × item × style numerators and denominators; reconcile computed marginals against Tables 2 and 3 before adding joint rates.",
     "acquisition_status": "Public DataShare metadata and license verified; archive bytes were not obtained in this environment. Earlier direct download attempt failed at DNS resolution and Firecrawl extraction was unavailable due exhausted credits."
+  },
+  "related_audio_dataset": {
+    "doi": "10.7488/ds/321",
+    "url": "https://datashare.ed.ac.uk/items/fe218489-ad49-4986-b175-721cb9959500/full",
+    "license": "CC BY 4.0",
+    "archive_file": "items.zip",
+    "archive_size": "461.93 MB",
+    "archive_md5": "8688e68e76e8269b8bbf5d19020a230b",
+    "audio_format": "WAV",
+    "bit_depth": 24,
+    "sample_rate_hz": 44100,
+    "speakers_reported": 16,
+    "variety": "Phnom Penh Khmer",
+    "recording_period": "July 2011",
+    "included_assets": [
+      "WAV recordings",
+      "segmented Praat TextGrids",
+      "Praat Pitch files",
+      "Praat Formant files",
+      "Praat PointProcess files"
+    ],
+    "subject_folder_pattern": "s1, s2, ...",
+    "paper_design": {
+      "recruited_speakers": 20,
+      "analyzed_speakers": 16,
+      "read_items": 41,
+      "colloquial_items": 15,
+      "repetitions_per_item": 3,
+      "read_style": "careful/read in carrier sentence",
+      "colloquial_style": "separate colloquial repetition task",
+      "excluded_speakers": 4,
+      "exclusion_reason": "consistent /r/ retention in both conditions"
+    },
+    "folder_mapping_to_analyzed_sample": "UNVERIFIED",
+    "files_downloaded": false,
+    "internal_folder_and_textgrid_schema_inspected": false,
+    "acceptance_criteria": "Download and checksum items.zip; inspect subject folders and TextGrid tiers; verify that the 16 archive subjects correspond to the 16 analyzed participants; map item IDs and style/condition labels; identify /r/ realization annotations or measure them from audio; derive speaker × item × style counts and denominators; reconcile aggregate results with Kirby (2014) Tables 2–4. For vowel/coda work, map the 41 read and 15 colloquial items to vowel/coda contexts and inspect Praat formant/duration tracks; this is a bounded /CrV/ stimulus set, not a full vowel × coda inventory.",
+    "acquisition_status": "DataShare metadata, CC BY 4.0 license, archive size, MD5 and asset description verified; direct archive access failed in this environment because DataShare file URL is not accessible through the current web/download route. No archive bytes were acquired."
   }
 }
