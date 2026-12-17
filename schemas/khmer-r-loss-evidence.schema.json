@@ -14,7 +14,8 @@
     "realization_summary",
     "acoustic_findings",
     "runtime_policy",
-    "speaker_realization_counts"
+    "speaker_realization_counts",
+    "supplementary_dataset"
   ],
   "properties": {
     "schema": {
@@ -332,6 +333,122 @@
           }
         },
         "additionalProperties": false
+      }
+    },
+    "supplementary_dataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "doi",
+        "url",
+        "license",
+        "license_url",
+        "description",
+        "file_inventory",
+        "production_file_candidates",
+        "file_roles_note",
+        "files_downloaded",
+        "internal_csv_schema_inspected",
+        "published_marginals",
+        "joint_rates_status",
+        "acceptance_criteria",
+        "acquisition_status"
+      ],
+      "properties": {
+        "doi": {
+          "const": "10.7488/ds/319"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "license": {
+          "const": "CC BY 4.0"
+        },
+        "license_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file_inventory": {
+          "type": "array",
+          "minItems": 10,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "size"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "size": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "production_file_candidates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "file_roles_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "files_downloaded": {
+          "const": false
+        },
+        "internal_csv_schema_inspected": {
+          "const": false
+        },
+        "published_marginals": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "table",
+              "grain"
+            ],
+            "properties": {
+              "table": {
+                "type": "string"
+              },
+              "grain": {
+                "type": "string"
+              },
+              "speaker_dimension_present": {
+                "type": "boolean"
+              },
+              "item_dimension_present": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "joint_rates_status": {
+          "const": "NOT_EXTRACTED"
+        },
+        "acceptance_criteria": {
+          "type": "string",
+          "minLength": 1
+        },
+        "acquisition_status": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     }
   },
