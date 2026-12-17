@@ -85,3 +85,18 @@ def test_kirby_supplementary_dataset_is_license_verified_but_joint_rates_remain_
     assert marginals["Table 2"]["grain"] == "item × style"
     assert marginals["Table 3"]["grain"] == "speaker × style"
     assert "speaker × item × style" in supplement["acceptance_criteria"]
+
+
+def test_kirby_audio_archive_is_licensed_but_not_yet_inspected():
+    data = load_register()
+    audio = data["related_audio_dataset"]
+    assert audio["doi"] == "10.7488/ds/321"
+    assert audio["license"] == "CC BY 4.0"
+    assert audio["speakers_reported"] == 16
+    assert audio["sample_rate_hz"] == 44100
+    assert audio["bit_depth"] == 24
+    assert audio["paper_design"]["read_items"] == 41
+    assert audio["paper_design"]["colloquial_items"] == 15
+    assert audio["files_downloaded"] is False
+    assert audio["folder_mapping_to_analyzed_sample"] == "UNVERIFIED"
+    assert "speaker × item × style" in audio["acceptance_criteria"]
