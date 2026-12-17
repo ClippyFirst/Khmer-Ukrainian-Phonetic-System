@@ -58,7 +58,7 @@ def test_kirby2014_appendix_wordlist_is_preserved_as_uninterpreted_source_notati
     assert wordlist["acoustic_measurements_linked_to_items"] is False
 
 
-def test_kirby2014_design_counts_are_planned_not_actual_token_counts():
+def test_kirby2014_planned_and_actual_token_counts_are_distinguished():
     design = load_evidence()["related_kirby2014_wordlist"]["design"]
     assert design["read_items"] == 41
     assert design["read_repetitions_per_item"] == 3
