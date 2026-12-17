@@ -4189,3 +4189,11 @@ No raw data, speaker-level values, IPA gold or runtime rule is added by this dis
 | KHM-KIRBY18-SUPPLEMENT-ZIP-001 | BLOCKED / EVIDENCE-LIMITED | Acceptance requires ZIP bytes and manifest, Khmer-specific CSV/R layout, verified dataset rights, and source-row/column provenance for any extracted measurements. |
 
 No raw measurements, supplementary files, IPA gold or runtime pronunciation rules are added by this inspection.
+
+
+### Verification closeout — KHM-KIRBY18-SUPPLEMENT-PDF-001 — 2026-12-17
+
+- Evidence/test commit: `8bea10e726b173fee5db963246f20d3907d3379f`.
+- Quality [50009054301 — SUCCESS, attempt 2](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50009054301): **615 passed, 70 subtests passed**.
+- Browser smoke [50009066091 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50009066091): **52 passed**.
+- Exact-head schema/source/test verification is complete for the PDF structure record. The ZIP and dataset-rights acceptance criteria remain BLOCKED / EVIDENCE-LIMITED.

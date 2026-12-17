@@ -519,3 +519,10 @@ The DataShare supplementary PDF is now independently inspectable through its pub
 - **Limits:** the PDF contains plots and model-summary tables, not underlying CSV row/column data. The 7.73 MB ZIP and its Khmer-specific file/column layout remain uninspected. Dataset-specific reuse rights remain unestablished; the manuscript's CC BY-NC-ND license is not assumed to apply to the separate dataset.
 
 Structured record: `data/khmer/kirby2018-onset-f0-evidence.json`. No raw data, plots, IPA gold, Ukrainian mapping or runtime rule is added.
+
+
+### Verification closeout — supplementary PDF inspection — 2026-12-17
+
+- Evidence commit `8bea10e726b173fee5db963246f20d3907d3379f): Quality [50009054301 — SUCCESS, attempt 2](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50009054301), 615 tests + 70 subtests; Browser smoke [50009066091 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50009066091), 52 tests.
+- The new PDF-specific schema and regression checks passed. The exact PDF access/structure evidence is now source-linked and schema-validated.
+- The ZIP manifest, Khmer-specific CSV fields, raw measurements and dataset rights remain unverified. No numeric values were committed from the CF0 tables because the extracted statistic label remains ambiguous.

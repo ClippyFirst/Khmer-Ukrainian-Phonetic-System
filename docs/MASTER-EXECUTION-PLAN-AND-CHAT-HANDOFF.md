@@ -985,3 +985,13 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - **Evidence caution:** the extracted captions for the CF0-section tables label the statistic “h1h2c (in semitones)”, which conflicts with the section heading CF0 and the distinct H1*-H2* section in dB. The table numbers are therefore not normalized or copied into the evidence register until the rendered PDF and ZIP CSV can be checked. H1*-H2* is not F0.
 - **Still blocked:** the 7.73 MB ZIP bytes and manifest, Khmer-specific CSV names/columns, raw row-level measurements and dataset-specific license. Local network acquisition failed with DNS resolution error; the connected browser extraction service reported insufficient credits. The manuscript's CC BY-NC-ND notice is not treated as a dataset license.
 - **Acceptance criterion:** acquire the ZIP, inspect its manifest and R scripts, identify Khmer-specific tables/columns, resolve the CF0 table label against the original source, verify dataset rights, then extract reproducible statistics with exact source-row/column locators. No runtime, IPA gold or Ukrainian rule changes are authorized by the PDF inspection alone.
+
+
+## Verification closeout — Kirby supplementary PDF inspection — 2026-12-17
+
+- Evidence commit: `8bea10e726b173fee5db963246f20d3907d3379f`.
+- Quality checks: [run 50009054301 — SUCCESS, attempt 2](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50009054301). The test job reports **615 passed, 70 subtests passed**; schema validation, Python tests, generated Google lexicon verification, web checks, Python/JavaScript parity checks, benchmarks and production build completed successfully.
+- Browser smoke: [run 50009066091 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50009066091), **52 browser tests passed**.
+- The initial Quality workflow attempt was cancelled during job setup; rerunning that job completed successfully. The successful result is attempt 2 on the same evidence commit.
+- No runtime, generated pronunciation output, IPA gold, Ukrainian mapping, audio or raw supplementary dataset files changed.
+- The ZIP and its license remain blocked; the PDF inspection is a bounded evidence improvement, not completion of the full Khmer vowel-series × coda × position matrix.
