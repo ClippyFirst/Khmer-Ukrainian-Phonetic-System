@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "khmer" / "vowel-coda-acoustic-evidence.json"
 SCHEMA = ROOT / "schemas" / "khmer-vowel-coda-acoustic-evidence.schema.json"
 SOURCES = ROOT / "data" / "khmer" / "sources.json"
+R_LOSS = ROOT / "data" / "khmer" / "r-loss-evidence.json"
 
 
 def load_evidence():
@@ -66,3 +67,18 @@ def test_kirby2014_design_counts_are_planned_not_actual_token_counts():
     assert design["planned_items_per_speaker"] == 168
     assert design["planned_total_across_recruited_speakers"] == 3360
     assert design["actual_recorded_token_count_reported"] is False
+
+
+def test_kirby2014_table2_item_glosses_are_present_in_appendix_a_wordlist():
+    data = load_evidence()
+    wordlist_glosses = {
+        " ".join(row["source_gloss"].casefold().replace(";", ",").replace(",", " ").split())
+        for row in data["related_kirby2014_wordlist"]["items"]
+    }
+    r_loss = json.loads(R_LOSS.read_text(encoding="utf-8"))
+    table2_glosses = {
+        " ".join(row["gloss"].casefold().replace(";", ",").replace(",", " ").split())
+        for row in r_loss["item_rates"]
+    }
+    assert len(r_loss["item_rates"]) == 10
+    assert table2_glosses <= wordlist_glosses
