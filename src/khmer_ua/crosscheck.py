@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from typing import Any, Callable
+import unicodedata
 
 _UNCERTAIN = {
     "PARTIAL", "SEGMENTAL_ONLY", "ANALYSIS_DEPENDENT", "NOT_ESTABLISHED", "PROPOSED", "UNVERIFIED", "NOT_INDEPENDENTLY_ADJUDICATED",
@@ -94,11 +95,28 @@ class CrossCheckEngine:
                 "provenance": provenance,
                 "promotion": "WITHHELD_PENDING_INDEPENDENT_PROFILE_MATCHED_ADJUDICATION",
             }
+            primary_ipa = result.get("canonical_ipa") or result.get("ipa")
+            primary_status = str(result.get("ipa_status") or result.get("status") or "").upper()
+            comparable = (
+                isinstance(primary_ipa, str) and bool(primary_ipa.strip())
+                and not any(marker in primary_ipa for marker in ("⟦", "???", "?"))
+                and primary_status in _ESTABLISHED
+            )
+            if comparable:
+                left = unicodedata.normalize("NFC", primary_ipa).strip().strip("/[]").strip()
+                right = unicodedata.normalize("NFC", ipa).strip().strip("/[]").strip()
+                relation = "EXACT_AGREEMENT" if left == right else "DIVERGENCE"
+            else:
+                relation = "NOT_COMPARABLE"
             result["crosscheck"] = {
                 "status": "CANDIDATE_AVAILABLE",
                 "language": self.language,
                 "verifier": self.verifier_id,
                 "candidate": candidate,
+                "comparison": {
+                    "relation": relation,
+                    "scope": "exact normalized IPA string only; no profile equivalence or accuracy inference",
+                },
                 "canonical_unchanged": True,
             }
         except Exception as exc:
