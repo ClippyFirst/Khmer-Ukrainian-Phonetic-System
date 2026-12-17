@@ -1412,7 +1412,8 @@
         "greet-03",
         "news-06",
         "numbers-04",
-        "school-01"
+        "school-01",
+        "daily-05"
       ]
     },
     "sample_extract_path": "data/khmer/iany_viewer_r_candidate_preview.csv",
