@@ -1150,3 +1150,8 @@ The latest handoff head tested was 3e1ee698a72c8b1867cb2c5d4f3c5519aeb81c14. Qua
 ## iAny identifier-semantics correction
 
 Correction to the viewer-sample interpretation: the iAny README defines its anonymous speaker field as a random per-device ID. The eight-row extract therefore demonstrates four repeated sentence_id prompts across two per-device identifiers each, not verified human-speaker pairs. The CSV column is now named source_speaker_id; source metadata and README explicitly state that it is a device-level grouping key. Until a one-to-one device-to-person mapping is verified, analyses must report device × item counts only, not speaker × item rates. No contributor re-identification is permitted. The regression test now checks this conservative interpretation.
+
+
+## Common Voice 28 Khmer — dataset-card coverage correction
+
+The official MDC dataset card was inspected beyond the initial listing. The release contains 744 MP3 clips / 0.99 h total, 16 reported speakers, but only 0.25 h and 192 clips are validated; 33 clips are invalidated and 519 remain in the 'other' unresolved bucket. The text corpus has 4,971 sentences, only 364 validated (4,588 pending, 19 rejected). Age is declared for 7/16 speakers, gender for none; accent metadata is sparse. TSV exposes hashed client_id, sentence_id, sentence, domain, votes and demographic/accent/variant fields. This is a small, partly unresolved candidate, not 0.99 h of verified phonetic material or a balanced coda corpus. Added exact coverage stats to sources.json and a regression test; no matrix cell promoted. Respect the Common Voice no-identification, no-voice-cloning and no-rehosting conditions.
