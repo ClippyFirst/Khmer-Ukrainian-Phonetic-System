@@ -270,3 +270,17 @@ def test_public_speech_corpus_registry_keeps_acquisition_and_phonetic_gold_separ
     common_voice = indexed["common-voice-28-khmer-2026"]
     assert common_voice["license"] == "CC0-1.0"
     assert "re-hosting" in common_voice["limitations"]
+
+
+def test_iany_viewer_evidence_supports_only_a_bounded_speaker_item_read_sample():
+    sources = json.loads((ROOT / "data/khmer/sources.json").read_text(encoding="utf-8"))
+    source = next(row for row in sources if row["id"] == "iany-khmer-voice-2026")
+    sample = source["public_viewer_sample_observations"]
+    assert sample["pages"] == [0, 1, 2, 56]
+    assert {"PP", "Phnom Penh", "Phnom penh", "Takeo", None} <= set(sample["observed_region_values"])
+    assert {"coverage-03", "greet-03", "daily-05"} <= set(sample["observed_sentence_id_reuse_across_speakers"])
+    assert sample["observed_anonymous_speaker_ids_minimum"] >= 6
+    assert "speaker × item" in sample["interpretation"]
+    assert "controlled colloquial-style contrast" in source["limitations"]
+    assert source["phonetic_annotation_status"] == "NONE_REPORTED"
+    assert source["files_downloaded"] is False
