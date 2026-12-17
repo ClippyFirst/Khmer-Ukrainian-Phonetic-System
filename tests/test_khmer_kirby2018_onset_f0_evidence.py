@@ -48,4 +48,4 @@ def test_kirby2018_vot_and_f0_values_preserve_source_scope():
     assert supplementary["access_status"] == "METADATA_DISCOVERED_ARCHIVE_NOT_ACQUIRED"
     assert [file["name"] for file in supplementary["files"]] == ["cf0_jphon_data.zip", "cf0_jphon_supplement.pdf"]
     assert supplementary["license_status"] == "NOT_STATED_IN_SEARCH_METADATA"
-    assert "not redistributed" in supplementary["reuse_policy"].lower()
+    assert "No audio" in supplementary["reuse_policy"]
