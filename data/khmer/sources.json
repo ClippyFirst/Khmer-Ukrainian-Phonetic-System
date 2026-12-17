@@ -1265,5 +1265,61 @@
     "scope": "README claims a 137.01-hour corpus, 149,566 audio files, 1,353,799 word tokens, 17,996 unique word tokens and 29,204 dictionary entries. Actual public repository inventory contains only a six-entry sample dictionary, two sample WAVs, three TextGrids (one manual), and a models directory with README only; no full corpus, full dictionary or model archive was present in the inspected tree.",
     "status": "METADATA_ONLY_NOT_A_DATASET_RELEASE",
     "notes": "This is an associated repository, not the dissertation's raw corpus release. The README itself lists reduced accuracy for vowel reductions/diphthongs, glottal stops, syllable coda alignments and fast speech. Do not use README-level aggregate claims as acquired lexical or acoustic evidence."
+  },
+  {
+    "id": "kirby2015-cluster-transitions-supplementary",
+    "type": "phonetic_study_supplementary_data",
+    "title": "Acoustic transitions in Khmer word-initial clusters: supplementary materials",
+    "author": "James Kirby",
+    "year": 2015,
+    "doi": "10.7488/ds/320",
+    "url": "https://doi.org/10.7488/ds/320",
+    "related_study": "Kirby, James. 2014. Acoustic transitions in Khmer word-initial clusters. Proceedings of the 10th International Seminar on Speech Production, pp. 230–233.",
+    "related_audio_source_id": "kirby2018-cluster-audio",
+    "scope": "Edinburgh DataShare supplementary dataset containing production CSV data and R code for the 2014 acoustic-transitions study. DataGov Scotland lists segment-duration CSV (785 KB), spectral-measurement CSV (320 KB), and a 17 KB license_text file. The related audio archive DOI 10.7488/ds/2454 contains 10 Phnom Penh speakers, 79 lexical items, three repetitions at two speech rates, and segmented Praat TextGrids. The paper analyzes 61 onset-cluster items spanning 35 cluster types; eight CəC/CəN monosyllables are described as comparison materials. The paper reports 3,640 cluster tokens; the nominal 10 × 61 × 3 × 2 design gives 3,660, leaving 20 unaccounted planned productions. The supplementary CSVs' row-level keys and columns have not been inspected.",
+    "status": "SUPPORTING_RESEARCH_DATA_CANDIDATE",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "file_inventory": [
+      {
+        "name": "Production data: segment durations",
+        "format": "CSV",
+        "size": "785 KB"
+      },
+      {
+        "name": "Production data: spectral measurements",
+        "format": "CSV",
+        "size": "320 KB"
+      },
+      {
+        "name": "license_text",
+        "format": "TXT",
+        "size": "17 KB"
+      }
+    ],
+    "audio_archive": {
+      "doi": "10.7488/ds/2454",
+      "file": "ISSP2014WavGrid.zip",
+      "size": "477.8 MB",
+      "md5": "a8efcd0cda1cc44fa400fd118d59c396",
+      "speakers": 10,
+      "women": 3,
+      "lexical_items_in_archive": 79,
+      "repetitions_per_item": 3,
+      "speech_rates": [
+        "slow",
+        "fast"
+      ],
+      "audio": "24-bit/44.1 kHz WAV",
+      "annotations": "Praat TextGrid"
+    },
+    "acoustic_scope": "Presence and duration of transitional vocoids in onset clusters, C1 release/cluster duration and formant transitions, with speech-rate effects; not a direct categorical /r/-retention or /r/-deletion dataset.",
+    "limitations": "Do not equate transitional-vocoid presence with /r/ retention/deletion. Slow-and-careful vs rapid reading in a carrier sentence is not the same contrast as reading vs colloquial style in Kirby (2014) tonogenesis. The 61 analyzed cluster items and 79 archive lexical items are not yet reconciled item-by-item. CSV column names, speaker/item/rate keys, R joins and exact token rows remain uninspected; 3,640 reported cluster tokens are 20 fewer than the 3,660 nominal planned cluster productions.",
+    "access_status": "PUBLIC_METADATA_AND_CC_BY_4_0_VERIFIED; CSV_AND_AUDIO_PAYLOADS_NOT_ACQUIRED",
+    "files_downloaded": false,
+    "internal_csv_schema_inspected": false,
+    "r_code_inspected": false,
+    "audio_textgrids_inspected": false,
+    "joint_speaker_item_rate_table_status": "NOT_EXTRACTED"
   }
 ]
