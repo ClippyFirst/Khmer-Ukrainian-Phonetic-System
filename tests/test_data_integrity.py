@@ -291,11 +291,11 @@ def test_iany_viewer_r_candidate_preview_is_orthographic_only_and_sharealike_att
     path = ROOT / "data/khmer/iany_viewer_r_candidate_preview.csv"
     with path.open(encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
-    assert len(rows) == 8
-    assert len({row["sentence_id"] for row in rows}) == 4
+    assert len(rows) == 32
+    assert len({row["sentence_id"] for row in rows}) == 13
     sources = json.loads((ROOT / "data/khmer/sources.json").read_text(encoding="utf-8"))
     iany = next(row for row in sources if row["id"] == "iany-khmer-voice-2026")
-    assert "two anonymous per-device IDs each" in iany["sample_extract_scope"]
+    assert "at least two anonymous per-device IDs" in iany["sample_extract_scope"]
     assert "two anonymous speakers each" not in iany["sample_extract_scope"]
     for row in rows:
         assert row["phonetic_annotation_status"] == "UNANNOTATED_ORTHOGRAPHIC_CANDIDATE"
@@ -303,7 +303,7 @@ def test_iany_viewer_r_candidate_preview_is_orthographic_only_and_sharealike_att
         assert int(row["orthographic_ra_char_count"]) == row["sentence"].count("រ")
     for sentence_id in {row["sentence_id"] for row in rows}:
         device_ids = {row["source_speaker_id"] for row in rows if row["sentence_id"] == sentence_id}
-        assert len(device_ids) == 2, sentence_id  # per-device IDs, not verified person identities
+        assert len(device_ids) >= 2, sentence_id  # per-device IDs, not verified person identities
     # Keep absent region values distinguishable from strings such as "PP".
     assert any(row["region_raw"] == "" for row in rows)
     assert any(row["region_raw"] == "PP" for row in rows)
