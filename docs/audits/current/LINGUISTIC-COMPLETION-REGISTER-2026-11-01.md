@@ -4281,5 +4281,5 @@ The earlier eight-row extract has been expanded to 32 rows covering 13 repeated 
 
 - Final evidence/test HEAD: \`968b585852d94031aae8c68add063e874acb0d9e\`.
 - Quality workflow [50052067058](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50052067058): Python tests, schema/data integrity, independent IPA-gold structure validation, source/lexical parity, deterministic engine/browser-tokenizer benchmarks and site build all completed successfully.
-- Browser workflow [50052067062](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50052067062): still running visible Chromium checks at the time of this entry; do not infer a browser pass yet.
+- Browser workflow [50052373965](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50052373965): SUCCESS, including visible Chromium checks.
 - The two bounded extraction tasks above are DONE_VERIFIED as source-data crosswalk/aggregate derivations. Full Khmer vowel × coda and speaker × item × style acceptance remains PARTIAL/BLOCKED as recorded above.
