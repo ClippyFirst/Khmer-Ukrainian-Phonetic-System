@@ -1097,7 +1097,7 @@ The paper's 2,664 segmented tokens are consistent with the 16-speaker analyzed s
 - Evidence/test head before this closeout-only documentation append: 456568d5cbf9c91aca2aff281add51dbb3b830a8; base main was 39581fcf5c; comparison reported 135 commits ahead / 0 behind and mergeable. No merge or release was performed.
 - Hosted Quality checks run 50021768702: SUCCESS. Python test suite: 632 passed, 70 subtests passed. Web checks, Python/JavaScript structural parity, lexical fixture parity, consonant output parity, segmentation parity, deterministic-engine benchmark, browser-tokenizer benchmark and site build all completed successfully.
 - Hosted browser smoke run 50021768548: SUCCESS. Deterministic web checks, production build and Chromium visible-results check passed.
-- Manual source-registry verification: 85 records, unique IDs; new Kirby cluster-transition supplementary, DDD Cultural Khmer ASR and iAny Khmer Voice records present. JSON parsing and schema/metadata boundary assertions passed in the audit harness. Full project tests above are the authoritative hosted verification.
+- Manual source-registry verification: 86 records, unique IDs; new Kirby cluster-transition supplementary, DDD Cultural Khmer ASR and iAny Khmer Voice records present. JSON parsing and schema/metadata boundary assertions passed in the audit harness. Full project tests above are the authoritative hosted verification.
 
 ### Research outcomes
 
