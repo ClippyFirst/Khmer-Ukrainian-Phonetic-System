@@ -1029,3 +1029,10 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - Added linked audio dataset DOI 10.7488/ds/321: CC BY 4.0, 461.93 MB `items.zip`, provider MD5 `8688e68e76e8269b8bbf5d19020a230b`, 24-bit/44.1 kHz WAV, 16 Phnom Penh speakers, segmented Praat TextGrids and Pitch/Formant/PointProcess files.
 - Paper design: 20 recruited, 16 analyzed after excluding four consistent /r/-retainers; 41 read items and 15 colloquial items, three repetitions each. The archive's 16 subject folders are not yet mapped to the 16 analyzed subjects.
 - The archive download endpoint could not be accessed in this environment. No raw audio/TextGrids copied. Acceptance is to inspect the archive, map tiers/IDs, derive speaker×item×style rates and reconcile with published marginals. The sample does not fill a complete vowel×coda matrix.
+
+
+### 2026-12-17 — Kirby (2014) 41-item lexical list
+- Recovered all 41 romanized forms and glosses from Appendix A (printed p.48) and added them to the schema-backed Khmer vowel/coda evidence record as uninterpreted source notation.
+- Study design reports 41 read items × 3 repetitions and 15 colloquial targets × 3 repetitions; 20 recruited speakers (3,360 planned total tokens), with some missed trials and four /r/-retainers excluded from subsequent analysis.
+- The 41-item list was not balanced for segmental content or syllable shape. The exact 15-item colloquial subset is not explicitly identified in Appendix A. No IPA, Khmer orthography, coda class, or acoustic value was inferred from the romanized forms.
+- This provides a bounded lexical list to match against the DataShare WAV/TextGrid archive, not the full vowel×coda inventory.
