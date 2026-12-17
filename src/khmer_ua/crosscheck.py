@@ -21,7 +21,7 @@ def needs_crosscheck(result: dict[str, Any]) -> bool:
         if value is None:
             continue
         normalized = str(value).upper()
-        if normalized in _UNCERTAIN:
+        if any(trigger in normalized for trigger in _UNCERTAIN):
             return True
         if key in {"ipa_status", "phonology_status", "prosody_status"} and normalized not in _ESTABLISHED:
             return True
@@ -75,6 +75,13 @@ class CrossCheckEngine:
             provenance = raw.get("provenance")
             if not isinstance(ipa, str) or not ipa.strip() or not isinstance(provenance, dict) or not provenance:
                 raise ValueError("verifier candidate requires non-empty IPA and provenance")
+            uncertainty = raw.get("uncertainty")
+            if uncertainty is None:
+                uncertainty = ["not independently adjudicated"]
+            if not isinstance(uncertainty, (list, tuple)) or not all(
+                isinstance(item, str) and item.strip() for item in uncertainty
+            ):
+                raise ValueError("verifier uncertainty must be a list of non-empty strings")
             candidate = {
                 "kind": raw.get("kind", "PHONETIC_BROAD"),
                 "notation": "IPA",
@@ -83,7 +90,7 @@ class CrossCheckEngine:
                 "provider": self.verifier_id,
                 "profile": raw.get("profile", "UNVERIFIED"),
                 "profile_match": raw.get("profile_match", "UNVERIFIED"),
-                "uncertainty": list(raw.get("uncertainty") or ["not independently adjudicated"]),
+                "uncertainty": list(uncertainty),
                 "provenance": provenance,
                 "promotion": "WITHHELD_PENDING_INDEPENDENT_PROFILE_MATCHED_ADJUDICATION",
             }
