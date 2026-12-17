@@ -1015,3 +1015,11 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - Actual public repository tree: six-entry sample dictionary only; two sample WAVs; three TextGrids (one manual); models directory contains only README. No full corpus, full dictionary or model archive was present in the inspected tree.
 - README says dictionary CC BY-SA 4.0 and code MIT, but the full dictionary is absent and corpus recording rights are not stated. The README flags vowel reduction/diphthong, glottal-stop, coda-alignment and fast-speech weaknesses.
 - Classification: metadata-only repository lead, not an acquired or inspectable corpus. It does not supply the requested lexical × vowel × coda acoustic matrix or speaker × item × style /r/ rates.
+
+
+### 2026-12-17 — Khmer repository-inventory verification closeout
+- Exact evidence/test head: `ec8e4d254acd9e5ac79d9c7090febea97fd978f4` (59 ahead / 0 behind).
+- Quality [50014446817 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50014446817): 620 tests + 70 subtests passed, including the new Chem 2026 repository inventory schema and tests.
+- Browser [50014446627 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50014446627): 52 passed.
+- Remaining research blockers unchanged: acquire/inspect Kirby (2014) CSV/R files for joint /r/ rates; obtain lexical and token-level vowel×coda measurements; inspect the full Chem (2026) thesis and recording-data rights. The MFA GitHub repository is metadata-only, not the claimed full 137-hour corpus or 29,204-entry dictionary.
+- No runtime code, IPA gold, Ukrainian mapping, generated pronunciation data or raw audio changed.
