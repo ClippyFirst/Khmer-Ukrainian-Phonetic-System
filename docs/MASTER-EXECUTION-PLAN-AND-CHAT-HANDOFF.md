@@ -1181,3 +1181,13 @@ Latest tested code/data head: 67090deadf01dacbfdb691f2a6f7b78c5c2a8aa5. Quality 
 - The iAny preview regression coverage includes 32 rows / 13 prompt IDs, repeated per-device IDs, exact orthographic រ counts, source region values, and explicit unresolved audio/phonetic status. This remains device × item metadata, not speaker-level /r/ evidence.
 - A final documentation-only handoff synchronization follows this tested evidence head. It does not change code, data, tests, runtime output or generated artifacts.
 - PR #624 remains open, mergeable and unmerged. No release or deployment was performed.
+
+
+## 2026-12-17 — Use of existing Khmer evidence only (no new corpus access)
+
+- Linked the ten Kirby (2014) Table 2 item × style /r/-realization marginals to Appendix A item IDs using normalized source glosses: \`data/khmer/kirby2014-appendix-item-rate-crosswalk.csv\`. This is a 10/41 lexical crosswalk; source forms remain verbatim and unparsed.
+- Derived unweighted means from published marginals: ten items 90.3% reading vs 29.9% colloquial (60.4 percentage points); 16 speakers 91.3125% vs 31.0625% (60.25 pp), with speaker colloquial range 0–97%. These are not pooled token rates; joint speaker × item × style remains NOT_EXTRACTED.
+- Added \`docs/research/KIRBY2014-EXISTING-MARGINALS-CROSSWALK-2026-12-17.md\` and regression tests for the source-gloss join and descriptive means.
+- Extracted Chem (2020)'s existing aggregate duration means: short/long monophthongs 76/204 ms; short/long diphthongs 130/215 ms. Derived category differences are 128 ms and 85 ms respectively; these are not coda-specific or token-level effects. Added \`docs/research/CHEM2020-AVAILABLE-ACOUSTIC-AGGREGATES-2026-12-17.md\` and regression assertions.
+- No new access, raw audio, new IPA, lexical Khmer spelling, coda parse, runtime rule or Ukrainian mapping was used or added. Vowel × coda and /r/ acceptance remain PARTIAL.
+- Exact-head CI for this final evidence/test commit: pending at the time of this handoff update; do not treat this note as a test result.
