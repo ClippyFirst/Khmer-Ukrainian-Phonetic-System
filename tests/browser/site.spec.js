@@ -148,6 +148,25 @@ test("key methodology-page text styles meet WCAG AA normal-text contrast", async
 });
 
 
+test("skip links stay outside the viewport until keyboard focus", async ({ page }) => {
+  for (const path of ["/", "/system.html", "/methodology.html"]) {
+    await page.goto(path);
+    const skipLink = page.getByRole("link", { name: "Перейти до основного вмісту" });
+    await expect(skipLink).not.toBeFocused();
+    const hiddenBounds = await skipLink.evaluate(element => {
+      const rect = element.getBoundingClientRect();
+      return { top: rect.top, bottom: rect.bottom };
+    });
+    expect(hiddenBounds.bottom, `${path} skip link should not occupy the initial viewport`).toBeLessThan(0);
+
+    await page.keyboard.press("Tab");
+    await expect(skipLink).toBeFocused();
+    await expect(skipLink).toBeVisible();
+    const focusedBounds = await skipLink.boundingBox();
+    expect(focusedBounds?.top, `${path} skip link should enter the viewport on focus`).toBeGreaterThanOrEqual(0);
+  }
+});
+
 test("service page exposes a keyboard skip link to the main content", async ({ page }) => {
   await page.goto("/");
   const skipLink = page.getByRole("link", { name: "Перейти до основного вмісту" });
