@@ -3590,3 +3590,28 @@ The neural teacher independently produced the same four source-token sequences f
 - Documentation reconciliation PR [#622](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/622) exact-head Quality [49893150347 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49893150347) and browser [49893150551 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/49893150551); Quality included 603 Python tests + 70 subtests and browser smoke passed 52 tests.
 - `KHM-PHON-001`: PARTIAL / evidence-limited — full vowel × series × coda × positional-context matrix remains incomplete. `KHM-R-LOSS-001`: PARTIAL — token-level speaker/style/profile selector lacks matched acoustic evidence. `KHM-GOLD-001`: DEFERRED / OUT OF SCOPE under the existing owner decision. No rule or IPA/Ukrainian mapping was added by this source-spelling correction.
 - The repository remains an engineering-verified research prototype, not a linguistically validated release. No local test run is claimed in this connector-only environment.
+
+
+## Khmer Heritage UI/UX redesign — 2026-12-20
+
+**Task branch:** `design/khmer-heritage-ui-ux-20261220`  
+**Base:** `e28316c5201710bbdae8df8eee9b85a6b171aedf`  
+**Status:** PARTIAL — design implementation prepared on a separate branch; hosted verification pending.
+
+### Surface audit
+
+- The service previously used a neutral paper/blue/red treatment with a small header, oversized plain text field, several equal-weight output panels, and progressive-disclosure drawers. The input label was screen-reader-only and the main call to action was not strongly prioritized.
+- The system reference and canonical methodology pages had overlapping but inconsistent page shells, navigation, spacing, and document presentation.
+- The repository is a static HTML/CSS/JavaScript/Vite application. No framework migration is warranted for a visual redesign.
+
+### Adopted direction
+
+A consistent Khmer Heritage / Modern Research Interface: warm paper, deep temple blue, terracotta red, muted gold, restrained architectural line art, editorial typography, clear task hierarchy, and a desktop contents rail for the long methodology page.
+
+### Scope safeguards
+
+No linguistic engine, evidence registry, test fixture, runtime dependency, CSP relaxation, remote asset, analytics, API, or hosting configuration is changed. Existing page content and stable application IDs are preserved. The new SVG illustration is inline, decorative, and hidden from assistive technology.
+
+### Verification
+
+Local npm/python commands, rendered screenshots, manual keyboard checks, and screen-reader checks are not available through the current GitHub connector session. Exact-head GitHub Actions and hosted browser tests must be inspected before claiming build or browser success. Manual visual and assistive-technology review remains open until evidence is produced.
