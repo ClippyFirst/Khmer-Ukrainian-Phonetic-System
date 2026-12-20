@@ -512,3 +512,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 @media(max-width:480px){
   .methodology-page .methodology-toc{grid-template-columns:1fr}
 }
+
+/* Keep retained browser accessibility contracts while using the new editorial hero. */
+.hero-copy .eyebrow{margin:0 0 12px;color:#9b3c34;font-size:.78rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+.system-page .doc .muted{color:#3f4c54}
