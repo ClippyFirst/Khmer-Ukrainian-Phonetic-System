@@ -210,3 +210,7 @@ select{display:block;width:100%;min-height:44px;padding:9px 12px;border:1px soli
 .methodology-page .methodology-body code{padding:.12em .32em;border-radius:4px;background:var(--surface,#f2f2f2);font-size:.9em}
 .methodology-page .methodology-footer{margin:18px 0 0;color:var(--muted,#777);font-size:.88rem}
 @media(max-width:640px){.methodology-page{padding:12px}.methodology-page .methodology-toc{grid-template-columns:1fr}.methodology-page .methodology-body table{font-size:.84rem}}
+
+
+/* Keep the legacy system reference page within narrow viewports. */
+@media(max-width:760px){.shell{max-width:100%;overflow-x:clip}.doc>section>div{min-width:0;max-width:100%}.doc table{max-width:100%}}
