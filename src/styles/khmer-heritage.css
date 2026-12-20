@@ -260,7 +260,7 @@ textarea:focus{border-color:var(--focus);outline:0;box-shadow:0 0 0 3px rgba(23,
 .callout span{color:#4f5d65}
 .doc{margin-top:22px;border-top:1px solid rgba(23,61,92,.2)}
 .doc>section{grid-template-columns:48px minmax(0,1fr);column-gap:24px;padding:34px 0}
-.doc .docno{color:#916d39}
+.doc .docno{color:#805d2e}
 .doc h2{color:var(--khmer-deep);font-family:"Iowan Old Style",Baskerville,Georgia,serif;font-size:clamp(1.55rem,2.6vw,2rem)}
 .doc p,.doc li{color:#4f5d65}
 .doc table{border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid #ddd3c2;border-radius:12px}
@@ -318,7 +318,7 @@ textarea:focus{border-color:var(--focus);outline:0;box-shadow:0 0 0 3px rgba(23,
   border-radius:8px;color:#53616a;font-size:.84rem;text-decoration:none;
   transition:background-color 150ms ease-out,color 150ms ease-out;
 }
-.methodology-toc a span{flex:none;color:#946f3c;font-weight:800;font-variant-numeric:tabular-nums}
+.methodology-toc a span{flex:none;color:#805d2e;font-weight:800;font-variant-numeric:tabular-nums}
 .methodology-toc a:hover{background:#f0e9dc;color:var(--khmer-deep);text-decoration:none}
 .methodology-body{
   min-width:0;grid-column:2;margin:0;padding:clamp(22px,3.2vw,42px);
@@ -453,7 +453,7 @@ footer a{font-weight:700}
   display:flex;align-items:flex-start;gap:9px;padding:9px 8px;
   border-radius:8px;color:#53616a;font-size:.84rem;text-decoration:none;
 }
-.methodology-page .methodology-toc a span{flex:none;color:#946f3c;font-weight:800;font-variant-numeric:tabular-nums}
+.methodology-page .methodology-toc a span{flex:none;color:#805d2e;font-weight:800;font-variant-numeric:tabular-nums}
 .methodology-page .methodology-toc a:hover{background:#f0e9dc;color:var(--khmer-deep);text-decoration:none}
 .methodology-page .methodology-body{
   min-width:0;grid-column:2;margin:0;padding:clamp(22px,3.2vw,42px);
