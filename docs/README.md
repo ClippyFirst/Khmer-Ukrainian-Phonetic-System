@@ -56,6 +56,7 @@ This is the navigation map for the repository. It does not replace the canonical
 - [Research work](research/) — bounded external G2P and engine-coverage investigations.
 - [Engineering plans and specifications](superpowers/) — dated plans/specifications retained as project history; they do not supersede the current handoff.
 - [Agent operations](agents/) — codebase map, issue-tracker conventions and reviewed methodology references.
+- [UI/UX skill adoption](agents/ui-ux-skills-adoption.md) — curated project-local design, frontend, motion and accessibility skills.
 
 ## Repository layout
 
