@@ -825,13 +825,13 @@ test("capture desktop and mobile visual review screenshots for all public pages"
       const skipLinkBottom = await skipLink.evaluate(element => element.getBoundingClientRect().bottom);
       expect(skipLinkBottom, `${target.path} skip link should stay hidden in the initial visual capture`).toBeLessThan(0);
       // Chromium's full-page capture can paint off-canvas fixed elements at the document origin.
-      // Hide only the unfocused skip link in the review artifact; live-page keyboard behavior is tested above.
+      // Remove only this already-verified off-canvas link from the test page before capture; live-page behavior is tested above.
+      await skipLink.evaluate(element => element.remove());
       await page.screenshot({
         path: testInfo.outputPath(`khmer-heritage-${target.name}-${viewport.name}.png`),
         fullPage: true,
         animations: "disabled",
-        caret: "hide",
-        style: ".skip-link:not(:focus) { visibility: hidden !important; }"
+        caret: "hide"
       });
     }
   }
