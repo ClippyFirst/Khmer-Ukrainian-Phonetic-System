@@ -162,8 +162,8 @@ test("skip links stay outside the viewport until keyboard focus", async ({ page 
     await page.keyboard.press("Tab");
     await expect(skipLink).toBeFocused();
     await expect(skipLink).toBeVisible();
-    const focusedBounds = await skipLink.boundingBox();
-    expect(focusedBounds?.top, `${path} skip link should enter the viewport on focus`).toBeGreaterThanOrEqual(0);
+    const focusedTop = await skipLink.evaluate(element => element.getBoundingClientRect().top);
+    expect(focusedTop, `${path} skip link should enter the viewport on focus`).toBeGreaterThanOrEqual(0);
   }
 });
 
@@ -820,6 +820,10 @@ test("capture desktop and mobile visual review screenshots for all public pages"
         await expect(page.locator("#results")).toBeVisible();
       }
       await expect(page.locator("body")).toBeVisible();
+      const skipLink = page.getByRole("link", { name: "Перейти до основного вмісту" });
+      await expect(skipLink).not.toBeFocused();
+      const skipLinkBottom = await skipLink.evaluate(element => element.getBoundingClientRect().bottom);
+      expect(skipLinkBottom, `${target.path} skip link should stay hidden in the initial visual capture`).toBeLessThan(0);
       await page.screenshot({
         path: testInfo.outputPath(`khmer-heritage-${target.name}-${viewport.name}.png`),
         fullPage: true,
