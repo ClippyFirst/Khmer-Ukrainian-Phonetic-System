@@ -181,3 +181,32 @@ select{display:block;width:100%;min-height:44px;padding:9px 12px;border:1px soli
 .research-drawer-content{display:grid;gap:12px;padding:0 16px 18px}.research-drawer-content>.result-grid{margin-top:0}
 .input-research-options .research-drawer-content{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
 @media(max-width:760px){.beta-disclosure>summary{align-items:flex-start;flex-direction:column;gap:3px}.input-research-options .research-drawer-content{grid-template-columns:1fr}.research-drawer>summary{padding:12px}}
+
+/* Methodology publication — eight-section canonical layout */
+.methodology-page{max-width:1120px;margin:0 auto;padding:clamp(18px,4vw,44px);color:var(--text,#202124)}
+.methodology-page .methodology-hero{padding:clamp(22px,4vw,42px);margin:22px 0 28px;border:1px solid var(--line,#ddd);border-radius:22px;background:var(--panel,#fff)}
+.methodology-page .methodology-hero .eyebrow{margin:0 0 10px;color:var(--muted,#666);font-size:.78rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+.methodology-page .methodology-hero h1{margin:0 0 14px;font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;letter-spacing:-.035em}
+.methodology-page .methodology-hero h1 em{font-style:normal;color:var(--accent,var(--red,#a33))}
+.methodology-page .methodology-hero .lead{max-width:850px;margin:0;color:var(--muted,#666);font-size:1.08rem;line-height:1.75}
+.methodology-page .methodology-alert{display:grid;gap:7px;margin:0 0 28px;padding:16px 19px;border:1px solid var(--line,#ddd);border-left:4px solid var(--accent,var(--red,#a33));border-radius:12px;background:var(--panel,#fff);line-height:1.65}
+.methodology-page .methodology-toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:0 0 30px;padding:20px;border:1px solid var(--line,#ddd);border-radius:16px;background:var(--panel,#fff)}
+.methodology-page .methodology-toc h2{grid-column:1/-1;margin:0 0 6px;font-size:1.1rem}
+.methodology-page .methodology-toc a{display:flex;gap:10px;padding:8px 10px;border-radius:8px;color:inherit;text-decoration:none;line-height:1.4}
+.methodology-page .methodology-toc a:hover{background:var(--surface,#f3f3f3);text-decoration:underline}
+.methodology-page .methodology-toc a span{color:var(--muted,#777);font-variant-numeric:tabular-nums}
+.methodology-page .methodology-body{padding:clamp(18px,3vw,34px);border:1px solid var(--line,#ddd);border-radius:18px;background:var(--panel,#fff);line-height:1.78;overflow-wrap:anywhere}
+.methodology-page .methodology-body h2{margin:2.8rem 0 1rem;padding-top:1.4rem;border-top:1px solid var(--line,#ddd);font-size:clamp(1.35rem,2.6vw,1.75rem);line-height:1.3}
+.methodology-page .methodology-body h2:first-child{margin-top:0}
+.methodology-page .methodology-body h3{margin:1.9rem 0 .7rem;font-size:1.12rem;line-height:1.4}
+.methodology-page .methodology-body p,.methodology-page .methodology-body li{line-height:1.78}
+.methodology-page .methodology-body li{margin:.3rem 0}
+.methodology-page .methodology-body ul,.methodology-page .methodology-body ol{padding-left:1.5rem}
+.methodology-page .methodology-table-wrap{max-width:100%;overflow-x:auto;margin:1rem 0 1.6rem;border:1px solid var(--line,#ddd);border-radius:10px}
+.methodology-page .methodology-body table{width:100%;min-width:520px;border-collapse:collapse;font-size:.92rem}
+.methodology-page .methodology-body th,.methodology-page .methodology-body td{padding:.65rem .75rem;border-bottom:1px solid var(--line,#ddd);text-align:left;vertical-align:top}
+.methodology-page .methodology-body th{background:var(--surface,#f4f4f4);font-weight:750}
+.methodology-page .methodology-body tr:last-child td{border-bottom:0}
+.methodology-page .methodology-body code{padding:.12em .32em;border-radius:4px;background:var(--surface,#f2f2f2);font-size:.9em}
+.methodology-page .methodology-footer{margin:18px 0 0;color:var(--muted,#777);font-size:.88rem}
+@media(max-width:640px){.methodology-page{padding:12px}.methodology-page .methodology-toc{grid-template-columns:1fr}.methodology-page .methodology-body table{font-size:.84rem}}
