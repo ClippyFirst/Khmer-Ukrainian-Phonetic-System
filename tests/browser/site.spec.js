@@ -831,7 +831,8 @@ test("capture desktop and mobile visual review screenshots for all public pages"
         path: testInfo.outputPath(`khmer-heritage-${target.name}-${viewport.name}.png`),
         fullPage: true,
         animations: "disabled",
-        caret: "hide"
+        caret: "hide",
+        style: ".skip-link:not(:focus) { visibility: hidden !important; }"
       });
     }
   }
