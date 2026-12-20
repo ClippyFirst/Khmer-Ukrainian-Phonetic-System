@@ -836,3 +836,36 @@ test("capture desktop and mobile visual review screenshots for all public pages"
     }
   }
 });
+
+test("all visible links and controls expose a keyboard-visible focus indicator on every public page", async ({ page }) => {
+  for (const path of ["/", "/system.html", "/methodology.html"]) {
+    await page.goto(path);
+    await page.keyboard.press("Tab");
+    const interactive = page.locator("a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])");
+    const count = await interactive.count();
+    let checked = 0;
+
+    for (let index = 0; index < count; index++) {
+      const element = interactive.nth(index);
+      if (!(await element.isVisible())) continue;
+      await element.focus();
+      const focus = await element.evaluate(node => {
+        const style = getComputedStyle(node);
+        return {
+          matchesFocusVisible: node.matches(":focus-visible"),
+          outlineWidth: style.outlineWidth,
+          outlineStyle: style.outlineStyle,
+          boxShadow: style.boxShadow
+        };
+      });
+      expect(focus.matchesFocusVisible, `${path} interactive element ${index} should use keyboard focus-visible styling`).toBe(true);
+      const hasOutline = focus.outlineStyle !== "none" && Number.parseFloat(focus.outlineWidth) > 0;
+      const hasShadow = focus.boxShadow !== "none";
+      expect(hasOutline || hasShadow, `${path} interactive element ${index} should have a visible focus indicator`).toBe(true);
+      checked++;
+    }
+
+    expect(checked, `${path} should contain visible interactive elements to audit`).toBeGreaterThan(0);
+  }
+});
+
