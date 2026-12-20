@@ -7,7 +7,8 @@ test.beforeEach(async ({ page }, testInfo) => {
     "primary method switch is visible beside the main result without opening research details",
     "phonetic mode never substitutes an orthographic romanization fallback for unresolved IPA",
     "unresolved independent vowel keeps orthographic fallback out of the phonetic result",
-    "strict withholds archived external IPA candidates while Soft and Super-soft may expose them"
+    "strict withholds archived external IPA candidates while Soft and Super-soft may expose them",
+    "capture desktop and mobile visual review screenshots for all public pages"
   ].includes(testInfo.title)) return;
   await page.addInitScript(() => {
     document.addEventListener("DOMContentLoaded", () => {
@@ -776,5 +777,36 @@ test("methodology publication text meets WCAG AA normal-text contrast", async ({
     const ratio = await contrastRatio(page, foreground, background);
     expect(ratio, `${foreground} against ${background}`).not.toBeNull();
     expect(ratio, `${foreground} against ${background}: ${ratio}`).toBeGreaterThanOrEqual(4.5);
+  }
+});
+
+
+test("capture desktop and mobile visual review screenshots for all public pages", async ({ page }, testInfo) => {
+  const pages = [
+    { name: "service", path: "/", sample: "ខ្មែរ" },
+    { name: "system", path: "/system.html" },
+    { name: "methodology", path: "/methodology.html" }
+  ];
+  const viewports = [
+    { name: "desktop", width: 1440, height: 1000 },
+    { name: "mobile", width: 390, height: 844 }
+  ];
+
+  for (const viewport of viewports) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    for (const target of pages) {
+      await page.goto(target.path);
+      if (target.sample) {
+        await page.locator("#source").fill(target.sample);
+        await expect(page.locator("#results")).toBeVisible();
+      }
+      await expect(page.locator("body")).toBeVisible();
+      await page.screenshot({
+        path: testInfo.outputPath(`khmer-heritage-${target.name}-${viewport.name}.png`),
+        fullPage: true,
+        animations: "disabled",
+        caret: "hide"
+      });
+    }
   }
 });
