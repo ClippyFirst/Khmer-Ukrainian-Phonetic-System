@@ -102,6 +102,16 @@ async function contrastRatio(page, foregroundSelector, backgroundSelector) {
   }, { foregroundSelector, backgroundSelector });
 }
 
+test("decorative page gradients retain an opaque paper background for contrast checks", async ({ page }) => {
+  await page.goto("/");
+  const background = await page.locator("body").evaluate(element => {
+    const style = getComputedStyle(element);
+    return { color: style.backgroundColor, image: style.backgroundImage };
+  });
+  expect(background.color).toMatch(/^rgb\\(/);
+  expect(background.image).not.toBe("none");
+});
+
 test("key service-page text styles meet WCAG AA normal-text contrast", async ({ page }) => {
   await page.goto("/");
   await page.locator("#source").fill("ក");
