@@ -754,6 +754,8 @@ test("Khmer numbers embedded in mixed text are expanded before IPA analysis", as
 
 test("methodology publication page exposes keyboard skip navigation", async ({ page }) => {
   await page.goto("/methodology.html");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+  await expect(page.getByRole("navigation", { name: "Зміст методології" })).toBeVisible();
   const skipLink = page.getByRole("link", { name: "Перейти до основного вмісту" });
   await page.keyboard.press("Tab");
   await expect(skipLink).toBeFocused();
