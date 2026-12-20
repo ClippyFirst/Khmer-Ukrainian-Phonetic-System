@@ -1,8 +1,10 @@
 ## Current continuation: Khmer Heritage UI/UX redesign — 2026-12-20
 
 **Task branch:** `design/khmer-heritage-ui-ux-20261220`  
+**Draft PR:** [#627](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/627)  
 **Base:** `main` at `e28316c5201710bbdae8df8eee9b85a6b171aedf`  
-**Status:** PARTIAL — implementation committed on the task branch; exact-head CI and browser evidence pending. No merge or deployment performed.
+**Exact verified head:** `99901aebd9bc3c95b31a3d6b41fc3867c2b91b30`  
+**Status:** IMPLEMENTATION AND HOSTED CHECKS COMPLETE; manual visual/accessibility review remains outstanding. No merge or deployment performed.
 
 ### Intent and scope
 
@@ -19,19 +21,29 @@ Redesign the three public HTML surfaces as one coherent Khmer Heritage / Modern 
 
 | Item | Status | Evidence / acceptance |
 |---|---|---|
-| Curated project-local UI/UX skills in .agents/skills | PARTIAL | Six skill files plus adoption record, adapted from the five requested upstream collections |
-| Shared Khmer Heritage visual layer | PARTIAL | New local CSS file; no runtime dependency |
-| Service page hierarchy and input affordance | PARTIAL | Visible field label, clear primary action, visible beta caveat, hero and local architecture illustration |
-| System reference navigation and hero | PARTIAL | Consistent navigation, visual system and responsive hero |
-| Canonical methodology layout | PARTIAL | Shared navigation, editorial hero, sticky desktop contents rail, responsive single-column fallback |
-| Local engine and linguistic behavior unchanged | TODO | Diff inspection and existing web checks |
-| Build and web test suite | BLOCKED | No shell in connected GitHub environment; hosted CI required |
-| Browser screenshots, keyboard and screen-reader review | BLOCKED | No live browser/screenshot tool available in this session |
-| Exact-head GitHub Actions | TODO | Inspect after branch update and PR creation |
+| Curated project-local UI/UX skills in .agents/skills | DONE | Six project-local skill files plus source/adoption record, adapted from the five requested upstream collections |
+| Shared Khmer Heritage visual layer | DONE | Local CSS design system; no runtime dependency |
+| Service page hierarchy and input affordance | DONE | Visible field label, primary action, beta caveat, hero and local architectural illustration |
+| System reference navigation and hero | DONE | Consistent three-page navigation, visual system and responsive hero |
+| Canonical methodology layout | DONE | Editorial hero, desktop contents rail, mobile fallback, responsive tables |
+| Local engine and linguistic behavior unchanged | VERIFIED | Diff scope and passing regression/parity checks; no engine/runtime linguistic files changed |
+| Build and web test suite | PASS | Exact-head Quality workflow #9573 succeeded, including Python tests, generated lexicon validation, web checks, parity suites, benchmarks and site build |
+| Browser smoke and methodology accessibility coverage | PASS | Exact-head Chromium workflow #2697 succeeded, including methodology-page skip navigation, landmarks, narrow viewport and contrast checks |
+| Manual visual screenshots, keyboard walkthrough and screen-reader review | NOT RUN | No live browser/screenshot or assistive-technology session available through this connector |
 
-### Verification boundary
+### Exact-head verification
 
-Do not describe the UI as visually verified or WCAG-conformant until exact-head browser evidence and manual checks exist. GitHub Actions can establish only the checks included in its workflows. Independent phonetic accuracy is outside this visual task and remains governed by the existing evidence policy.
+All checks below ran against `99901aebd9bc3c95b31a3d6b41fc3867c2b91b30`:
+
+- Quality checks [#9573](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50676495435): **success**. All 18 steps in the main test job completed successfully, including Python tests, generated lexicon validation, Node/web checks, Python/JavaScript structural and lexical parity, consonant-rule and segmentation parity, deterministic engine benchmarks, browser tokenizer benchmark, and site build.
+- Chromium browser smoke [#2697](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50676495411): **success**, including the added `/methodology.html` checks.
+- These exact-head runs supersede earlier cancelled/superseded workflow attempts.
+
+### Verification boundary and remaining work
+
+- Hosted CI proves only the automated checks present in the workflows; it is not a substitute for manual visual inspection, a full keyboard walkthrough, or screen-reader testing.
+- Do not claim full WCAG conformance or independent phonetic accuracy from this UI task.
+- PR #627 remains a draft and is not merged. Do not merge or deploy without an explicit user instruction.
 
 ## Current continuation: deterministic neural-distilled Khmer IPA engine — 2026-11-25
 
