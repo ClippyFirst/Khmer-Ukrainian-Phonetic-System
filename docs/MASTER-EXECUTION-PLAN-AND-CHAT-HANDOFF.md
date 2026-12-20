@@ -1,3 +1,38 @@
+## Current continuation: Khmer Heritage UI/UX redesign — 2026-12-20
+
+**Task branch:** `design/khmer-heritage-ui-ux-20261220`  
+**Base:** `main` at `e28316c5201710bbdae8df8eee9b85a6b171aedf`  
+**Status:** PARTIAL — implementation committed on the task branch; exact-head CI and browser evidence pending. No merge or deployment performed.
+
+### Intent and scope
+
+Redesign the three public HTML surfaces as one coherent Khmer Heritage / Modern Research Interface. The service remains the primary task surface; system reference and canonical methodology become coordinated editorial documentation. The design uses warm paper, deep temple blue, terracotta red, muted gold, and restrained Khmer architectural line art.
+
+### Preserved contracts
+
+- No changes to Python/JavaScript Khmer parsing, phonology, IPA, Ukrainian adaptation, BGN/PCGN romanization, Web Worker, or fallback behavior.
+- Preserve all stable DOM IDs and existing input/output controls.
+- Preserve Strict / Soft / Super-soft behavior, uncertainty labels, local-only processing, and research caveats.
+- No new framework, runtime dependency, remote font, telemetry, API, or hosting provider. GitHub Pages remains the only public deployment target.
+
+### Implementation checklist
+
+| Item | Status | Evidence / acceptance |
+|---|---|---|
+| Curated project-local UI/UX skills in .agents/skills | DONE_IN_BRANCH | Six skill files plus adoption record, adapted from the five requested upstream collections |
+| Shared Khmer Heritage visual layer | DONE_IN_BRANCH | New local CSS file; no runtime dependency |
+| Service page hierarchy and input affordance | DONE_IN_BRANCH | Visible field label, clear primary action, visible beta caveat, hero and local architecture illustration |
+| System reference navigation and hero | DONE_IN_BRANCH | Consistent navigation, visual system and responsive hero |
+| Canonical methodology layout | DONE_IN_BRANCH | Shared navigation, editorial hero, sticky desktop contents rail, responsive single-column fallback |
+| Local engine and linguistic behavior unchanged | TODO_VERIFY | Diff inspection and existing web checks |
+| Build and web test suite | BLOCKED_LOCAL | No shell in connected GitHub environment; hosted CI required |
+| Browser screenshots, keyboard and screen-reader review | BLOCKED_LOCAL | No live browser/screenshot tool available in this session |
+| Exact-head GitHub Actions | TODO | Inspect after branch update and PR creation |
+
+### Verification boundary
+
+Do not describe the UI as visually verified or WCAG-conformant until exact-head browser evidence and manual checks exist. GitHub Actions can establish only the checks included in its workflows. Independent phonetic accuracy is outside this visual task and remains governed by the existing evidence policy.
+
 ## Current continuation: deterministic neural-distilled Khmer IPA engine — 2026-11-25
 
 **Current integration branch:** `feat/deterministic-neural-distillation-20261125`  
