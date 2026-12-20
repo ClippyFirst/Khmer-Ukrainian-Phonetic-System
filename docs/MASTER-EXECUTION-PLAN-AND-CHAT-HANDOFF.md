@@ -946,3 +946,11 @@ PR [#603](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/60
 - Regression tests explicitly make raw mapping raise if either path calls it. Existing Python/browser typed-IPA adapter contract remains unchanged.
 - Exact tested head 1d0c4aa1f74f897e62fd1a4fb592212b4afb79c2: Quality [50060231717 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50060231717), including Python tests, source/registry and JSON validation, web checks, Python/JS structural/lexical/rule/segmentation parity, deterministic engine benchmarks, build. Browser smoke [50060231646 — SUCCESS](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50060231646).
 - No phonological rules, source IPA values, Ukrainian correspondences, generated pronunciation data, independent IPA gold, or research evidence changed. No new linguistic claim is made; the change enforces an existing architecture contract.
+
+## UI/UX continuation — methodology-page accessibility coverage — 2026-12-20
+
+- Follow-up audit found that several browser tests described as covering the methodology page actually exercised `/system.html`; the standalone `/methodology.html` publication page was absent from the narrow-viewport and landmark/name checks.
+- Extended the existing Playwright coverage to include `/methodology.html` at 320, 375 and 420 CSS-pixel viewport widths, document landmark and accessible-name checks, keyboard skip navigation, and WCAG AA 4.5:1 contrast checks for methodology body text and headings.
+- The existing test for `/system.html` skip navigation was renamed to reflect the page it actually exercises; a separate methodology-page skip-navigation test now covers the publication page.
+- Scope is test-only: no UI runtime, Khmer parsing/phonology, IPA, romanization, or Ukrainian adaptation behavior changed.
+- Exact-head Quality workflow for commit `d5fff8255169a6a66fc2ead2cbc0b1b2ef4da793` was queued/running at the time of this note. Do not mark the added checks as passing until that run completes. The connector session does not provide a local Playwright/browser execution environment; verify the browser smoke workflow on the exact head before closing this task.
