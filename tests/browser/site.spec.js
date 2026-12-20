@@ -158,7 +158,7 @@ test("service page exposes a keyboard skip link to the main content", async ({ p
   await expect(page.locator("#main-content")).toBeFocused();
 });
 
-test("methodology page exposes the same keyboard skip navigation", async ({ page }) => {
+test("system page exposes keyboard skip navigation", async ({ page }) => {
   await page.goto("/system.html");
   const skipLink = page.getByRole("link", { name: "Перейти до основного вмісту" });
   await page.keyboard.press("Tab");
@@ -529,7 +529,7 @@ test("service page keeps visible controls usable by keyboard after results appea
 });
 
 test("service and methodology pages do not create document-level horizontal overflow on narrow screens", async ({ page }) => {
-  for (const path of ["/", "/system.html"]) {
+  for (const path of ["/", "/system.html", "/methodology.html"]) {
     for (const width of [320, 375, 420]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
@@ -546,7 +546,7 @@ test("service and methodology pages do not create document-level horizontal over
 
 
 test("service and methodology pages expose coherent document landmarks and named controls", async ({ page }) => {
-  for (const path of ["/", "/system.html"]) {
+  for (const path of ["/", "/system.html", "/methodology.html"]) {
     await page.goto(path);
     const structure = await page.evaluate(() => {
       const accessibleName = element => {
@@ -749,4 +749,30 @@ test("Khmer numbers embedded in mixed text are expanded before IPA analysis", as
   await page.locator("#source").fill("ខ្មែរ 123");
   await expect(page.locator("#issue-text")).toContainText("Числові записи перед IPA-аналізом розгорнуто");
   await expect(page.locator("#ipa-result")).not.toHaveText("ខ្មែរ 123");
+});
+
+
+test("methodology publication page exposes keyboard skip navigation", async ({ page }) => {
+  await page.goto("/methodology.html");
+  const skipLink = page.getByRole("link", { name: "Перейти до основного вмісту" });
+  await page.keyboard.press("Tab");
+  await expect(skipLink).toBeFocused();
+  await expect(skipLink).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#main-content$/);
+  await expect(page.locator("#main-content")).toBeFocused();
+});
+
+test("methodology publication text meets WCAG AA normal-text contrast", async ({ page }) => {
+  await page.goto("/methodology.html");
+  const pairs = [
+    [".methodology-body p", ".methodology-body"],
+    [".methodology-body li", ".methodology-body"],
+    [".methodology-body h2", ".methodology-body"]
+  ];
+  for (const [foreground, background] of pairs) {
+    const ratio = await contrastRatio(page, foreground, background);
+    expect(ratio, `${foreground} against ${background}`).not.toBeNull();
+    expect(ratio, `${foreground} against ${background}: ${ratio}`).toBeGreaterThanOrEqual(4.5);
+  }
 });
