@@ -4,25 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'">
-<meta name="description" content="Khmer → українська практична транскрипція. Локальний дослідницький сервіс.">
+<meta name="description" content="Локальний дослідницький сервіс для передачі кмерського письма українською через фонологічний аналіз та IPA."><meta name="theme-color" content="#173d5c">
 <title>ខ្មែរ / УКРАЇНСЬКА</title>
-<link rel="stylesheet" href="./src/styles/main.css?v=20261117-wcag-contrast">
+<link rel="stylesheet" href="./src/styles/main.css?v=20261220-khmer-heritage"><link rel="stylesheet" href="./src/styles/khmer-heritage.css?v=20261220">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
 <main id="main-content" class="shell" tabindex="-1">
 <header class="header">
-  <div class="topline"><a class="brand" href="./index.html"><span class="mark">ខ</span><span>ខ្មែរ / УКРАЇНСЬКА</span></a><nav class="site-nav" aria-label="Основна навігація"><a href="./index.html" aria-current="page">Сервіс</a><a href="./methodology.html">Методологія</a></nav><span class="local"><i></i> локальна обробка</span></div>
-  <div class="hero"><p class="eyebrow">Khmer → Ukrainian · practical transcription</p><h1>Кмерський текст,<br><em>українське читання.</em></h1><p class="lead">Дослідницький інструмент для передачі кмерського письма або BGN/PCGN-романізації українською. Не перекладає значення: відокремлює фонетичний шлях від орфографічної передачі латинського запису.</p></div>
+  <div class="topline"><a class="brand" href="./index.html"><span class="mark">ខ</span><span>ខ្មែរ / УКРАЇНСЬКА</span></a><nav class="site-nav" aria-label="Основна навігація"><a href="./index.html" aria-current="page">Сервіс</a><a href="./system.html">Система</a><a href="./methodology.html">Методологія</a></nav><span class="local"><i></i> локальна обробка</span></div>
+  <div class="hero hero-home"><div class="hero-copy"><h1>Кмерський текст,<br><em>українське читання.</em></h1><p class="lead">Дослідницький інструмент для передачі кмерського письма або BGN/PCGN-романізації українською. Не перекладає значення: відокремлює фонетичний шлях від орфографічної передачі латинського запису.</p><div class="hero-meta"><span>Khmer → Ukrainian</span><span>IPA як проміжний рівень</span><span>Локальна обробка</span></div><a class="hero-cta" href="#workspace">Почати транскрипцію <span aria-hidden="true">↘</span></a></div><div class="hero-visual" aria-hidden="true"><svg viewBox="0 0 520 380" role="presentation"><path class="temple-frame" d="M36 324H484M68 324V286H452V324M98 286V251H422V286M132 251V220H388V251M165 220V190H355V220M194 190V159H326V190M218 159V127H302V159M238 127V92H282V127M247 92V65H273V92"/><path class="temple-roof" d="M75 286L110 251L145 286M112 251L148 220L184 251M148 220L181 190L215 220M182 190L208 159L238 190M212 159L232 127L255 159M235 127L250 92L267 127M248 92L260 52L272 92"/><path class="temple-detail" d="M105 286V324M145 286V324M185 251V324M225 220V324M265 190V324M305 220V324M345 251V324M385 286V324M415 286V324M160 286H360M192 251H328M222 220H298M244 190H276"/><path class="temple-lotus" d="M260 34C248 19 249 9 260 3C271 9 272 19 260 34ZM260 34C242 27 230 30 227 42C241 49 252 44 260 34ZM260 34C278 27 290 30 293 42C279 49 268 44 260 34Z"/><path class="temple-ground" d="M48 342H472M82 354H438M128 366H392"/><circle class="temple-sun" cx="408" cy="90" r="28"/><path class="temple-sun" d="M408 48V37M408 143V132M366 90H355M461 90H450M378 60L370 52M446 128L438 120M438 60L446 52M370 128L378 120"/></svg><span>Кампучія · архітектурний мотив</span></div></div>
 </header>
 
-<details class="issue beta-disclosure"><summary><strong>Публічна бета · дослідницька система</strong><span>Що означають обмеження результату</span></summary><div><p>Це дослідницька пропозиція, а не офіційний стандарт. Незалежного експертно ад’юдикованого IPA gold corpus немає; емпірична точність не вимірюється. Непідтверджені форми позначаються як PROPOSED, EVIDENCE_LIMITED або NOT_ESTABLISHED. <a href="./system.html#research-progress">Межі валідації →</a></p></div></details>
+<aside class="beta-note" role="note"><span class="beta-note-mark" aria-hidden="true">i</span><p><strong>Дослідницька бета.</strong> Незалежного експертно ад’юдикованого IPA gold corpus поки немає, тому емпірична точність не заявляється. Невизначеність залишається видимою в результатах. <a href="./system.html#research-progress">Як читати результати</a></p></aside>
 
-<section class="workspace" aria-labelledby="input-title">
+<section id="workspace" class="workspace" aria-labelledby="input-title">
   <div class="bar"><div class="section-title"><span class="num">A</span><div><small>ВХІД</small><h2 id="input-title">Кмерський текст або романізація</h2></div></div><span id="count" class="muted">0 символів</span></div>
-  <label class="sr" for="source">Введіть кмерський текст або латинську романізацію BGN/PCGN 1972</label>
+  <label class="field-label" for="source">Вставте кмерський текст або латинську романізацію BGN/PCGN 1972</label>
   <div class="input-frame"><textarea id="source" rows="6" spellcheck="false" lang="und" placeholder="ឧទាហរណ៍៖ ខ្មែរ або Kâmpŭchéa"></textarea><div class="hint"><span>Khmer / BGN-PCGN Latin · один формат за раз</span><span>без сервера</span></div></div>
-  <div class="controls"><button type="button" data-copy="source" aria-label="Копіювати кмерський текст" class="button">Копіювати ввід</button><button type="button" id="example" class="button primary">Приклад <b>↗</b></button><button type="button" id="clear" class="button">Очистити</button></div>
+  <div class="controls"><button type="button" id="example" class="button primary">Спробувати приклад <span aria-hidden="true">↗</span></button><button type="button" id="clear" class="button">Очистити</button><button type="button" data-copy="source" aria-label="Копіювати кмерський текст" class="button button-quiet">Копіювати ввід</button></div>
   <details class="research-drawer input-research-options"><summary><span><strong>Налаштування й докладний аналіз</strong><small>Профіль вимови та Strict / Soft / Super-soft</small></span></summary><div class="research-drawer-content">
     <div><small>ПРОФІЛЬ ВИМОВИ · ФОНЕТИЧНИЙ РЕЖИМ</small><select id="profile" aria-label="Профіль вимови"><option value="khmer-pph-careful-citation-v1" selected>Пномпень · сучасна ретельна словникова вимова</option></select></div>
     <div data-method-panel="phonetic"><small>РІВЕНЬ ДЕТАЛІЗАЦІЇ · ФОНЕТИЧНИЙ РЕЖИМ</small><select id="output-level" aria-label="Рівень деталізації"><option value="strict">Strict · лише джерельно індексовані пропозиції</option><option value="balanced">Soft · частковий результат із поясненням невизначеності</option><option value="exploratory" selected>Super-soft · додаткові дослідницькі підказки</option></select><p id="output-level-note" class="unit-note" aria-live="polite">PROPOSED означає джерельно індексовану пропозицію, а не експертне підтвердження.</p></div>
@@ -55,7 +55,7 @@
 
 <section class="system-teaser"><div><small>АВТОРСЬКА СИСТЕМА</small><h2>Чому саме так?</h2><p>Система не є офіційним національним стандартом. Вона відокремлює кмерську орфографію, фонетику та українське графічне рішення й показує межі доказовості.</p></div><a href="./system.html">Пояснення системи <span>↗</span></a></section>
 
-<footer><div><strong>ខ្មែរ / УКРАЇНСЬКА</strong><span>Research-grade practical transcription · 2026</span></div><div><span>ClippyFirst / Khmer-Ukrainian-Phonetic-System</span><a href="https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System" target="_blank" rel="noreferrer">GitHub ↗</a></div></footer>
+<footer><div><strong>ខ្មែរ / УКРАЇНСЬКА</strong><span>Дослідницька практична транскрипція · 2026</span></div><div><nav aria-label="Навігація внизу сторінки"><a href="./system.html">Система</a><a href="./methodology.html">Методологія</a><a href="https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System" target="_blank" rel="noreferrer">GitHub ↗</a></nav></div></footer>
 <p id="live" class="sr" aria-live="polite"></p>
 </main>
 <script type="module" src="./src/main.js"></script>
