@@ -48,6 +48,7 @@ body{
   background:
     radial-gradient(ellipse at 12% 2%,rgba(180,138,79,.10),transparent 31rem),
     linear-gradient(180deg,#f8f5ed 0%,var(--paper) 42%,#f0ebdf 100%);
+  background-color:var(--paper);
   color:var(--ink);
 }
 ::selection{background:#d9c39b;color:#172b3b}
@@ -515,4 +516,4 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 
 /* Keep retained browser accessibility contracts while using the new editorial hero. */
 .hero-copy .eyebrow{margin:0 0 12px;color:#9b3c34;font-size:.78rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
-.system-page .doc .muted{color:#3f4c54}
+.doc .muted{color:#805d2e}
