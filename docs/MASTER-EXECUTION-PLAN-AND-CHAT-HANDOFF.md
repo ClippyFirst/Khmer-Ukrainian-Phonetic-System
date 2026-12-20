@@ -19,14 +19,14 @@ Redesign the three public HTML surfaces as one coherent Khmer Heritage / Modern 
 
 | Item | Status | Evidence / acceptance |
 |---|---|---|
-| Curated project-local UI/UX skills in .agents/skills | DONE_IN_BRANCH | Six skill files plus adoption record, adapted from the five requested upstream collections |
-| Shared Khmer Heritage visual layer | DONE_IN_BRANCH | New local CSS file; no runtime dependency |
-| Service page hierarchy and input affordance | DONE_IN_BRANCH | Visible field label, clear primary action, visible beta caveat, hero and local architecture illustration |
-| System reference navigation and hero | DONE_IN_BRANCH | Consistent navigation, visual system and responsive hero |
-| Canonical methodology layout | DONE_IN_BRANCH | Shared navigation, editorial hero, sticky desktop contents rail, responsive single-column fallback |
-| Local engine and linguistic behavior unchanged | TODO_VERIFY | Diff inspection and existing web checks |
-| Build and web test suite | BLOCKED_LOCAL | No shell in connected GitHub environment; hosted CI required |
-| Browser screenshots, keyboard and screen-reader review | BLOCKED_LOCAL | No live browser/screenshot tool available in this session |
+| Curated project-local UI/UX skills in .agents/skills | PARTIAL | Six skill files plus adoption record, adapted from the five requested upstream collections |
+| Shared Khmer Heritage visual layer | PARTIAL | New local CSS file; no runtime dependency |
+| Service page hierarchy and input affordance | PARTIAL | Visible field label, clear primary action, visible beta caveat, hero and local architecture illustration |
+| System reference navigation and hero | PARTIAL | Consistent navigation, visual system and responsive hero |
+| Canonical methodology layout | PARTIAL | Shared navigation, editorial hero, sticky desktop contents rail, responsive single-column fallback |
+| Local engine and linguistic behavior unchanged | TODO | Diff inspection and existing web checks |
+| Build and web test suite | BLOCKED | No shell in connected GitHub environment; hosted CI required |
+| Browser screenshots, keyboard and screen-reader review | BLOCKED | No live browser/screenshot tool available in this session |
 | Exact-head GitHub Actions | TODO | Inspect after branch update and PR creation |
 
 ### Verification boundary
