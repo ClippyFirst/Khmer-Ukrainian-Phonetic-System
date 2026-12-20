@@ -1,3 +1,26 @@
+## Latest continuation: expanded keyboard focus audit — 2026-12-20
+
+**Task branch:** `design/khmer-heritage-ui-ux-20261220`  
+**Draft PR:** [#627](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/pull/627)  
+**Accessibility test commit:** `1774dbbd429b4e1e7d6283050e26b0546d986e0e`  
+**Verification:** Quality checks [#9597](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50682128028) SUCCESS; Chromium browser smoke [#2709](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50682128022) SUCCESS — 58 passed, 1 skipped, 0 failed.  
+**Visual artifact:** [six responsive captures #17388807342](https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/actions/runs/50682128022/artifacts/17388807342).
+
+### Audit extension
+
+- Added a Playwright check that visits all three public pages and checks every visible link and enabled button/input/select/textarea for `:focus-visible` and a non-empty visible outline or box-shadow.
+- The new test passed on the first hosted Chromium run. No production CSS/HTML or Khmer linguistic behavior needed changing.
+- The same run retained all existing narrow viewport, contrast, landmark, skip-link, local-worker, no-external-request, and screenshot checks.
+- Exact PR merge-ref Chromium run reports **58 passed, 1 skipped, 0 failed**. Quality checks also passed, including Python tests, generated lexicon validation, Node/web checks, Python/JavaScript parity suites, benchmarks, and site build.
+
+### Remaining accessibility boundary
+
+This extends automated keyboard-focus coverage; it is not a substitute for a complete human keyboard walkthrough, screen-reader testing with assistive technology, or a formal WCAG conformance assessment. Do not claim those were completed. No independent Khmer phonetic accuracy claim is implied.
+
+PR #627 remains draft, open, and unmerged. No deployment or change to `main` has been performed.
+
+---
+
 ## Current continuation: Khmer Heritage UI/UX redesign — 2026-12-20
 
 **Task branch:** `design/khmer-heritage-ui-ux-20261220`  
