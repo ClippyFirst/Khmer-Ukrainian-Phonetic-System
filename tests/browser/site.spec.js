@@ -108,7 +108,7 @@ test("decorative page gradients retain an opaque paper background for contrast c
     const style = getComputedStyle(element);
     return { color: style.backgroundColor, image: style.backgroundImage };
   });
-  expect(background.color).toMatch(/^rgb\\(/);
+  expect(background.color.startsWith("rgb(")).toBe(true);
   expect(background.image).not.toBe("none");
 });
 
