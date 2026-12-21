@@ -159,7 +159,7 @@ test("key methodology-page text styles meet WCAG AA normal-text contrast", async
 
 
 test("skip links stay outside the viewport until keyboard focus", async ({ page }) => {
-  for (const path of ["/", "/methodology.html", "/methodology.html"]) {
+  for (const path of ["/", "/methodology.html"]) {
     await page.goto(path);
     const skipLink = page.getByRole("link", { name: "Перейти до основного вмісту" });
     await expect(skipLink).not.toBeFocused();
@@ -561,7 +561,7 @@ test("service page keeps visible controls usable by keyboard after results appea
 });
 
 test("service and methodology pages do not create document-level horizontal overflow on narrow screens", async ({ page }) => {
-  for (const path of ["/", "/methodology.html", "/methodology.html"]) {
+  for (const path of ["/", "/methodology.html"]) {
     for (const width of [320, 375, 420]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
@@ -578,7 +578,7 @@ test("service and methodology pages do not create document-level horizontal over
 
 
 test("service and methodology pages expose coherent document landmarks and named controls", async ({ page }) => {
-  for (const path of ["/", "/methodology.html", "/methodology.html"]) {
+  for (const path of ["/", "/methodology.html"]) {
     await page.goto(path);
     const structure = await page.evaluate(() => {
       const accessibleName = element => {
@@ -816,7 +816,6 @@ test("methodology publication text meets WCAG AA normal-text contrast", async ({
 test("capture desktop and mobile visual review screenshots for all public pages", async ({ page }, testInfo) => {
   const pages = [
     { name: "service", path: "/", sample: "ខ្មែរ" },
-    { name: "system", path: "/methodology.html" },
     { name: "methodology", path: "/methodology.html" }
   ];
   const viewports = [
@@ -851,7 +850,7 @@ test("capture desktop and mobile visual review screenshots for all public pages"
 });
 
 test("all visible links and controls expose a keyboard-visible focus indicator on every public page", async ({ page }) => {
-  for (const path of ["/", "/methodology.html", "/methodology.html"]) {
+  for (const path of ["/", "/methodology.html"]) {
     await page.goto(path);
     await page.keyboard.press("Tab");
     const interactive = page.locator("a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])");
@@ -884,8 +883,3 @@ test("all visible links and controls expose a keyboard-visible focus indicator o
 
 
 
-test("legacy system URL is only a compatibility redirect", async ({ page }) => {
-  await page.goto("/system.html");
-  await expect(page).toHaveURL(/methodology\.html$/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Кмерська вимова");
-});

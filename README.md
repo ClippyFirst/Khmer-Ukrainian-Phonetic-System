@@ -31,7 +31,7 @@ The canonical methodology page includes an evidence coverage dashboard generated
 The repository now contains the two-page public web layer:
 
 - `index.html` — the Khmer → Ukrainian service.
-- `system.html` — explanation of the author's practical transcription system.
+- `system.html` — compatibility redirect to `methodology.html`; it contains no duplicate documentation.\n- `methodology.html` — canonical document's practical transcription system.
 
 The visual direction is intentionally based on **Cambodia's blue, red and white national palette**, used as controlled accents within an editorial, typographic research-tool design. The structure follows the user's established Chinese service pattern while keeping Khmer-specific linguistic logic independent.
 

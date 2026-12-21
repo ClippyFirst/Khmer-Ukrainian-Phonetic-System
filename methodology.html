@@ -146,23 +146,20 @@
 <p>Основні структурні описи кмерського письма та фонологічні інвентарі спираються на Unicode Standard, Chapter 16, і матеріали опису кмерської орфографії SIL/R12a; модель голосних також посилається на дослідження Khmer phonology, зазначене в реєстрі даних як Chem (2020). Внутрішні файли даних зберігають машинні посилання на джерела для окремих записів.</p>
 <ul><li><a href="https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-16/">Unicode Standard, Chapter 16 — Khmer</a></li><li><a href="https://r12a.github.io/scripts/khmr/">SIL / R12a — Khmer orthography</a></li><li><a href="./docs/DETERMINISTIC-RULE-ENGINE.md">Детермінований контракт рушія</a></li><li><a href="./data/khmer/consonants.json">Реєстр приголосних</a></li><li><a href="./data/khmer/vowels.json">Реєстр голосних</a></li><li><a href="./data/khmer/signs.json">Реєстр знаків</a></li><li><a href="./data/ukrainian/practical-policy.json">Українська практична політика</a></li></ul>
 <p>Система має розглядатися як дослідницька та практична проєктна транскрипція з явними межами доказовості. Там, де точну вимову не встановлено, коректним результатом є позначена невизначеність, а не правдоподібна, але неперевірена українська форма.</p>
-</section>
-<p class="methodology-footer">Джерельний Markdown: <a href="https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/blob/main/docs/methodology.md">docs/methodology.md</a>. Сторінка відтворює ту саму восьмирозділову методологію.</p>
-
-<section id="coverage-audit" class="methodology-evidence" aria-labelledby="coverage-title">
-  <span class="docno">8.7</span><div><h2 id="coverage-title">Аудит доказового покриття</h2>
+<div id="coverage-audit" class="methodology-evidence" aria-labelledby="coverage-title">
+  <span class="docno">8.7</span><div><h3 id="coverage-title">Аудит доказового покриття</h3>
   <p>Цей динамічний аудит показує, для яких комбінацій залежного голосного знака та серії приголосного вже є приклади в реєстрі джерел. Він не оцінює точність транскрипції та не замінює повну матрицю «знак × серія × довгота × кода × склад × профіль».</p>
   <div id="coverage-summary" class="coverage-summary" role="status" aria-live="polite"><p>Завантаження локального звіту покриття…</p></div>
   <div class="coverage-table-wrap"><table id="coverage-table"><caption class="sr">Залежні голосні знаки за серіями приголосних та статус доказів</caption><thead><tr><th>Знак</th><th>Код Unicode</th><th>Серія</th><th>Статус доказів</th><th>IPA з джерела</th><th>Ідентифікатори</th></tr></thead><tbody id="coverage-rows"><tr><td colspan="6">Звіт ще завантажується.</td></tr></tbody></table></div>
-  <h3>Контекстні приклади з джерел</h3><p class="muted">Показано лише те, що прямо зафіксовано в джерельних випадках. Орфографічний фінальний знак не прирівнюється до фонологічної коди; відсутність позначки довготи не означає короткий голосний.</p>
+  <h4>Контекстні приклади з джерел</h4><p class="muted">Показано лише те, що прямо зафіксовано в джерельних випадках. Орфографічний фінальний знак не прирівнюється до фонологічної коди; відсутність позначки довготи не означає короткий голосний.</p>
   <div class="coverage-table-wrap"><table id="coverage-context-table"><caption class="sr">Джерельні приклади та явно зафіксований контекст</caption><thead><tr><th>ID</th><th>Орфографія</th><th>Серія</th><th>Залежні голосні</th><th>Орфографічна кода/маркер</th><th>Транскрипція джерела</th><th>Статус і довгота</th></tr></thead><tbody id="coverage-context-rows"><tr><td colspan="7">Звіт ще завантажується.</td></tr></tbody></table></div>
   <p class="muted">«Є приклад з джерела» не означає еталонну вимову. «Не встановлено» означає, що система не має достатнього доказу для цієї точної комбінації. Конфлікти джерел не зводяться до одного значення.</p>
   <div id="coverage-conflicts" class="callout"><b>Конфлікти та обмеження</b><span>Дивіться джерельний реєстр і повний машинозчитуваний звіт.</span></div>
   <a class="repo-link" href="./reports/khmer-coverage-audit.json">Відкрити повний JSON-звіт ↗</a></div>
 </section>
-<section class="methodology-evidence" aria-labelledby="evidence-sources-title">
-  <span class="docno">8.8</span><div><h2 id="evidence-sources-title">Джерела та межі перевірки</h2>
-  <p>Структуру кмерського письма описує Unicode Standard, Chapter 16; сучасну орфографію та графемно-фонологічні відповідності — матеріали R12a; вокалізм спирається на акустичні й фонологічні дослідження. Окремі діалектні процеси Пномпеня не переносяться автоматично до активного ретельного вимовного профілю. Українські практичні відповідники залишаються авторською проєктною політикою.</p>
+<div class="methodology-evidence" aria-labelledby="evidence-sources-title">
+  <span class="docno">8.8</span><div><h3 id="evidence-sources-title">Джерела та межі перевірки</h3>
+  <p>Структуру кмерського письма описує Unicode Standard, Chapter 16; сучасну орфографію та графемно-фонологічні відповідності — матеріали R12a; вокалізм спирається на акустичні й фонологічні дослідження. Окремі діалектні процеси Пномпеня не переносяться автоматично до активного ретельного вимовного профілю. Українські практичні відповідники залишаються авторською проєктною політикою. Тут також зафіксовано валідацію складних випадків і її межі.</p>
   <p>Позиційні рішення охоплюють регістри, шифтери та кластери; приголосні й голосні мають контекстні відповідники. Після IPA застосовуються правила практичного написання, зокрема контекстна українська йотація та /w/ → в. Наприклад, для ភាសាខ្មែរ проєктна форма — «п'ієса к'мае». Вибір ґ для /ɡ/ є окремою контрастивною політикою; Український правопис 2026 §122 зазвичай передає іншомовний [g] через г, а ґ допускає в окремих випадках імітації особових назв.</p>
   <ul class="sources">
     <li><a href="https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-16/" target="_blank" rel="noreferrer">Unicode Standard, Chapter 16 — Khmer</a> — структура письма, регістри та компоненти.</li>
@@ -174,7 +171,10 @@
   </ul>
   <p>Автоматичні тести перевіряють реалізацію, структуру та відтворюваність. Вони не є фонетичною експертизою. Незалежний експертно ад’юдикований IPA gold corpus для активного профілю наразі відсутній, тому емпіричну точність у відсотках не заявлено.</p>
   <p><a href="./docs/BETA-RELEASE-CHECKLIST.md">Чекліст публічної бети</a> · <a href="./docs/BETA-RELEASE-POLICY.md">Політика бети</a> · <a href="./reports/khmer-coverage-audit.json">Машинозчитуваний звіт покриття</a>.</p>
-</div></section>
+</div></div>
+</section>
+<p class="methodology-footer">Джерельний Markdown: <a href="https://github.com/ClippyFirst/Khmer-Ukrainian-Phonetic-System/blob/main/docs/methodology.md">docs/methodology.md</a>. Сторінка відтворює ту саму восьмирозділову методологію.</p>
+
 </main>
 <script type="module" src="./src/coverage.js"></script>
 </body>
