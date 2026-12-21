@@ -6,9 +6,6 @@ test.beforeEach(async ({ page }, testInfo) => {
     "IPA and Latin romanization remain visible outside the collapsed analysis drawer",
     "primary method switch is visible beside the main result without opening research details",
     "default output presents one romanization-derived Ukrainian result",
-    "phonetic mode never substitutes an orthographic romanization fallback for unresolved IPA",
-    "unresolved independent vowel keeps orthographic fallback out of the phonetic result",
-    "strict withholds archived external IPA candidates while Soft and Super-soft may expose them",
     "capture desktop and mobile visual review screenshots for all public pages"
   ].includes(testInfo.title)) return;
   await page.addInitScript(() => {
