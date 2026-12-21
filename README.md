@@ -28,10 +28,11 @@ The public static service is hosted exclusively on GitHub Pages. Deployment is p
 
 The canonical methodology page includes an evidence coverage dashboard generated from `reports/khmer-coverage-audit.json`. It exposes the dependent-vowel × consonant-series inventory and clearly distinguishes source-attested examples from unresolved cells and source conflicts. The dashboard is an evidence-status view, not a pronunciation-accuracy score.
 
-The repository now contains the two-page public web layer:
+The public web layer has one service page and one canonical documentation page:
 
 - `index.html` — the Khmer → Ukrainian service.
-- `system.html` — compatibility redirect to `methodology.html`; it contains no duplicate documentation.\n- `methodology.html` — canonical document's practical transcription system.
+- `methodology.html` — the single canonical document covering linguistic rules, engine architecture, evidence and limitations.
+- `system.html` — compatibility redirect to `methodology.html`; it contains no duplicate documentation.
 
 The visual direction is intentionally based on **Cambodia's blue, red and white national palette**, used as controlled accents within an editorial, typographic research-tool design. The structure follows the user's established Chinese service pattern while keeping Khmer-specific linguistic logic independent.
 
