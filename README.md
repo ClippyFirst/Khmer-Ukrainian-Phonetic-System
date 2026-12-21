@@ -140,7 +140,8 @@ A reproducible first-order evidence inventory is available via `python scripts/c
 - `src/khmer_ua/` — implementation.
 - `tests/` — regression tests.
 - `docs/` — methodology, system specification, implementation, validation and references.
-- `index.html` / `system.html` — static web service.
+- `index.html` — static web service.
+- `methodology.html` — canonical public documentation.
 
 ## Web development
 
