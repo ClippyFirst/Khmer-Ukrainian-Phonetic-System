@@ -133,7 +133,6 @@ if (typeof document !== "undefined") {
       ? "— · для готової романізації оберіть метод «З романізації»"
       : moveMarkerToWordEnd(data.ua);
     const romanizationUaOutput = uaRomanized.text || "???";
-    const romanizationIpaUaOutput = romanizationUaOutput;
     uaOrthographicResult.textContent = romanizationUaOutput;
     uaOrthographicStatus.textContent = uaRomanized.status === "PROVISIONAL"
       ? "PROVISIONAL · BGN/PCGN-derived орфографічна передача; не вимова."
