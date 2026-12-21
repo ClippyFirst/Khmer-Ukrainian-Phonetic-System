@@ -495,3 +495,21 @@ if (unregisteredCoengPair.units[0]?.partial_candidate_kind !== "ONSET_ONLY"
     || unregisteredCoengPair.units[0]?.candidate_id) {
   throw new Error("unregistered COENG pairs must not inherit a cluster pronunciation candidate");
 }
+
+
+// Romanization mode has exactly one Ukrainian route: BGN/PCGN-derived
+// orthographic rendering. A partial IPA onset must never become a competing
+// Ukrainian answer or appear beside the same romanization result.
+if (js.includes('buildRomanizationIpaCandidate')) {
+  throw new Error("romanization mode must not build a second IPA-mediated Ukrainian candidate");
+}
+if (!js.includes('const romanizationIpaUaOutput = romanizationUaOutput')) {
+  throw new Error("romanization mode must use the single direct BGN/PCGN Ukrainian rendering");
+}
+if (!js.includes('uaResultTitle.textContent = "Українська з романізації"')) {
+  throw new Error("romanization mode must have one stable Ukrainian result title");
+}
+if (!js.includes('uaOrthographicPanel.hidden = activeMode === "romanization"')) {
+  throw new Error("the duplicate orthographic result panel must be hidden when its result is already primary");
+}
+console.log("single Ukrainian romanization route: PASS");
