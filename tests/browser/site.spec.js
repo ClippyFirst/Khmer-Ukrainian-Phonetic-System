@@ -7,7 +7,8 @@ test.beforeEach(async ({ page }, testInfo) => {
     "primary method switch is visible beside the main result without opening research details",
     "phonetic mode never substitutes an orthographic romanization fallback for unresolved IPA",
     "unresolved independent vowel keeps orthographic fallback out of the phonetic result",
-    "strict withholds archived external IPA candidates while Soft and Super-soft may expose them"
+    "strict withholds archived external IPA candidates while Soft and Super-soft may expose them",
+    "capture desktop and mobile visual review screenshots for all public pages"
   ].includes(testInfo.title)) return;
   await page.addInitScript(() => {
     document.addEventListener("DOMContentLoaded", () => {
@@ -102,6 +103,16 @@ async function contrastRatio(page, foregroundSelector, backgroundSelector) {
   }, { foregroundSelector, backgroundSelector });
 }
 
+test("decorative page gradients retain an opaque paper background for contrast checks", async ({ page }) => {
+  await page.goto("/");
+  const background = await page.locator("body").evaluate(element => {
+    const style = getComputedStyle(element);
+    return { color: style.backgroundColor, image: style.backgroundImage };
+  });
+  expect(background.color.startsWith("rgb(")).toBe(true);
+  expect(background.image).not.toBe("none");
+});
+
 test("key service-page text styles meet WCAG AA normal-text contrast", async ({ page }) => {
   await page.goto("/");
   await page.locator("#source").fill("ក");
@@ -137,6 +148,25 @@ test("key methodology-page text styles meet WCAG AA normal-text contrast", async
 });
 
 
+test("skip links stay outside the viewport until keyboard focus", async ({ page }) => {
+  for (const path of ["/", "/system.html", "/methodology.html"]) {
+    await page.goto(path);
+    const skipLink = page.getByRole("link", { name: "Перейти до основного вмісту" });
+    await expect(skipLink).not.toBeFocused();
+    const hiddenBounds = await skipLink.evaluate(element => {
+      const rect = element.getBoundingClientRect();
+      return { top: rect.top, bottom: rect.bottom };
+    });
+    expect(hiddenBounds.bottom, `${path} skip link should not occupy the initial viewport`).toBeLessThan(0);
+
+    await page.keyboard.press("Tab");
+    await expect(skipLink).toBeFocused();
+    await expect(skipLink).toBeVisible();
+    const focusedTop = await skipLink.evaluate(element => element.getBoundingClientRect().top);
+    expect(focusedTop, `${path} skip link should enter the viewport on focus`).toBeGreaterThanOrEqual(0);
+  }
+});
+
 test("service page exposes a keyboard skip link to the main content", async ({ page }) => {
   await page.goto("/");
   const skipLink = page.getByRole("link", { name: "Перейти до основного вмісту" });
@@ -148,7 +178,7 @@ test("service page exposes a keyboard skip link to the main content", async ({ p
   await expect(page.locator("#main-content")).toBeFocused();
 });
 
-test("methodology page exposes the same keyboard skip navigation", async ({ page }) => {
+test("system page exposes keyboard skip navigation", async ({ page }) => {
   await page.goto("/system.html");
   const skipLink = page.getByRole("link", { name: "Перейти до основного вмісту" });
   await page.keyboard.press("Tab");
@@ -519,7 +549,7 @@ test("service page keeps visible controls usable by keyboard after results appea
 });
 
 test("service and methodology pages do not create document-level horizontal overflow on narrow screens", async ({ page }) => {
-  for (const path of ["/", "/system.html"]) {
+  for (const path of ["/", "/system.html", "/methodology.html"]) {
     for (const width of [320, 375, 420]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
@@ -536,7 +566,7 @@ test("service and methodology pages do not create document-level horizontal over
 
 
 test("service and methodology pages expose coherent document landmarks and named controls", async ({ page }) => {
-  for (const path of ["/", "/system.html"]) {
+  for (const path of ["/", "/system.html", "/methodology.html"]) {
     await page.goto(path);
     const structure = await page.evaluate(() => {
       const accessibleName = element => {
@@ -740,3 +770,102 @@ test("Khmer numbers embedded in mixed text are expanded before IPA analysis", as
   await expect(page.locator("#issue-text")).toContainText("Числові записи перед IPA-аналізом розгорнуто");
   await expect(page.locator("#ipa-result")).not.toHaveText("ខ្មែរ 123");
 });
+
+
+test("methodology publication page exposes keyboard skip navigation", async ({ page }) => {
+  await page.goto("/methodology.html");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+  await expect(page.getByRole("navigation", { name: "Зміст методології" })).toBeVisible();
+  const skipLink = page.getByRole("link", { name: "Перейти до основного вмісту" });
+  await page.keyboard.press("Tab");
+  await expect(skipLink).toBeFocused();
+  await expect(skipLink).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#main-content$/);
+  await expect(page.locator("#main-content")).toBeFocused();
+});
+
+test("methodology publication text meets WCAG AA normal-text contrast", async ({ page }) => {
+  await page.goto("/methodology.html");
+  const pairs = [
+    [".methodology-body p", ".methodology-body"],
+    [".methodology-body li", ".methodology-body"],
+    [".methodology-body h2", ".methodology-body"]
+  ];
+  for (const [foreground, background] of pairs) {
+    const ratio = await contrastRatio(page, foreground, background);
+    expect(ratio, `${foreground} against ${background}`).not.toBeNull();
+    expect(ratio, `${foreground} against ${background}: ${ratio}`).toBeGreaterThanOrEqual(4.5);
+  }
+});
+
+
+test("capture desktop and mobile visual review screenshots for all public pages", async ({ page }, testInfo) => {
+  const pages = [
+    { name: "service", path: "/", sample: "ខ្មែរ" },
+    { name: "system", path: "/system.html" },
+    { name: "methodology", path: "/methodology.html" }
+  ];
+  const viewports = [
+    { name: "desktop", width: 1440, height: 1000 },
+    { name: "mobile", width: 390, height: 844 }
+  ];
+
+  for (const viewport of viewports) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    for (const target of pages) {
+      await page.goto(target.path);
+      if (target.sample) {
+        await page.locator("#source").fill(target.sample);
+        await expect(page.locator("#results")).toBeVisible();
+      }
+      await expect(page.locator("body")).toBeVisible();
+      const skipLink = page.getByRole("link", { name: "Перейти до основного вмісту" });
+      await expect(skipLink).not.toBeFocused();
+      const skipLinkBottom = await skipLink.evaluate(element => element.getBoundingClientRect().bottom);
+      expect(skipLinkBottom, `${target.path} skip link should stay hidden in the initial visual capture`).toBeLessThan(0);
+      // Chromium's full-page capture can paint off-canvas fixed elements at the document origin.
+      // Remove only this already-verified off-canvas link from the test page before capture; live-page behavior is tested above.
+      await skipLink.evaluate(element => element.remove());
+      await page.screenshot({
+        path: testInfo.outputPath(`khmer-heritage-${target.name}-${viewport.name}.png`),
+        fullPage: true,
+        animations: "disabled",
+        caret: "hide"
+      });
+    }
+  }
+});
+
+test("all visible links and controls expose a keyboard-visible focus indicator on every public page", async ({ page }) => {
+  for (const path of ["/", "/system.html", "/methodology.html"]) {
+    await page.goto(path);
+    await page.keyboard.press("Tab");
+    const interactive = page.locator("a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])");
+    const count = await interactive.count();
+    let checked = 0;
+
+    for (let index = 0; index < count; index++) {
+      const element = interactive.nth(index);
+      if (!(await element.isVisible())) continue;
+      await element.focus();
+      const focus = await element.evaluate(node => {
+        const style = getComputedStyle(node);
+        return {
+          matchesFocusVisible: node.matches(":focus-visible"),
+          outlineWidth: style.outlineWidth,
+          outlineStyle: style.outlineStyle,
+          boxShadow: style.boxShadow
+        };
+      });
+      expect(focus.matchesFocusVisible, `${path} interactive element ${index} should use keyboard focus-visible styling`).toBe(true);
+      const hasOutline = focus.outlineStyle !== "none" && Number.parseFloat(focus.outlineWidth) > 0;
+      const hasShadow = focus.boxShadow !== "none";
+      expect(hasOutline || hasShadow, `${path} interactive element ${index} should have a visible focus indicator`).toBe(true);
+      checked++;
+    }
+
+    expect(checked, `${path} should contain visible interactive elements to audit`).toBeGreaterThan(0);
+  }
+});
+

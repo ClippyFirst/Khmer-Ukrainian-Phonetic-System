@@ -31,3 +31,11 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Verify visible results in Chromium
         run: npm run test:browser
+      - name: Upload responsive visual review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: khmer-heritage-visual-review-${{ github.run_id }}
+          path: test-results/**/*.png
+          if-no-files-found: warn
+          retention-days: 14
