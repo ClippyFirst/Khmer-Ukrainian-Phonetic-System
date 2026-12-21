@@ -2,7 +2,9 @@ name: Quality checks
 
 "on":
   push:
+    branches: [main]
   pull_request:
+    branches: [main]
 
 concurrency:
   group: quality-${{ github.event.pull_request.head.ref || github.ref_name }}
