@@ -26,7 +26,7 @@ The public static service is hosted exclusively on GitHub Pages. Deployment is p
 
 ## Web service
 
-The system page now includes an evidence coverage dashboard generated from `reports/khmer-coverage-audit.json`. It exposes the dependent-vowel × consonant-series inventory and clearly distinguishes source-attested examples from unresolved cells and source conflicts. The dashboard is an evidence-status view, not a pronunciation-accuracy score.
+The canonical methodology page includes an evidence coverage dashboard generated from `reports/khmer-coverage-audit.json`. It exposes the dependent-vowel × consonant-series inventory and clearly distinguishes source-attested examples from unresolved cells and source conflicts. The dashboard is an evidence-status view, not a pronunciation-accuracy score.
 
 The repository now contains the two-page public web layer:
 
@@ -147,7 +147,7 @@ The web layer is dependency-light and uses native browser APIs. Exact npm depend
 
 `npm ci` followed by `npm test` and `npm run build`
 
-The structural web test verifies the two-page architecture, canonical research-data imports, explicit unresolved states, and the absence of duplicated linguistic mapping tables in the browser adapter. The production build is generated with Vite.
+The structural web test verifies the service-plus-single-document architecture, canonical research-data imports, explicit unresolved states, evidence-dashboard integration, and the absence of duplicated linguistic mapping tables in the browser adapter. The production build is generated with Vite.
 
 The web requirements are frozen in:
 
@@ -182,7 +182,7 @@ Implemented:
 - proposed Ukrainian practical target layer;
 - pronunciation-profile abstraction;
 - evidence registry and provenance-bearing test corpus;
-- two-page static web service;
+- static web service with one canonical methodology/documentation page;
 - conservative browser adapter with explicit unresolved states;
 - Cambodia-oriented visual design system;
 - structural web tests.

@@ -143,11 +143,11 @@ test("key service-page text styles meet WCAG AA normal-text contrast", async ({ 
 });
 
 test("key methodology-page text styles meet WCAG AA normal-text contrast", async ({ page }) => {
-  await page.goto("/system.html");
+  await page.goto("/methodology.html");
   await page.keyboard.press("Tab");
   const pairs = [
-    [".doc .muted", "body"],
-    [".docno", "body"],
+    [".methodology-body p", ".methodology-body"],
+    [".methodology-body li", ".methodology-body"],
     [".skip-link", ".skip-link"]
   ];
   for (const [foreground, background] of pairs) {
@@ -159,7 +159,7 @@ test("key methodology-page text styles meet WCAG AA normal-text contrast", async
 
 
 test("skip links stay outside the viewport until keyboard focus", async ({ page }) => {
-  for (const path of ["/", "/system.html", "/methodology.html"]) {
+  for (const path of ["/", "/methodology.html", "/methodology.html"]) {
     await page.goto(path);
     const skipLink = page.getByRole("link", { name: "Перейти до основного вмісту" });
     await expect(skipLink).not.toBeFocused();
@@ -188,15 +188,10 @@ test("service page exposes a keyboard skip link to the main content", async ({ p
   await expect(page.locator("#main-content")).toBeFocused();
 });
 
-test("system page exposes keyboard skip navigation", async ({ page }) => {
+test("legacy system URL redirects to the canonical methodology page", async ({ page }) => {
   await page.goto("/system.html");
-  const skipLink = page.getByRole("link", { name: "Перейти до основного вмісту" });
-  await page.keyboard.press("Tab");
-  await expect(skipLink).toBeFocused();
-  await expect(skipLink).toBeVisible();
-  await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/#main-content$/);
-  await expect(page.locator("#main-content")).toBeFocused();
+  await expect(page).toHaveURL(/\\/methodology\\.html$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Кмерська вимова");
 });
 
 test("Khmer source-located inherent-vowel output is tier B without a DOM exception", async ({ page }) => {
@@ -566,7 +561,7 @@ test("service page keeps visible controls usable by keyboard after results appea
 });
 
 test("service and methodology pages do not create document-level horizontal overflow on narrow screens", async ({ page }) => {
-  for (const path of ["/", "/system.html", "/methodology.html"]) {
+  for (const path of ["/", "/methodology.html", "/methodology.html"]) {
     for (const width of [320, 375, 420]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
@@ -583,7 +578,7 @@ test("service and methodology pages do not create document-level horizontal over
 
 
 test("service and methodology pages expose coherent document landmarks and named controls", async ({ page }) => {
-  for (const path of ["/", "/system.html", "/methodology.html"]) {
+  for (const path of ["/", "/methodology.html", "/methodology.html"]) {
     await page.goto(path);
     const structure = await page.evaluate(() => {
       const accessibleName = element => {
@@ -793,6 +788,7 @@ test("methodology publication page exposes keyboard skip navigation", async ({ p
   await page.goto("/methodology.html");
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
   await expect(page.getByRole("navigation", { name: "Зміст методології" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Аудит доказового покриття" })).toBeVisible();
   const skipLink = page.getByRole("link", { name: "Перейти до основного вмісту" });
   await page.keyboard.press("Tab");
   await expect(skipLink).toBeFocused();
@@ -820,7 +816,7 @@ test("methodology publication text meets WCAG AA normal-text contrast", async ({
 test("capture desktop and mobile visual review screenshots for all public pages", async ({ page }, testInfo) => {
   const pages = [
     { name: "service", path: "/", sample: "ខ្មែរ" },
-    { name: "system", path: "/system.html" },
+    { name: "system", path: "/methodology.html" },
     { name: "methodology", path: "/methodology.html" }
   ];
   const viewports = [
@@ -855,7 +851,7 @@ test("capture desktop and mobile visual review screenshots for all public pages"
 });
 
 test("all visible links and controls expose a keyboard-visible focus indicator on every public page", async ({ page }) => {
-  for (const path of ["/", "/system.html", "/methodology.html"]) {
+  for (const path of ["/", "/methodology.html", "/methodology.html"]) {
     await page.goto(path);
     await page.keyboard.press("Tab");
     const interactive = page.locator("a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])");
@@ -886,3 +882,10 @@ test("all visible links and controls expose a keyboard-visible focus indicator o
   }
 });
 
+
+
+test("legacy system URL is only a compatibility redirect", async ({ page }) => {
+  await page.goto("/system.html");
+  await expect(page).toHaveURL(/methodology\.html$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Кмерська вимова");
+});

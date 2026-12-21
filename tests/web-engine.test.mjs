@@ -8,7 +8,7 @@ import { segmentKhmerWordsDetailed, segmentKhmerWordsCandidates, describeWordSeg
 import fullWordFrequency from "../data/khmer/google-pronunciation-full-frequency.json" with { type: "json" };
 
 const html = fs.readFileSync("index.html", "utf8");
-const systemHtml = fs.readFileSync("system.html", "utf8");
+const systemHtml = fs.readFileSync("methodology.html", "utf8");
 const js = fs.readFileSync("src/main.js", "utf8") + "\n" + fs.readFileSync("src/khmer-engine-core.js", "utf8");
 const outputLevelStart = html.indexOf('<select id="output-level"');
 const outputLevelEnd = html.indexOf("</select>", outputLevelStart);
@@ -60,7 +60,7 @@ if (!outputLevelSelector.includes('value="strict"') || !outputLevelSelector.incl
 if (!js.includes('outputLevelMode === "strict"') || !js.includes('outputLevelMode === "exploratory"') || !js.includes('outputLevel?.addEventListener("change"')) throw new Error("output-level presentation policy is not wired to the interface");
 if (!js.includes('unit.partial_candidate_kind === "ONSET_ONLY"')) throw new Error("the primary detail view must distinguish onset-only IPA previews from orthographic fallback");
 }
-for (const x of ["Регістри, шифтери та кластери", "Приголосні: українська ціль", "Голосні: контекст важливіший за знак", "/c/","/h/","/ʋ/","/w/","Валідація складних випадків","ភាសាខ្មែរ","п\u0027ієса к\u0027мае"]) {
+for (const x of ["Регістри, шифтери та кластери", "контекстна українська йотація", "/c/","/h/","/ʋ/","/w/","Валідація складних випадків","ភាសាខ្មែរ","п\u0027ієса к\u0027мае"]) {
   if (!systemHtml.includes(x)) throw new Error("system missing " + x);
 }
 for (const x of ["NOT_ESTABLISHED", "EVIDENCE_LIMITED", "BA_TO_PA_EXCEPTION", "MULTIPLE_REGISTER_SHIFTERS", "khmer-pph-careful-citation-v1", "practical-policy.json", "web-fixtures.json"]) {
@@ -69,7 +69,7 @@ for (const x of ["NOT_ESTABLISHED", "EVIDENCE_LIMITED", "BA_TO_PA_EXCEPTION", "M
 if (js.includes("const CONSONANTS = {") || js.includes("const UA = {") || js.includes("const VOWELS = {")) {
   throw new Error("web adapter still contains duplicated linguistic mapping tables");
 }
-if (!vite.includes("index.html") || !vite.includes("system.html")) throw new Error("Vite config does not build both public pages");
+if (!vite.includes("index.html") || !vite.includes("methodology.html") || !vite.includes("system.html")) throw new Error("Vite config must build the service, canonical methodology and legacy redirect");
 if (Object.keys(policy.segments).length < 40) throw new Error("Ukrainian policy unexpectedly incomplete");
 if (Object.keys(fixtures).length < 16) throw new Error("web fixtures unexpectedly incomplete");
 if (!fixtures["ជាខ្មែរ"] || fixtures["ជាខ្មែរ"].ipa !== "/ciə ˈkʰmae/" || fixtures["ជាខ្មែរ"].ua !== "тьіє к'мае") {
@@ -304,7 +304,7 @@ console.log("mixed-input status and series coverage guards: PASS");
 console.log("deterministic consonant-unit guards: PASS");
 
 
-const coverageHtml = fs.readFileSync("system.html", "utf8");
+const coverageHtml = fs.readFileSync("methodology.html", "utf8");
 const coverageAdapter = fs.readFileSync("src/coverage.js", "utf8");
 const coverageReport = JSON.parse(fs.readFileSync("reports/khmer-coverage-audit.json", "utf8"));
 if (!coverageHtml.includes('id="coverage-audit"') || !coverageHtml.includes('src="./src/coverage.js"')) {
@@ -347,7 +347,7 @@ console.log("orthographic fallback isolation from IPA-derived output: PASS");
 
 console.log("evidence coverage dashboard integration: PASS");
 
-for (const x of ['<nav class="site-nav" aria-label="Основна навігація">','href="./index.html" aria-current="page"','href="./system.html"']) {
+for (const x of ['<nav class="site-nav" aria-label="Основна навігація">','href="./index.html" aria-current="page"','href="./methodology.html"']) {
   if (!html.includes(x)) throw new Error("primary navigation is missing " + x);
 }
 
@@ -517,3 +517,13 @@ if (!js.includes('$("ua-orthographic-panel").hidden = true')
   throw new Error("duplicate Ukrainian output panels must remain hidden in every mode");
 }
 console.log("single default Ukrainian output and isolated IPA mode: PASS");
+
+
+const canonicalMethodology = fs.readFileSync("methodology.html", "utf8");
+const legacySystem = fs.readFileSync("system.html", "utf8");
+const requiredSections = ["1. Вступ і призначення системи","2. Фонетичний принцип і IPA","3. Таблиці основних відповідників","4. Позиційні правила","5. Особливі фонетичні явища","6. Правила практичного написання","7. Повна таблиця транскрипції","8. Рушії та українські адаптери"];
+for (const heading of requiredSections) if (!canonicalMethodology.includes(heading)) throw new Error("canonical methodology is missing template section: " + heading);
+if (!canonicalMethodology.includes('id="coverage-audit"') || !canonicalMethodology.includes('src="./src/coverage.js"')) throw new Error("canonical methodology must retain the evidence coverage audit");
+if (!legacySystem.includes("url=./methodology.html") || legacySystem.includes("Детермінований правиловий рушій")) throw new Error("system.html must be a redirect, not a second documentation page");
+if (canonicalMethodology.includes('<a href="./system.html">')) throw new Error("canonical methodology must not link back to the legacy system page");
+console.log("single canonical methodology page and eight-section template: PASS");
