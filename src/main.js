@@ -97,9 +97,8 @@ if (typeof document !== "undefined") {
         ? "Пакет @gmana/km-translit 0.1.2 відкидає діакритики BGN/PCGN; контекстні голосні не можна відновити однозначно."
         : "Діакритичні форми BGN/PCGN підтримуються за таблицею; невідомі латинські фрагменти залишаються в ⟦…⟧. Українські відповідники — проєктні кандидати.";
     const romanizationOnlyInput = hasLatin && !hasKhmer;
-    // A Latin BGN/PCGN input is already romanized: do not send it through the
-    // Khmer orthography parser and then present its expected abstention as the
-    // primary result. Route it to the separate orthographic UA renderer.
+    // A Latin BGN/PCGN input is already romanized; use the same single
+    // orthographic Ukrainian renderer without invoking Khmer phonology.
     $("ipa-result").textContent = romanizationOnlyInput
       ? "— · IPA не застосовується до готової романізації"
       : data.ipa;
