@@ -11,7 +11,8 @@ const serviceHtml = readFileSync(new URL("../index.html", import.meta.url), "utf
 assert.doesNotMatch(serviceHtml, /source-result|source-card/u, "the original Khmer input must not be duplicated as a fourth output card");
 assert.match(serviceHtml, /id="mode-phonetic"/u, "the phonetic mode must be selectable");
 assert.match(serviceHtml, /id="mode-romanization"/u, "the romanization mode must be selectable");
-assert.match(serviceHtml, /data-method-panel="romanization"/u, "romanization output must be isolated from phonetic output");
+assert.doesNotMatch(serviceHtml, /data-method-panel="romanization"/u, "romanization mode must not render a second Ukrainian output panel");
+assert.match(serviceHtml, /id="romanization-panel"/u, "the Latin romanization intermediate must remain visible");
 assert.match(serviceHtml, /data-method-panel="phonetic"/u, "IPA and phonetic Ukrainian output must be isolated");
 assert.match(serviceHtml, /id="ua-result"/u, "the service must expose one primary Ukrainian output");
 assert.doesNotMatch(serviceHtml, /id="ua-orthographic-panel"|id="ua-romanization-panel"/u, "duplicate Ukrainian romanization result cards must not be rendered");
