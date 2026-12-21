@@ -318,43 +318,48 @@ test("clear control restores the empty state", async ({ page }) => {
   await expect(page.locator("#empty")).toBeVisible();
 });
 
-test("romanization mode renders a separate provisional Ukrainian form", async ({ page }) => {
+test("romanization mode uses one Ukrainian result from the BGN/PCGN-derived form", async ({ page }) => {
   await page.goto("/");
   await page.locator("#source").fill("សុខា");
   await page.locator("#mode-romanization").click();
   await expect(page.locator("#romanization-result")).toHaveText("Sokha");
-  await expect(page.locator("#ua-romanization-result")).toHaveText("Сок'а");
-  await expect(page.locator("#ua-romanization-status")).toContainText("PROVISIONAL");
-  await expect(page.locator("#ua-result-title")).toHaveText("Українська через романізацію (попередня IPA)");
-  await expect(page.locator("#ua-result")).toHaveText("с???");
-  await expect(page.locator("#ua-result-description")).toContainText("IPA-кандидат: s?");
+  await expect(page.locator("#ua-result-title")).toHaveText("Українська з романізації");
+  await expect(page.locator("#ua-result")).toHaveText("Сок'а");
+  await expect(page.locator("#ua-result")).toHaveText(await page.locator("#ua-romanization-result").textContent());
+  await expect(page.locator("#ua-result-description")).toContainText("Єдиний шлях");
+  await expect(page.locator("#ua-result-description")).not.toContainText("IPA-кандидат");
+  await expect(page.locator("#ua-orthographic-panel")).toBeHidden();
   await expect(page.locator("#ipa-result")).toBeVisible();
 });
 
 
-test("romanization mode updates its contract when input switches between Khmer and Latin", async ({ page }) => {
+test("romanization mode keeps one output contract when input switches between Khmer and Latin", async ({ page }) => {
   await page.goto("/");
   await page.locator("#source").fill("សុខា");
   await page.locator("#mode-romanization").click();
-  await expect(page.locator("#ua-result-title")).toHaveText("Українська через романізацію (попередня IPA)");
+  await expect(page.locator("#ua-result-title")).toHaveText("Українська з романізації");
+  await expect(page.locator("#ua-result")).toHaveText(await page.locator("#ua-romanization-result").textContent());
   await page.locator("#source").fill("Kâmpŭchéa");
   await expect(page.locator("#ua-result-title")).toHaveText("Українська з романізації");
   await expect(page.locator("#ua-result")).toHaveText("Кампучеа");
   await expect(page.locator("#output-method-note")).toContainText("Без вихідних кмерських графем");
   await page.locator("#source").fill("សុខា");
-  await expect(page.locator("#ua-result-title")).toHaveText("Українська через романізацію (попередня IPA)");
-  await expect(page.locator("#ua-result")).toHaveText("с???");
+  await expect(page.locator("#ua-result-title")).toHaveText("Українська з романізації");
+  await expect(page.locator("#ua-result")).toHaveText(await page.locator("#ua-romanization-result").textContent());
 });
 
-test("romanization mode exposes the exact IPA candidate for source-verified series vowel examples", async ({ page }) => {
+test("romanization mode does not create IPA-derived Ukrainian candidates", async ({ page }) => {
   await page.goto("/");
   await page.locator("#source").fill("ក");
   await page.locator("#mode-romanization").click();
-  await expect(page.locator("#ua-result-description")).toContainText("IPA-кандидат: kɑː");
-  await expect(page.locator("#status")).toContainText("PROVISIONAL");
+  await expect(page.locator("#ua-result-title")).toHaveText("Українська з романізації");
+  await expect(page.locator("#ua-result-description")).not.toContainText("IPA-кандидат");
+  await expect(page.locator("#ua-result")).toHaveText(await page.locator("#ua-romanization-result").textContent());
   await page.locator("#source").fill("កា");
-  await expect(page.locator("#ua-result-description")).toContainText("IPA-кандидат: kaː");
-  await expect(page.locator("#ua-orthographic-status")).toContainText("не вимова");
+  await expect(page.locator("#ua-result-title")).toHaveText("Українська з романізації");
+  await expect(page.locator("#ua-result-description")).not.toContainText("IPA-кандидат");
+  await expect(page.locator("#ua-result")).toHaveText(await page.locator("#ua-romanization-result").textContent());
+  await expect(page.locator("#ua-orthographic-panel")).toBeHidden();
 });
 
 test("pre-romanized BGN/PCGN input maps directly to Ukrainian with diacritics", async ({ page }) => {
@@ -504,7 +509,7 @@ test("unit details disclose typed IPA status, provenance and unresolved remainde
   await expect(page.locator("#unit-details")).toContainText("Застереження:");
 });
 
-test("unresolved Khmer cluster shows the known onset in IPA mode and keeps romanization separate", async ({ page }) => {
+test("unresolved Khmer cluster keeps its IPA hint separate from the single romanization route", async ({ page }) => {
   await page.goto("/");
   await page.locator("#source").fill("ក្ក");
   await expect(page.locator("#ipa-result")).toHaveText("/k/???");
@@ -514,8 +519,10 @@ test("unresolved Khmer cluster shows the known onset in IPA mode and keeps roman
   await expect(page.locator(".unit-detail[data-fallback-rule-id]")).toHaveAttribute("data-fallback-rule-id", "KHMER-PREVIEW-ONSET-IPA-V1");
   await expect(page.locator(".unit-detail[data-fallback-rule-id]")).toHaveAttribute("data-fallback-position", "onset");
   await page.locator("#mode-romanization").click();
-  await expect(page.locator("#ua-result")).toHaveText("к???");
-  await expect(page.locator("#status")).toContainText("РОМАНІЗАЦІЯ → IPA");
+  await expect(page.locator("#ua-result-title")).toHaveText("Українська з романізації");
+  await expect(page.locator("#status")).toContainText("РОМАНІЗАЦІЯ → УКРАЇНСЬКА");
+  await expect(page.locator("#ua-result-description")).not.toContainText("IPA-кандидат");
+  await expect(page.locator("#ua-result")).toHaveText(await page.locator("#ua-romanization-result").textContent());
 });
 
 
