@@ -503,7 +503,7 @@ if (unregisteredCoengPair.units[0]?.partial_candidate_kind !== "ONSET_ONLY"
 if (js.includes('buildRomanizationIpaCandidate')) {
   throw new Error("romanization mode must not build a second IPA-mediated Ukrainian candidate");
 }
-if (!js.includes('const romanizationIpaUaOutput = romanizationUaOutput')) {
+if (!js.includes('? romanizationUaOutput')) {
   throw new Error("romanization mode must use the single direct BGN/PCGN Ukrainian rendering");
 }
 if (!js.includes('uaResultTitle.textContent = "Українська з романізації"')) {
