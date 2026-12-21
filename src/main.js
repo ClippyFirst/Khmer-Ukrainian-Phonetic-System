@@ -23,7 +23,7 @@ if (typeof document !== "undefined") {
   const outputLevel = $("output-level");
   const outputLevelNote = $("output-level-note");
   let outputLevelMode = outputLevel?.value || "exploratory";
-  let activeMode = "phonetic";
+  let activeMode = "romanization";
   let renderRevision = 0;
 
   async function fallbackConvert(...args) {
@@ -34,10 +34,12 @@ if (typeof document !== "undefined") {
   function setOutputMode(mode) {
     activeMode = mode;
     document.querySelectorAll("[data-method-panel]").forEach((panel) => {
-      panel.hidden = panel.dataset.methodPanel !== mode
-        || (mode === "romanization" && panel.id === "ua-romanization-panel");
+      panel.hidden = panel.dataset.methodPanel !== mode || panel.id === "ua-romanization-panel";
     });
-    $("ua-orthographic-panel").hidden = mode === "romanization";
+    // The main result is the only Ukrainian output card. Keep IPA as a separate
+    // phonetic diagnostic, never show a second orthographic Ukrainian answer.
+    $("ua-orthographic-panel").hidden = true;
+    $("ua-romanization-panel").hidden = true;
     modePhonetic.classList.toggle("is-active", mode === "phonetic");
     modePhonetic.setAttribute("aria-pressed", String(mode === "phonetic"));
     modeRomanization.classList.toggle("is-active", mode === "romanization");
@@ -370,7 +372,7 @@ if (typeof document !== "undefined") {
   
   modePhonetic.addEventListener("click", () => setOutputMode("phonetic"));
   modeRomanization.addEventListener("click", () => setOutputMode("romanization"));
-  setOutputMode("phonetic");
+  setOutputMode("romanization");
   source.addEventListener("input", render);
   outputLevel?.addEventListener("change", () => { outputLevelMode = outputLevel.value; render(); });
   $("profile").addEventListener("change", render);
