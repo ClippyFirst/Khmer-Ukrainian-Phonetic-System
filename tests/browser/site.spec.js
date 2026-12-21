@@ -36,9 +36,8 @@ test("default output presents one romanization-derived Ukrainian result", async 
   await page.goto("/");
   await page.locator("#source").fill("ភាសាខ្មែរ");
   await expect(page.locator("#ua-result-title")).toHaveText("Українська з романізації");
-  await expect(page.locator("#ua-romanization-result")).not.toBeEmpty();
-  const canonicalRomanizationResult = await page.locator("#ua-romanization-result").textContent();
-  await expect(page.locator("#ua-result")).toHaveText(canonicalRomanizationResult);
+  await expect(page.locator("#ua-romanization-result")).toHaveText("П'еасак'мер");
+  await expect(page.locator("#ua-result")).toHaveText("П'еасак'мер");
   await expect(page.locator("#ua-orthographic-panel")).toBeHidden();
   await expect(page.locator("#ua-romanization-panel")).toBeHidden();
   await expect(page.locator("#ipa-result")).not.toBeEmpty();
