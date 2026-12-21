@@ -509,7 +509,11 @@ if (!js.includes('? romanizationUaOutput')) {
 if (!js.includes('uaResultTitle.textContent = "Українська з романізації"')) {
   throw new Error("romanization mode must have one stable Ukrainian result title");
 }
-if (!js.includes('$("ua-orthographic-panel").hidden = mode === "romanization"')) {
-  throw new Error("the duplicate orthographic result panel must be hidden when its result is already primary");
+if (!js.includes('let activeMode = "romanization"') || !js.includes('setOutputMode("romanization")')) {
+  throw new Error("romanization must be the default Ukrainian output mode");
 }
-console.log("single Ukrainian romanization route: PASS");
+if (!js.includes('$("ua-orthographic-panel").hidden = true')
+    || !js.includes('$("ua-romanization-panel").hidden = true')) {
+  throw new Error("duplicate Ukrainian output panels must remain hidden in every mode");
+}
+console.log("single default Ukrainian output and isolated IPA mode: PASS");
