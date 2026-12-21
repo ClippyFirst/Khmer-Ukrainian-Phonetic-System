@@ -1,7 +1,6 @@
 import fixtures from "../data/tests/web-fixtures.json" with { type: "json" };
 import { khmerToLatin } from "@gmana/km-translit";
 import { renderKhmerRomanizationText, renderRomanizedText } from "./khmer-romanization-ukrainian.js";
-import { buildRomanizationIpaCandidate } from "./khmer-romanization-ipa.js";
 import { analyzeInWorker } from "./khmer-engine-client.js";
 import { getStatusNotice } from "./khmer-status-notice.js";
 import { adaptPhoneticResult } from "./khmer-ipa-result.js";
@@ -35,19 +34,21 @@ if (typeof document !== "undefined") {
   function setOutputMode(mode) {
     activeMode = mode;
     document.querySelectorAll("[data-method-panel]").forEach((panel) => {
-      panel.hidden = panel.dataset.methodPanel !== mode;
+      panel.hidden = panel.dataset.methodPanel !== mode
+        || (mode === "romanization" && panel.id === "ua-romanization-panel");
     });
+    $("ua-orthographic-panel").hidden = mode === "romanization";
     modePhonetic.classList.toggle("is-active", mode === "phonetic");
     modePhonetic.setAttribute("aria-pressed", String(mode === "phonetic"));
     modeRomanization.classList.toggle("is-active", mode === "romanization");
     modeRomanization.setAttribute("aria-pressed", String(mode === "romanization"));
     outputMethodNote.textContent = mode === "phonetic"
       ? "Шлях 1 · за вимовою: кмерська графіка → структурний і фонологічний аналіз → IPA → українська адаптація. Невстановлені IPA-фрагменти залишаються явно позначеними."
-      : "Шлях 2 · через романізацію: кмерська графіка → BGN/PCGN-derived запис + звірка з вихідними графемами → попередня IPA-підказка → українська адаптація. Окрема орфографічна романізація залишається нижче.";
+      : "Шлях 2 · кмерська графіка → одна BGN/PCGN-derived романізація → українська орфографічна передача. Це не фонетична транскрипція.";
     uaResultTitle.textContent = mode === "phonetic" ? "Українська за вимовою (IPA)" : "Українська з романізації";
     uaResultDescription.textContent = mode === "phonetic"
       ? "Основний шлях — через IPA. Якщо повну вимову не встановлено, може з'явитися окремо позначена орфографічна підказка з ???; це не підтверджена вимова."
-      : "Для кмерського вводу — лише підтверджений початковий приголосний через типізовану PROVISIONAL IPA; голосні, фіналі та непідтверджені ділянки позначаються ???. Окрема романізація — не вимова.";
+      : "Єдиний шлях: BGN/PCGN-derived романізація → українська орфографічна передача. IPA-підказка не використовується для створення другого українського результату.";
     render();
   }
 
@@ -132,23 +133,7 @@ if (typeof document !== "undefined") {
       ? "— · для готової романізації оберіть метод «З романізації»"
       : moveMarkerToWordEnd(data.ua);
     const romanizationUaOutput = uaRomanized.text || "???";
-    const romanizationCandidates = usesKhmerRomanizer
-      ? data.units.map((unit) => {
-        if (["PUNCTUATION", "NON_LINGUISTIC"].includes(unit.status)) return null;
-        const romanizedUnit = khmerToLatin(unit.source);
-        return buildRomanizationIpaCandidate(unit.source, romanizedUnit);
-      })
-      : [];
-    const romanizationIpaUaOutput = usesKhmerRomanizer
-      ? data.units.map((unit, index) => romanizationCandidates[index]?.ukrainian ?? unit.ua ?? unit.source).join("")
-      : romanizationUaOutput;
-    const romanizationIpaText = romanizationCandidates
-      .filter(Boolean)
-      .map((candidate) => candidate.typed_ipa.segments.map((segment) => segment.ipa).join("") || "?")
-      .join(" ");
-    const romanizationIpaStatus = romanizationCandidates.some((candidate) => candidate?.status === "PROVISIONAL")
-      ? "PROVISIONAL"
-      : "UNRESOLVED";
+    const romanizationIpaUaOutput = romanizationUaOutput;
     uaOrthographicResult.textContent = romanizationUaOutput;
     uaOrthographicStatus.textContent = uaRomanized.status === "PROVISIONAL"
       ? "PROVISIONAL · BGN/PCGN-derived орфографічна передача; не вимова."
@@ -156,13 +141,9 @@ if (typeof document !== "undefined") {
         ? "PARTIAL · непідтримані латинські фрагменти позначено в ⟦…⟧; не вимова."
         : "PASSTHROUGH · окремої романізаційної передачі немає; не вимова.";
     $("ua-result").textContent = activeMode === "romanization"
-      ? romanizationIpaUaOutput
+      ? romanizationUaOutput
       : phoneticUaOutput;
-    if (activeMode === "romanization" && usesKhmerRomanizer) {
-      uaResultTitle.textContent = "Українська через романізацію (попередня IPA)";
-      uaResultDescription.textContent = "IPA-кандидат: " + (romanizationIpaText || "?") + " · " + romanizationIpaStatus + ". Непідтверджені голосні, фіналі й інші позиції залишаються невстановленими; окрема орфографічна романізація нижче — не вимова.";
-      outputMethodNote.textContent = "Шлях 2 · кмерська графіка → BGN/PCGN-derived романізація + звірка з вихідними графемами → IPA " + (romanizationIpaText || "?") + " → українська адаптація. Статус: " + romanizationIpaStatus + ".";
-    } else if (activeMode === "romanization") {
+    if (activeMode === "romanization") {
       uaResultTitle.textContent = "Українська з романізації";
       uaResultDescription.textContent = hasMixedScript
         ? "Змішаний кмерсько-латинський ввід не має єдиного профілю; орфографічні фрагменти позначено окремо."
@@ -174,7 +155,7 @@ if (typeof document !== "undefined") {
     $("status").textContent = activeMode === "romanization"
       ? romanizationOnlyInput
         ? "РОМАНІЗАЦІЯ · ВХІД УЖЕ ЛАТИНКОЮ · ОРФОГРАФІЧНИЙ РЕЖИМ"
-        : "РОМАНІЗАЦІЯ → IPA · " + romanizationIpaStatus + " · КАНДИДАТ З НЕВИЗНАЧЕНІСТЮ"
+        : "РОМАНІЗАЦІЯ → УКРАЇНСЬКА · BGN/PCGN-DERIVED"
       : romanizationOnlyInput
         ? "IPA НЕ ЗАСТОСОВУЄТЬСЯ ДО ГОТОВОЇ РОМАНІЗАЦІЇ"
         : data.selected_external_candidate
