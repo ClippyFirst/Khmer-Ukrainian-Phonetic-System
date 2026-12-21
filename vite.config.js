@@ -6,7 +6,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         service: "index.html",
-        system: "system.html",
+        legacySystemRedirect: "system.html",
         methodology: "methodology.html"
       }
     }

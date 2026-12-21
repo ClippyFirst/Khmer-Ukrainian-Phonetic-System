@@ -5,7 +5,7 @@ const root = new URL("../", import.meta.url);
 const report = JSON.parse(readFileSync(new URL("../reports/khmer-coverage-audit.json", import.meta.url), "utf8"));
 const register = JSON.parse(readFileSync(new URL("../data/khmer/vowel-context-register.json", import.meta.url), "utf8"));
 const source = readFileSync(new URL("../src/coverage.js", import.meta.url), "utf8");
-const page = readFileSync(new URL("../system.html", import.meta.url), "utf8");
+const page = readFileSync(new URL("../methodology.html", import.meta.url), "utf8");
 
 assert.match(page, /id="coverage-context-table"/u);
 assert.match(page, /id="coverage-context-rows"/u);

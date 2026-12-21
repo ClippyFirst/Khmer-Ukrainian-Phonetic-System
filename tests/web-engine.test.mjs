@@ -8,7 +8,7 @@ import { segmentKhmerWordsDetailed, segmentKhmerWordsCandidates, describeWordSeg
 import fullWordFrequency from "../data/khmer/google-pronunciation-full-frequency.json" with { type: "json" };
 
 const html = fs.readFileSync("index.html", "utf8");
-const systemHtml = fs.readFileSync("system.html", "utf8");
+const methodologyHtml = fs.readFileSync("methodology.html", "utf8");
 const js = fs.readFileSync("src/main.js", "utf8") + "\n" + fs.readFileSync("src/khmer-engine-core.js", "utf8");
 const outputLevelStart = html.indexOf('<select id="output-level"');
 const outputLevelEnd = html.indexOf("</select>", outputLevelStart);
@@ -60,8 +60,8 @@ if (!outputLevelSelector.includes('value="strict"') || !outputLevelSelector.incl
 if (!js.includes('outputLevelMode === "strict"') || !js.includes('outputLevelMode === "exploratory"') || !js.includes('outputLevel?.addEventListener("change"')) throw new Error("output-level presentation policy is not wired to the interface");
 if (!js.includes('unit.partial_candidate_kind === "ONSET_ONLY"')) throw new Error("the primary detail view must distinguish onset-only IPA previews from orthographic fallback");
 }
-for (const x of ["Регістри, шифтери та кластери", "Приголосні: українська ціль", "Голосні: контекст важливіший за знак", "/c/","/h/","/ʋ/","/w/","Валідація складних випадків","ភាសាខ្មែរ","п\u0027ієса к\u0027мае"]) {
-  if (!systemHtml.includes(x)) throw new Error("system missing " + x);
+for (const x of ["Регістри, шифтери та кластери", "контекстна українська йотація", "/c/","/h/","/ʋ/","/w/","Валідація складних випадків","ភាសាខ្មែរ","п\u0027ієса к\u0027мае"]) {
+  if (!methodologyHtml.includes(x)) throw new Error("methodology missing " + x);
 }
 for (const x of ["NOT_ESTABLISHED", "EVIDENCE_LIMITED", "BA_TO_PA_EXCEPTION", "MULTIPLE_REGISTER_SHIFTERS", "khmer-pph-careful-citation-v1", "practical-policy.json", "web-fixtures.json"]) {
   if (!js.includes(x)) throw new Error("web adapter missing " + x);
@@ -69,7 +69,7 @@ for (const x of ["NOT_ESTABLISHED", "EVIDENCE_LIMITED", "BA_TO_PA_EXCEPTION", "M
 if (js.includes("const CONSONANTS = {") || js.includes("const UA = {") || js.includes("const VOWELS = {")) {
   throw new Error("web adapter still contains duplicated linguistic mapping tables");
 }
-if (!vite.includes("index.html") || !vite.includes("system.html")) throw new Error("Vite config does not build both public pages");
+if (!vite.includes("index.html") || !vite.includes("methodology.html") || !vite.includes("system.html")) throw new Error("Vite config must build the service, canonical methodology and legacy redirect");
 if (Object.keys(policy.segments).length < 40) throw new Error("Ukrainian policy unexpectedly incomplete");
 if (Object.keys(fixtures).length < 16) throw new Error("web fixtures unexpectedly incomplete");
 if (!fixtures["ជាខ្មែរ"] || fixtures["ជាខ្មែរ"].ipa !== "/ciə ˈkʰmae/" || fixtures["ជាខ្មែរ"].ua !== "тьіє к'мае") {
@@ -204,7 +204,7 @@ for (const [word, ipa, ua, oldid] of [
 }
 const unknownIpa = mapIpa("kʰɥ", policy);
 if (unknownIpa.value !== null || unknownIpa.unsupported !== "ɥ") throw new Error("browser adapter must withhold unsupported IPA");
-if (!systemHtml.includes("контекстна українська йотація") || !systemHtml.includes("/w/ → в")) throw new Error("public system page lacks Ukrainian glide adaptation policy");
+if (!methodologyHtml.includes("контекстна українська йотація") || !methodologyHtml.includes("/w/ → в")) throw new Error("canonical methodology page lacks Ukrainian glide adaptation policy");
 for (const [ipa, expected] of [["t͡s","ц"],["d͡z","дз"],["t͡ʃ","ч"],["d͡ʒ","дж"]]) if (policy.segments[ipa]?.default !== expected) throw new Error("Ukrainian affricate target is missing: " + ipa);
 for (const [ipa, expected] of [
   ["h ɦ ɡ g x", "г г ґ ґ х"],
@@ -220,7 +220,7 @@ for (const [ipa, expected] of [
     throw new Error("Ukrainian practical adapter mismatch for " + ipa + ": " + JSON.stringify(mapped));
   }
 }
-if (!systemHtml.includes("правопис 2026 §122")) throw new Error("Ukrainian 2026 normative caveat for /ɡ/ → ґ is missing");
+if (!methodologyHtml.includes("правопис 2026 §122")) throw new Error("Ukrainian 2026 normative caveat for /ɡ/ → ґ is missing");
 if (fixtures["ខ្មែរ"].ua !== "к\u0027мае") throw new Error("lexical /kʰmae/ fixture contradicts canonical /kʰ/ policy");
 if (!js.includes("fixture.ua") || !js.includes("mapping_check")) throw new Error("lexical practical-form handling missing");
 if (!js.includes("rendered.map") || !js.includes("renderUnknownUnit")) throw new Error("per-unit rendering is missing");
@@ -230,11 +230,11 @@ if (!js.includes("УВАГА: лексична українська форма �
 if (!js.includes('mapped.value ?? "⟦НЕВСТАНОВЛЕНО⟧"')) throw new Error("canonical mapping fallback missing");
 const forbiddenTerms = ["\u043a\u0445\u043c\u0435\u0440", "\u041a\u0445\u043c\u0435\u0440"];
 for (const term of forbiddenTerms) {
-  if (html.includes(term) || systemHtml.includes(term) || js.includes(term)) throw new Error("obsolete Ukrainian language-name term remains: " + term);
+  if (html.includes(term) || methodologyHtml.includes(term) || js.includes(term)) throw new Error("obsolete Ukrainian language-name term remains: " + term);
 }
 
 if (Object.keys(adversarial).length < 8) throw new Error("adversarial corpus unexpectedly incomplete");
-if (systemHtml.includes("<td>/c, cʰ/</td><td>ч</td>") || systemHtml.includes("<td>/h/</td><td>х</td>")) {
+if (methodologyHtml.includes("<td>/c, cʰ/</td><td>ч</td>") || methodologyHtml.includes("<td>/h/</td><td>х</td>")) {
   throw new Error("system page contains stale transcription policy");
 }
 console.log("web-engine structural tests: PASS");
@@ -304,7 +304,7 @@ console.log("mixed-input status and series coverage guards: PASS");
 console.log("deterministic consonant-unit guards: PASS");
 
 
-const coverageHtml = fs.readFileSync("system.html", "utf8");
+const coverageHtml = fs.readFileSync("methodology.html", "utf8");
 const coverageAdapter = fs.readFileSync("src/coverage.js", "utf8");
 const coverageReport = JSON.parse(fs.readFileSync("reports/khmer-coverage-audit.json", "utf8"));
 if (!coverageHtml.includes('id="coverage-audit"') || !coverageHtml.includes('src="./src/coverage.js"')) {
@@ -347,7 +347,7 @@ console.log("orthographic fallback isolation from IPA-derived output: PASS");
 
 console.log("evidence coverage dashboard integration: PASS");
 
-for (const x of ['<nav class="site-nav" aria-label="Основна навігація">','href="./index.html" aria-current="page"','href="./system.html"']) {
+for (const x of ['<nav class="site-nav" aria-label="Основна навігація">','href="./index.html" aria-current="page"','href="./methodology.html"']) {
   if (!html.includes(x)) throw new Error("primary navigation is missing " + x);
 }
 
@@ -517,3 +517,13 @@ if (!js.includes('$("ua-orthographic-panel").hidden = true')
   throw new Error("duplicate Ukrainian output panels must remain hidden in every mode");
 }
 console.log("single default Ukrainian output and isolated IPA mode: PASS");
+
+
+const canonicalMethodology = fs.readFileSync("methodology.html", "utf8");
+const legacySystem = fs.readFileSync("system.html", "utf8");
+const requiredSections = ["1. Вступ і призначення системи","2. Фонетичний принцип і IPA","3. Таблиці основних відповідників","4. Позиційні правила","5. Особливі фонетичні явища","6. Правила практичного написання","7. Повна таблиця транскрипції","8. Рушії та українські адаптери"];
+for (const heading of requiredSections) if (!canonicalMethodology.includes(heading)) throw new Error("canonical methodology is missing template section: " + heading);
+if (!canonicalMethodology.includes('id="coverage-audit"') || !canonicalMethodology.includes('src="./src/coverage.js"')) throw new Error("canonical methodology must retain the evidence coverage audit");
+if (!legacySystem.includes("url=./methodology.html") || legacySystem.includes("Детермінований правиловий рушій")) throw new Error("system.html must be a redirect, not a second documentation page");
+if (canonicalMethodology.includes('<a href="./system.html">')) throw new Error("canonical methodology must not link back to the legacy system page");
+console.log("single canonical methodology page and eight-section template: PASS");

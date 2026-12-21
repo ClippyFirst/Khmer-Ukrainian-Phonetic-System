@@ -99,10 +99,13 @@ jobs:
           set -euo pipefail
           base="${PAGE_URL%/}"
           curl --fail --silent --show-error --retry 8 --retry-delay 5 --retry-all-errors "$base/" -o /tmp/index.html
+          curl --fail --silent --show-error --retry 8 --retry-delay 5 --retry-all-errors "$base/methodology.html" -o /tmp/methodology.html
           curl --fail --silent --show-error --retry 8 --retry-delay 5 --retry-all-errors "$base/system.html" -o /tmp/system.html
           grep -q 'id="source"' /tmp/index.html
           grep -q 'type="module"' /tmp/index.html
-          grep -q '<title>' /tmp/system.html
+          grep -q '<title>' /tmp/methodology.html
+          grep -q 'id="coverage-audit"' /tmp/methodology.html
+          grep -q 'url=./methodology.html' /tmp/system.html
           script_src="$(grep -oE 'src="[^"]+\.js"' /tmp/index.html | head -n1 | cut -d'"' -f2)"
           css_src="$(grep -oE 'href="[^"]+\.css([?][^"]*)?"' /tmp/index.html | head -n1 | cut -d'"' -f2)"
           test -n "$script_src" && test -n "$css_src"
