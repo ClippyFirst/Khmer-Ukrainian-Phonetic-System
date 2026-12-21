@@ -190,7 +190,7 @@ test("service page exposes a keyboard skip link to the main content", async ({ p
 
 test("legacy system URL redirects to the canonical methodology page", async ({ page }) => {
   await page.goto("/system.html");
-  await expect(page).toHaveURL(/\\/methodology\\.html$/);
+  await expect(page).toHaveURL(/methodology\.html$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Кмерська вимова");
 });
 
