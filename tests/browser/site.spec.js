@@ -5,6 +5,7 @@ test.beforeEach(async ({ page }, testInfo) => {
     "research tools are collapsed by default and can be opened on demand",
     "IPA and Latin romanization remain visible outside the collapsed analysis drawer",
     "primary method switch is visible beside the main result without opening research details",
+    "default output presents one romanization-derived Ukrainian result",
     "phonetic mode never substitutes an orthographic romanization fallback for unresolved IPA",
     "unresolved independent vowel keeps orthographic fallback out of the phonetic result",
     "strict withholds archived external IPA candidates while Soft and Super-soft may expose them",
@@ -16,6 +17,7 @@ test.beforeEach(async ({ page }, testInfo) => {
       if (drawer) drawer.open = true;
       const settings = document.querySelector(".input-research-options");
       if (settings) settings.open = true;
+      document.getElementById("mode-phonetic")?.click();
     });
   });
 });
@@ -33,6 +35,16 @@ test("Latin BGN/PCGN input renders a provisional Ukrainian form in the primary r
   await expect(page.locator("#ipa-result")).toContainText("IPA не застосовується");
 });
 
+test("default output presents one romanization-derived Ukrainian result", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#source").fill("ភាសាខ្មែរ");
+  await expect(page.locator("#ua-result-title")).toHaveText("Українська з романізації");
+  await expect(page.locator("#ua-result")).toHaveText(await page.locator("#ua-romanization-result").textContent());
+  await expect(page.locator("#ua-orthographic-panel")).toBeHidden();
+  await expect(page.locator("#ua-romanization-panel")).toBeHidden();
+  await expect(page.locator("#ipa-result")).not.toBeEmpty();
+});
+
 test("primary method switch is visible beside the main result without opening research details", async ({ page }) => {
   await page.goto("/");
   await page.locator("#source").fill("Kâmpŭchéa");
@@ -42,12 +54,12 @@ test("primary method switch is visible beside the main result without opening re
   await expect(group).toBeVisible();
   await expect(group.getByRole("button", { name: "За IPA" })).toBeVisible();
   await expect(group.getByRole("button", { name: "З романізації" })).toBeVisible();
+  await expect(page.locator("#ua-result-title")).toHaveText("Українська з романізації");
+  await expect(page.locator("#ua-result")).toHaveText(await page.locator("#ua-romanization-result").textContent());
+  await group.getByRole("button", { name: "За IPA" }).click();
   await expect(page.locator("#ua-result-title")).toHaveText("Українська за вимовою (IPA)");
   await group.getByRole("button", { name: "З романізації" }).click();
   await expect(page.locator("#ua-result-title")).toHaveText("Українська з романізації");
-  await expect(page.locator("#ua-result")).toHaveText("Кампучеа");
-  await group.getByRole("button", { name: "За IPA" }).click();
-  await expect(page.locator("#ua-result-title")).toHaveText("Українська за вимовою (IPA)");
 });
 
 test("phonetic mode never substitutes an orthographic romanization fallback for unresolved IPA", async ({ page }) => {
@@ -56,7 +68,7 @@ test("phonetic mode never substitutes an orthographic romanization fallback for 
   await expect(page.locator("#ipa-result")).toHaveText("/s/???");
   await expect(page.locator("#ua-result")).toHaveText("с???");
   await expect(page.locator("#status")).toContainText("ЧАСТКОВА IPA-ПІДКАЗКА");
-  await expect(page.locator("#ua-orthographic-panel")).toBeVisible();
+  await expect(page.locator("#ua-orthographic-panel")).toBeHidden();
   await expect(page.locator("#ua-orthographic-result")).not.toBeEmpty();
   await expect(page.locator("#ua-orthographic-status")).toContainText("не вимова");
   await expect(page.locator("#unit-details")).toContainText("Попередня IPA-підказка: /s/ → с???");
